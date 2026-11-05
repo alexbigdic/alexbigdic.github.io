@@ -19,7 +19,7 @@
 </head>
 <body>
     <h1>ZapReels Terms of Service</h1>
-    <p class="meta">Last updated: September 7, 2026</p>
+    <p class="meta">Last updated: November 6, 2026</p>
 
     <h2>1. Acceptance of Terms</h2>
     <p>By downloading, installing, or using the ZapReels application ("the App"), you agree to be bound by these Terms of Service ("Terms"). If you do not agree to these Terms, do not use the App.</p>
@@ -30,14 +30,12 @@
     <h2>3. Account Registration</h2>
     <p>The App is usable without creating an account. At install we generate a stable anonymous device ID that identifies your installation for login, history, and support. Certain features may later require an account; you are responsible for keeping any credentials confidential and for all activity under your installation. You agree to provide accurate information and keep it up to date. Current builds run in anonymous mode (device-ID identity); logging out only fires analytics and does not by itself delete local data — see Privacy Policy for deletion.</p>
 
-    <h2>4. Virtual Items: Diamonds, Booster Packs &amp; Offerwall Coins</h2>
+    <h2>4. Virtual Items: Diamonds &amp; Booster Packs</h2>
     <p>Virtual items have no real-world monetary value, are non-transferable, non-exchangeable for cash, and may not be sold, gifted, or redeemed outside the App. We may modify, suspend, or discontinue any virtual item at any time.</p>
     <h3>4.1 Diamonds</h3>
     <p>Diamonds unlock individual episodes. Packs are sold as one-time consumables in Google Play: 5,000 / 10,000 / 30,000 / 50,000 diamonds. Price is shown in your local currency at checkout via Google Play Billing (taxes/fees as applicable). After purchase the item must be “consumed” to credit your balance; an unconsumed purchase cannot be re-bought and Google Play auto-refunds it after ~3 days. Diamonds do not expire, but are forfeited on account termination and cannot be restored after a destructive downgrade of the local database.</p>
     <h3>4.2 Booster Packs</h3>
     <p>Booster Packs unlock multiple episodes at once: 5 / 10 / 20 episodes. They are also one-time consumables with the same consume-and-refund rule. Purchase grants a quota (e.g., “Unlock 10 episodes”) that is spent silently as you advance through locked episodes. The episode that triggers the purchase is granted for free and does not consume quota (N-ep pack = current episode free + N future episodes). Quota is stored locally and decremented per unlocked episode.</p>
-    <h3>4.3 Offerwall Coins (Tapjoy-Managed)</h3>
-    <p>The App may offer an “Earn Coins” Offerwall (Unity LevelPlay / Tapjoy). Coins are a separate, Tapjoy-hosted balance displayed via <code>getCurrencyBalance</code> and credited via <code>setEarnedCurrencyListener</code>. They are independent of diamonds, are not written to the diamond ledger, and are governed by Tapjoy/Unity’s terms. Completing advertiser tasks in the Offerwall may share your advertising ID and device data with Tapjoy and the advertiser under their policies.</p>
     <p>Local diamond balance is maintained as <code>mirror = server snapshot + pendingDelta</code>. The pending delta is never cleared by a server snapshot (server does not track local spend) and is restored at cold start, so spending or offline grants are not “revived” by a later server refresh.</p>
 
     <h2>5. Subscriptions, Payments, Introductory Offers &amp; Refunds</h2>
@@ -60,17 +58,19 @@
     <p>All dramas, videos, images, text, graphics, and other content are owned by or licensed to us. You may stream content solely for personal, non-commercial use through the App. You may not record, download, reproduce, redistribute, modify, scrape, or create derivative works without prior written permission. Ephemeral caching for playback and the 16 KB-eligible native library are not a license to download.</p>
 
     <h2>7. User Conduct</h2>
-    <p>You agree not to: (a) use the App unlawfully; (b) interfere with the App or servers; (c) gain unauthorized access; (d) use automated means to scrape or use app data; (e) circumvent technological protections; (f) abuse the reward, check-in (anti-clock-rollback), or Offerwall systems; (g) loop, farm, or spoof ad views, purchases, or attribution (including bypassing the 2.5s billing-launch guard or `RewardAdLauncher` in-flight guard); or (h) use `REAL_AD_UNITS` with non-test device IDs.</p>
+    <p>You agree not to: (a) use the App unlawfully; (b) interfere with the App or servers; (c) gain unauthorized access; (d) use automated means to scrape or use app data; (e) circumvent technological protections; (f) abuse the reward or check-in (anti-clock-rollback) systems; (g) loop, farm, or spoof ad views, purchases, or attribution (including bypassing the 2.5s billing-launch guard or `RewardAdLauncher` in-flight guard); or (h) use `REAL_AD_UNITS` with non-test device IDs.</p>
 
-    <h2>8. Third-Party Services, Advertising &amp; Offerwall</h2>
-    <p>The App shows ads through a Google AdMob mediation waterfall controlled by Remote Config <code>control_ad</code>. Slots are <code>SPLASH (4h TTL), ITS_UNLOCK/ITS_NORMAL/REWARD/PLAY_BACK (1h), FEED (30m queue)</code>. Networks mediated via AdMob, each with its adapter, may include:</p>
+    <h2>8. Third-Party Services &amp; Advertising</h2>
+    <p>The App shows ads through a dual mediation stack controlled by Remote Config <code>control_ad</code>: <b>TopOn</b> (default) or <b>Unity LevelPlay</b>, selected at runtime with automatic fallback. Slots are <code>SPLASH (4h TTL), ITS_UNLOCK/ITS_NORMAL/REWARD/PLAY_BACK (1h), FEED (30m queue)</code>, plus a bottom banner on the player page. Networks mediated through the selected mediator, each with its own adapter, may include:</p>
     <ul>
-        <li><b>Google AdMob 25.4.0</b> (App ID 9801017953687132) — bidding &amp; serving</li>
-        <li><b>Pangle 6.5.1.2</b> (App ID 8865232)</li>
-        <li><b>Liftoff / Vungle 7.7.7</b> (App ID 6a8803e0d03e09dce31fdfe3)</li>
-        <li><b>InMobi 11.4.1</b> (Account 10000223375)</li>
-        <li><b>Unity LevelPlay / Tapjoy Offerwall 14.8.0</b> — direct (not mediated), placement <code>Offerwall</code>, hosted coins</li>
+        <li><b>Google AdMob</b> — bidding &amp; serving</li>
+        <li><b>Pangle</b> (App ID 8865232)</li>
+        <li><b>Liftoff / Vungle</b></li>
+        <li><b>InMobi</b></li>
+        <li><b>Meta Audience Network</b></li>
+        <li><b>Chartboost</b> and <b>BIGO Ads</b> (BIGO currently only through TopOn)</li>
     </ul>
+    <p>Video playback is delivered by the Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>), which validates the playback licence and processes device/playback data needed to decode and stream the video.</p>
     <p>Ad interactions may redirect to third-party sites/apps governed by their own terms. We are not responsible for third-party content.</p>
 
     <h2>9. Push Notifications</h2>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>개인정보 처리방침</title>
+    <style>
+        body { font-family: -apple-system, "Roboto", sans-serif; background: #0d0d0d; color: #eaeaea; margin: 16px; line-height: 1.55; font-size: 15px; }
+        h1 { font-size: 20px; margin-bottom: 4px; }
+        h2 { font-size: 16px; margin-top: 20px; color: #d8b4ff; }
+        h3 { font-size: 14px; margin-top: 12px; color: #b9a0ff; }
+        p, li { color: #cfcfcf; }
+        a { color: #9dbeff; }
+        .meta { color: #7a7a7a; font-size: 12px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background: #1a1a1a; color: #eaeaea; }
+    </style>
+</head>
+<body>
+    <h1>ZapReels 개인정보 처리방침</h1>
+    <p class="meta">최종 업데이트: 2026년 11월 6일</p>
+
+    <h2>1. 당사가 수집하는 정보</h2>
+    <ul>
+        <li><b>기기 &amp; 네트워크:</b> 안정적인 익명 설치 ID(<code>deviceId</code>), OS/앱 버전, 기기 모델, 언어/로캘/태그(<code>en/es/pt-BR/pt-PT/zh-CN/de/fr/it/fil/id/ja/ko/th/vi</code> 선택 포함), 네트워크 유형, IP 주소(당사 서버 및 SDK가 확인하는 값), 대략적인 지역.</li>
+        <li><b>광고 ID:</b> Google 광고 ID(GAID/AAID) 또는 이에 상응하는 기기 수준 광고 ID, 그리고 동의한 경우 해당 ID를 통한 설치 기여도 분석.</li>
+        <li><b>이용 &amp; 콘텐츠:</b> 시청한 드라마, 시청 진행률 &amp; 위치, 잠금 해제 이력(<code>unlockIndex</code>), 시청한 회차/재생 시간, 완료한 과제, 일일 출석 날짜 &amp; 연속 출석일, 부스터 잔여 횟수, 다이아몬드 잔액 &amp; 대기 중 증감분, 홈/전면/피드 광고 노출 횟수, 평점 기능 사용 시간, 스플래시 노출 시간, 광고 상호작용.</li>
+        <li><b>구매 &amp; 이용 권한:</b> Play Billing 상품 ID(<code>zapreels_weekly, zapreels_monthly, zapreels_booster_5/10/20, zapreels_diamond_5000/10000/30000/50000</code>), 구매 토큰, 주문 서명 &amp; JSON, 구매 시각, 청구 가격 마이크로 단위/통화 &amp; 가격 단계, 구독 만료, 대기 중인 구매 상태, 중복 지출 방지 가드.</li>
+        <li><b>계정(생성한 경우):</b> 사용자 ID, 제공한 경우 이메일, 귀하가 공유한 프로필 정보. 현재 빌드는 익명으로 운영되며(이메일 불필요), 향후 로그인을 선택하기 전까지 “계정”에 해당하는 데이터는 익명 설치 ID입니다.</li>
+        <li><b>진단 정보:</b> Firebase Crashlytics를 통한 크래시 추적 정보, ILRD를 위한 광고 응답 정보 &amp; 유료 이벤트 가치의 마이크로 단위/정밀도/통화(<code>AdValue, responseInfo, adSourceName</code>), 하트비트 이벤트 큐 페이로드.</li>
+        <li><b>푸시:</b> 알림을 허용한 경우의 Firebase Cloud Messaging 토큰, 그리고 데이터 전용 푸시 페이로드(<code>title/body/drama_id/start_ep</code>).</li>
+        <li><b>기여도 분석 &amp; 리퍼러:</b> 지연 딥링크 URL, 클릭 ID, 캠페인 ID, Play Install Referrer, Meta 설치 리퍼러(Facebook 앱 ID <code>1431167418901587</code> 경유).</li>
+    </ul>
+
+    <h2>2. 정보 수집 방법</h2>
+    <p>당사는 다음과 같은 방법으로 정보를 수집합니다. (a) 당사 SDK와 앱을 통해 기기에서 자동으로 수집, (b) 귀하가 자발적으로 제공하는 경우(지원 문의 메시지, 계정 생성), (c) 제3자 파트너(분석, 광고, 기여도 분석)로부터 수집, (d) 당사 백엔드(릴리스에서는 <code>https://hwdj.nqlian.com/</code>, 디버그에서는 테스트 엔드포인트)로의 HMAC 서명 API 호출(<code>X-Device-Id, X-Ts, X-Nonce, Rapid-Api v2.HMAC-SHA256</code> 헤더 포함)을 통해 수집, (e) Google Play Billing 콜백 및 Google Play Install Referrer API를 통해 수집, (f) UMP 동의 양식에 대한 귀하의 상호작용을 통해 수집.</p>
+
+    <h2>3. 제3자 SDK</h2>
+    <p>본 앱은 다음 SDK를 통합하고 있습니다. 각 SDK는 자체 정책에 따라 데이터를 처리하며, 해당 정책을 검토하시기를 권장합니다. 데이터에는 GAID, deviceId, IP, 로캘, 구매 토큰, 광고 이벤트가 포함될 수 있으며, 명시된 목적에 필요한 범위에서만 공유됩니다.</p>
+    <table>
+        <tr><th>카테고리</th><th>SDK / Provider</th><th>목적</th><th>Policy</th></tr>
+        <tr><td>분석</td><td>Firebase Analytics (Google)</td><td>사용 분석, 이벤트 기록</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>분석</td><td>Firebase Remote Config (Google)</td><td>기능 플래그: <code>control_rapid/control_ad/task_config/diamond_config/app_update/subs_pop_config</code></td><td>firebase.google.com/policies</td></tr>
+        <tr><td>분석 / 기여도 분석</td><td>Adjust (앱 토큰 <code>2sy17xu2vwu8</code>)</td><td>설치 기여도 분석 &amp; 캠페인 측정</td><td>adjust.com/terms/privacy</td></tr>
+        <tr><td>분석 / 기여도 분석</td><td>Tenjin (키가 제공된 경우에만 활성화되며, 비활성 시 자리표시자 <code>REPLACE_WITH_TENJIN_API_KEY</code>)</td><td>기여도 분석, DMA, 구독 대 거래 매출(ILRD 대 구매)</td><td>tenjin.com/privacy</td></tr>
+        <tr><td>진단</td><td>Firebase Crashlytics (Google)</td><td>안정성 &amp; 크래시 진단</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>메시징</td><td>Firebase Cloud Messaging (Google)</td><td>푸시 전달(채널 <code>shortdrama_default</code>)</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>콘텐츠</td><td>HuntShorts.AI 콘텐츠 SDK (<code>ai.huntshorts:dramasdk</code>)</td><td>드라마 카탈로그, 상세 정보, 회차, 표지 이미지 &amp; 서명된 HLS 재생 URL, 즐겨찾기/좋아요/재생 진행률 보고</td><td>huntshorts.ai/privacy.html</td></tr>
+        <tr><td>광고(중재)</td><td>TopOn 6.6.41</td><td>광고 중재, 비딩 &amp; 워터폴, 유료 이벤트 ILRD</td><td>toponad.com/privacy</td></tr>
+        <tr><td>광고(중재)</td><td>Unity LevelPlay 9.2.0</td><td>광고 중재, 비딩 &amp; 워터폴, 유료 이벤트 ILRD</td><td>unity.com/legal/privacy</td></tr>
+        <tr><td>광고(네트워크)</td><td>Google AdMob</td><td>중재 네트워크: 비딩 &amp; 게재</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>광고(네트워크)</td><td>Pangle</td><td>중재 네트워크</td><td>pangle.io privacy</td></tr>
+        <tr><td>광고(네트워크)</td><td>Liftoff / Vungle</td><td>중재 네트워크(전면/보상형)</td><td>liftoff.io / vungle.com privacy</td></tr>
+        <tr><td>광고(네트워크)</td><td>InMobi</td><td>중재 네트워크</td><td>inmobi.com/privacy</td></tr>
+        <tr><td>광고(네트워크)</td><td>Meta Audience Network</td><td>중재 네트워크</td><td>facebook.com/privacy</td></tr>
+        <tr><td>광고(네트워크)</td><td>Chartboost, BIGO Ads</td><td>중재 네트워크(BIGO는 현재 TopOn을 통해서만 지원)</td><td>chartboost.com/privacy / bigo.sg/privacy</td></tr>
+        <tr><td>재생</td><td>Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>)</td><td>HLS 재생, 재생 라이선스 검증, 화질 &amp; 재생 진단</td><td>tencent.com/privacy</td></tr>
+        <tr><td>결제</td><td>Google Play Billing 8.0</td><td>구독 &amp; 인앱 구매</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>설치</td><td>Google Play Install Referrer</td><td>설치 기여도 분석</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>기여도 분석 보조</td><td>Meta Facebook SDK (앱 ID <code>1431167418901587</code>)</td><td>Tenjin을 위한 Meta Install Referrer 복호화</td><td>facebook.com/privacy</td></tr>
+    </table>
+    <p>Tenjin 또는 광고 SDK가 자리표시자 값이나 사용 불가 상태로 인해 비활성화된 경우, 해당 인스턴스는 <code>null</code>이 되며 어떠한 데이터도 전송되지 않습니다.</p>
+    <p><b>HuntShorts.AI 콘텐츠 SDK</b>(<code>ai.huntshorts:dramasdk</code>)는 HuntShorts.AI의 SDK로, 드라마 콘텐츠(카탈로그, 상세 정보, 회차, 표지 이미지 및 서명된 HLS 재생 URL)를 제공합니다. 이를 위해 당사는 요청 본문 <code>baseInfo</code>(기기 모델, 브랜드, 제조사, 기기 식별자, OS 버전 및 시스템 언어), 앱 식별자 <code>com.nq.ZapReels</code>, 익명 설치 수준 ID(<code>deviceId</code>; 계정이 아니며 재설치 시 재생성됨)를 전송하며, 해당 SDK는 즐겨찾기와 좋아요를 유지하기 위해 이를 서버 측에 보관합니다. 즐겨찾기, 좋아요, 재생 상태/진행률은 콘텐츠 배포(추천 포함) 및 콘텐츠 통계를 위해 해당 SDK에 보고되며, 귀하가 입력한 검색 키워드는 결과 반환을 위해 전송됩니다. 해당 SDK의 개인정보 처리방침: <code>https://huntshorts.ai/privacy.html</code>.</p>
+
+    <h2>4. 정보 이용 방법</h2>
+    <p>당사는 다음과 같은 목적으로 데이터를 이용합니다. ViewPager2 화면에서 3개 플레이어 LRU 풀을 사용하는 드라마 카탈로그 &amp; Tencent LiteAV 플레이어를 운영하고, 보상(7일 출석 상태 머신, 과제 시청 회차/분/광고, 다이아몬드 원장 <code>pendingDelta</code> + 서버 스냅샷, 회차별 부스터 잔여 횟수)을 산정·추적하며, 슬롯 TTL(SPLASH 4시간, ITS/REWARD/PLAY_BACK 1시간, FEED 30분)과 피드 빈도 제한이 적용되는 eCPM 워터폴(<code>control_ad</code>)을 통해 광고를 게재·측정하고, 구독 소개 가격 단계를 적용하며 서버 측에서 이용 권한을 검증하고, <code>zapreels://drama</code>로 딥링크되는 최선 노력 방식의 푸시를 발송하고, 부정 이용(시계 되돌림 방지, 결제 진행 중 가드)을 탐지하며 16KB 페이지 크기 호환성을 확보하고, 사용자 경험을 개선하고 법적 의무를 이행하며, 지원 문의에 응대합니다.</p>
+
+    <h2>5. 데이터 공유 및 공개</h2>
+    <p>당사는 귀하의 개인정보를 판매하지 않습니다. 당사는 다음과 같은 경우 데이터를 공유할 수 있습니다.</p>
+    <ul>
+        <li>§3의 SDK 제공업체와 명시된 목적을 위해 공유(예: 비딩을 위해 TopOn 또는 LevelPlay 및 이들이 중재하는 네트워크에 GAID/IP 제공, Google Play에 deviceId/구매 토큰 제공, ILRD를 위해 Firebase/Tenjin/Adjust에 <code>AdValue/responseInfo</code> 제공, 재생 라이선스 검증을 위해 Tencent에 기기 및 재생 메타데이터 제공)</li>
+        <li>HMAC 검증 API 호출을 위해 당사 백엔드 <code>hwdj.nqlian.com</code>과 공유;</li>
+        <li>법령상 요구되는 경우 법 집행 기관/규제 기관과 공유;</li>
+        <li>합병/인수/자산 매각의 경우;</li>
+        <li>귀하의 동의가 있거나 귀하의 지시에 따라.</li>
+    </ul>
+
+    <h2>6. 데이터 보존</h2>
+    <p>이용/행태 데이터는 최대 24개월까지 보존됩니다. 집계된 익명 분석 데이터는 기간 제한 없이 보존될 수 있습니다. 로컬 <code>UserPrefs</code>(deviceId, 언어, 다이아몬드/코치 잔액, 과제/출석 이력, 홈-전면/피드 노출 횟수, 평점 사용)와 Room 테이블(<code>history/favorite/ep_cache/event_queue</code>, 스키마 v3)은 귀하가 데이터를 삭제하거나 재설치할 때까지 유지되며, 파괴적 다운그레이드 시 삭제됩니다. 하트비트 WorkManager(15분)는 <code>event_queue</code>가 업로드될 때까지 재시도합니다. 계정 데이터는 귀하가 계정을 삭제하거나 삭제를 요청할 때까지 보존되며, 당사는 법적 보존 의무를 조건으로 검증된 요청에 따라 삭제/익명화합니다.</p>
+
+    <h2>7. 동의, 개인정보 선택권 &amp; DMA</h2>
+    <p>본 앱은 최초 실행 시(필요한 경우) Google UMP 동의 양식을 표시합니다. <b>기본 차단:</b> 상태가 <code>UNKNOWN</code> 또는 <code>DENIED</code>인 동안에는 광고 요청이 억제됩니다(<code>ConsentGate.canRequestAds()</code>). 디버그 빌드는 로그가 기록되는 오버라이드를 통해 <code>UNKNOWN→NOT_REQUIRED</code>를 우회합니다.</p>
+    <p>귀하가 동의하거나 거부하면 해당 동의는 다음에 적용됩니다.</p>
+    <ul>
+        <li><b>활성 광고 중재자</b>(Remote Config에 의해 선택되는 TopOn 또는 Unity LevelPlay): 실행 중인 모든 네트워크 어댑터에 동의 상태를 전파하므로, 당사가 개별 네트워크 SDK를 직접 호출하지 않습니다.</li>
+        <li><b>Tenjin</b>: <code>optIn/optOut</code> 및 Google DMA <code>setGoogleDMAParameters / optInGoogleDMA / optOutGoogleDMA</code>를 통해 적용됩니다(당사는 Tenjin의 <code>optInOutUsingCMP</code>를 호출하지 않습니다. TCF가 비어 있을 때 이 호출이 당사의 기본 차단 방식 optOut을 덮어쓰기 때문입니다).</li>
+    </ul>
+    <p>Tenjin은 60초 스로틀(<code>setConnectInterval(60s)</code>)로 연결하며 각 <code>onResume</code> 시 다시 연결합니다. 매출은 별도 채널로 보고됩니다. 구독은 <code>subscription(Purchase, price, currency)</code>(마지막 가격 단계 = 정가)를 통해, 일회성 인앱 상품은 <code>transaction</code>을 통해 보고되며, <code>iap_purchase</code> 이벤트에는 이중 집계를 피하기 위해 매출이 포함되지 않습니다.</p>
+    <p>귀하는 UMP 양식을 다시 표시하여(앱 내 설정이 제공되는 경우) 또는 시스템 설정을 통해 동의를 철회할 수 있습니다. 또한 GAID를 재설정하고, “광고 개인 최적화 선택 해제”를 활성화하고, <code>Settings → Push</code> 또는 시스템 알림 설정을 통해 푸시를 비활성화할 수 있습니다.</p>
+
+    <h2>8. 아동의 개인정보</h2>
+    <p>본 앱은 만 13세 미만 아동을 대상으로 하지 않으며, 아동의 데이터를 고의로 수집하지 않습니다. 당사는 <code>setTagForUnderAgeOfConsent(false)</code>로 요청에 태그를 지정하고, 동의 전에는 맞춤형 광고가 표시되지 않도록 기본 차단 조치를 취합니다. 만 13세 미만 아동이 데이터를 제공한 사실을 알게 되면 해당 데이터를 삭제합니다. EEA 사용자가 만 16세 미만인 경우 보호자의 동의가 있는 경우에만 앱을 사용해야 합니다.</p>
+
+    <h2>9. 귀하의 권리</h2>
+    <p>관할 지역(EEA GDPR, 영국 GDPR, 브라질 LGPD, 캘리포니아 CCPA/CPRA 등)에 따라 귀하는 다음과 같은 권리를 가질 수 있습니다. 당사가 보유한 개인정보에 접근할 권리, 부정확한 데이터를 정정할 권리, 데이터를 삭제할 권리, 처리를 제한하거나 처리에 반대할 권리, 이동 가능한 형식으로 데이터를 제공받을 권리, 동의에 근거한 처리에 대한 동의를 철회할 권리, 판매/공유를 선택 해제할 권리(당사는 판매하지 않으며, InMobi <code>setDoNotSell</code>은 귀하의 선택 해제를 존중합니다). 권리를 행사하려면 nqhl259@gmail.com으로 연락하십시오. 당사는 관련 법률이 요구하는 기간 내에 응답합니다.</p>
+
+    <h2>10. 데이터 보안</h2>
+    <p>당사는 합리적인 기술적·조직적 조치를 적용합니다. <code>usesCleartextTraffic=false</code> + <code>network_security_config</code>, HMAC-SHA256 요청 서명(<code>Rapid-Api: v2.&lt;hex&gt;</code>), <code>allowBackup=false</code>, R8 전체 난독화 + 리소스 축소, 16KB 페이지 크기 정렬, 오프라인 법적 문서를 위한 WebView 잠금(<code>javaScriptEnabled=false, allowFileAccess=false</code>). 어떠한 방법도 100% 안전하지는 않습니다.</p>
+
+    <h2>11. 국제 데이터 이전</h2>
+    <p>귀하의 데이터는 귀하의 거주 국가 외의 국가(미국 및 Google, TopOn, Unity, Tencent, Adjust, Tenjin과 중재 광고 네트워크가 운영되는 기타 지역 포함)로 이전되어 처리될 수 있습니다. 필요한 경우 이전은 표준 계약 조항 또는 적정성 결정에 근거합니다.</p>
+
+    <h2>12. 본 방침의 변경</h2>
+    <p>당사는 본 방침을 수시로 업데이트할 수 있습니다. 중대한 변경 사항은 앱 내에 업데이트된 방침을 게시하고 위의 “최종 업데이트” 날짜를 갱신함으로써 통지합니다. 시행일 이후 계속 사용하시면 변경 사항에 동의한 것으로 간주됩니다.</p>
+
+    <h2>13. 문의하기</h2>
+    <p>본 방침이나 당사의 데이터 처리 관행에 대해 질문이나 우려가 있으시면 nqhl259@gmail.com으로 연락해 주십시오. 이용약관 관련 문의는 nqhl259@gmail.com을 이용해 주십시오.</p>
+</body>
+</html>

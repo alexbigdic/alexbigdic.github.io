@@ -19,90 +19,92 @@
 </head>
 <body>
     <h1>ZapReels 隐私政策</h1>
-    <p class="meta">最后更新：2026年9月7日</p>
+    <p class="meta">最后更新：2026年11月6日</p>
 
     <h2>1. 我们收集的信息</h2>
     <ul>
-        <li><b>设备与网络：</b>稳定的匿名安装 ID（<code>deviceId</code>）、系统/应用版本、设备型号、语言与区域标签（含 <code>en/es/pt-BR/zh-CN/de/fr/it</code> 选择）、网络类型、IP 地址（服务端与 SDK 可见）及大致地区。</li>
-        <li><b>广告标识符：</b>Google 广告 ID（GAID/AAID）或等效设备级广告 ID，归因时可能使用。</li>
-        <li><b>使用与内容：</b>观看的剧集、观看进度与位置、解锁历史（<code>unlockIndex</code>）、已看集数/时长、完成的任务、每日签到日期与连续天数、加油包余额、钻石余额与 pendingDelta、首页/插屏/信息流广告曝光计数、评分使用时长、闪屏展示时间及广告互动。</li>
-        <li><b>购买与权益：</b>Play Billing 商品 ID（<code>zapreels_weekly、zapreels_monthly、zapreels_booster_5/10/20、zapreels_diamond_5000/10000/30000/50000</code>）、购买 token、订单签名与 JSON、购买时间、计费价格 micros/币种与定价阶段、订阅到期、待处理购买状态及防重放守卫。</li>
-        <li><b>账户（如创建）：</b>用户 ID、邮箱（如提供）、您分享的资料。现版本为匿名（无需邮箱）；“账户”数据在未来登录前即为匿名安装 ID。</li>
-        <li><b>诊断：</b>Firebase Crashlytics 崩溃堆栈、广告响应信息与付费事件价值 micros/精度/币种（<code>AdValue、responseInfo、adSourceName</code>）用于 ILRD，以及心跳事件队列载荷。</li>
-        <li><b>推送：</b>您允许通知时的 Firebase Cloud Messaging token，以及数据推送载荷（<code>title/body/drama_id/start_ep</code>）。</li>
+        <li><b>设备与网络：</b>稳定的匿名安装 ID（<code>deviceId</code>）、系统/应用版本、设备型号、语言/区域/标签（含 <code>en/es/pt-BR/pt-PT/zh-CN/de/fr/it/fil/id/ja/ko/th/vi</code> 选择）、网络类型、IP 地址（我们的服务端与 SDK 可见）及大致地区。</li>
+        <li><b>广告标识符：</b>Google 广告 ID（GAID/AAID）或等效的设备级广告 ID；在您选择加入时，可通过该 ID 对安装进行归因。</li>
+        <li><b>使用与内容：</b>观看的短剧、观看进度与位置、解锁历史（<code>unlockIndex</code>）、已看集数/时长、完成的任务、每日签到日期与连续天数、加油包额度、钻石余额与 pendingDelta、首页/插屏/信息流广告曝光计数、评分使用时长、闪屏展示时长及广告互动。</li>
+        <li><b>购买与权益：</b>Play Billing 商品 ID（<code>zapreels_weekly, zapreels_monthly, zapreels_booster_5/10/20, zapreels_diamond_5000/10000/30000/50000</code>）、购买 token、订单签名与 JSON、购买时间、计费价格 micros/币种与定价阶段、订阅到期时间、待处理购买状态，以及防重复扣费守卫。</li>
+        <li><b>账户（如创建）：</b>用户 ID、您提供的邮箱、您分享的资料字段。当前版本以匿名方式运行（无需邮箱）；在您选择启用未来的登录功能之前，“账户”项下的数据即匿名安装 ID。</li>
+        <li><b>诊断：</b>经 Firebase Crashlytics 收集的崩溃堆栈、用于 ILRD 的广告响应信息与付费事件价值 micros/精度/币种（<code>AdValue, responseInfo, adSourceName</code>），以及心跳事件队列载荷。</li>
+        <li><b>推送：</b>您允许通知时的 Firebase Cloud Messaging token，以及数据型推送载荷（<code>title/body/drama_id/start_ep</code>）。</li>
         <li><b>归因与来源：</b>延迟深链 URL、点击 ID、活动 ID、Play Install Referrer，以及经 Facebook 应用 ID <code>1431167418901587</code> 的 Meta 安装来源。</li>
     </ul>
 
     <h2>2. 信息收集方式</h2>
-    <p>我们通过以下方式收集信息：(a) 通过 SDK 与应用在设备上自动收集；(b) 您主动提供（如联系客服、创建账户）；(c) 通过第三方合作伙伴（分析、广告、归因、积分墙）；(d) 经 HMAC 签名的后端 API（正式为 <code>https://hwdj.nqlian.com/</code>，测试为测试域名，携带 <code>X-Device-Id、X-Ts、X-Nonce、Rapid-Api v2.HMAC-SHA256</code> 头）；(e) 通过 Google Play Billing 回调与 Play Install Referrer API；(f) 通过您与 UMP 同意表单的交互。</p>
+    <p>我们通过以下方式收集信息：(a) 由我们的 SDK 与应用在设备上自动收集；(b) 您主动提供时（客服消息、创建账户）；(c) 来自第三方合作伙伴（分析、广告、归因）；(d) 通过发往我们后端的 HMAC 签名 API 调用（正式环境为 <code>https://hwdj.nqlian.com/</code>，debug 为测试端点），携带 <code>X-Device-Id, X-Ts, X-Nonce, Rapid-Api v2.HMAC-SHA256</code> 头；(e) 通过 Google Play Billing 回调与 Google Play Install Referrer API；(f) 通过您与 UMP 同意表单的交互。</p>
 
     <h2>3. 第三方 SDK</h2>
-    <p>本应用集成以下 SDK。各 SDK 按其自身隐私政策处理数据；我们建议您查阅。数据可能含 GAID、deviceId、IP、区域、购买 token 与广告事件，仅按下列用途共享。</p>
+    <p>本应用集成以下 SDK。各 SDK 按其自身政策处理数据；我们建议您查阅其政策。数据可能包括 GAID、deviceId、IP、区域、购买 token 与广告事件，仅在所列用途所需的范围内共享。</p>
     <table>
-        <tr><th>类别</th><th>SDK / 提供方</th><th>用途</th><th>隐私政策</th></tr>
-        <tr><td>分析</td><td>Firebase Analytics（Google）</td><td>使用分析、事件记录</td><td>firebase.google.com/policies</td></tr>
-        <tr><td>分析</td><td>Firebase Remote Config（Google）</td><td>功能开关：<code>control_rapid/control_ad/task_config/diamond_config/app_update/subs_pop_config/offerwall_config</code></td><td>firebase.google.com/policies</td></tr>
-        <tr><td>分析/归因</td><td>Adjust（应用 token <code>2sy17xu2vwu8</code>）</td><td>安装归因与活动效果</td><td>adjust.com/terms/privacy</td></tr>
-        <tr><td>分析/归因</td><td>Tenjin（key 受占位 <code>REPLACE_WITH_TENJIN_API_KEY</code> 门控，未配置则不发送）</td><td>归因、DMA、订阅 vs 一次性收入上报</td><td>tenjin.com/privacy</td></tr>
+        <tr><th>类别</th><th>SDK / Provider</th><th>用途</th><th>Policy</th></tr>
+        <tr><td>分析</td><td>Firebase Analytics（Google）</td><td>使用分析与事件记录</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>分析</td><td>Firebase Remote Config（Google）</td><td>功能开关：<code>control_rapid/control_ad/task_config/diamond_config/app_update/subs_pop_config</code></td><td>firebase.google.com/policies</td></tr>
+        <tr><td>分析/归因</td><td>Adjust（应用 token <code>2sy17xu2vwu8</code>）</td><td>安装归因与投放效果衡量</td><td>adjust.com/terms/privacy</td></tr>
+        <tr><td>分析/归因</td><td>Tenjin（key 受门控，停用时为占位值 <code>REPLACE_WITH_TENJIN_API_KEY</code>）</td><td>归因、DMA、订阅与一次性收入的区分上报（ILRD 与购买）</td><td>tenjin.com/privacy</td></tr>
         <tr><td>诊断</td><td>Firebase Crashlytics（Google）</td><td>稳定性与崩溃诊断</td><td>firebase.google.com/policies</td></tr>
         <tr><td>消息</td><td>Firebase Cloud Messaging（Google）</td><td>推送投递（通道 <code>shortdrama_default</code>）</td><td>firebase.google.com/policies</td></tr>
-        <tr><td>广告（聚合）</td><td>Google AdMob 25.4.0</td><td>竞价、瀑布流、<code>ad_impression</code> / <code>adPaid</code> ILRD</td><td>policies.google.com/privacy</td></tr>
-        <tr><td>广告</td><td>Pangle 6.5.1.2</td><td>经 AdMob 聚合</td><td>pangle.io privacy</td></tr>
-        <tr><td>广告</td><td>Liftoff / Vungle 7.7.7</td><td>经 AdMob 聚合（插屏/激励）</td><td>liftoff.io / vungle.com privacy</td></tr>
-        <tr><td>广告</td><td>InMobi 11.4.1</td><td>经 AdMob 聚合</td><td>inmobi.com/privacy</td></tr>
-        <tr><td>积分墙</td><td>Tapjoy / Unity LevelPlay 积分墙 14.8.0</td><td>托管金币积分墙，直连（非聚合）</td><td>tapjoy.com/privacy , unity.com/legal/privacy</td></tr>
+        <tr><td>内容</td><td>HuntShorts.AI 内容 SDK（<code>ai.huntshorts:dramasdk</code>）</td><td>短剧列表、详情、剧集、封面图与带签名的 HLS 播放地址；收藏/点赞/播放进度上报</td><td>huntshorts.ai/privacy.html</td></tr>
+        <tr><td>广告（聚合）</td><td>TopOn 6.6.41</td><td>广告聚合、竞价与瀑布流、付费事件 ILRD</td><td>toponad.com/privacy</td></tr>
+        <tr><td>广告（聚合）</td><td>Unity LevelPlay 9.2.0</td><td>广告聚合、竞价与瀑布流、付费事件 ILRD</td><td>unity.com/legal/privacy</td></tr>
+        <tr><td>广告（网络）</td><td>Google AdMob</td><td>聚合网络：竞价与展示</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>广告（网络）</td><td>Pangle</td><td>聚合网络</td><td>pangle.io privacy</td></tr>
+        <tr><td>广告（网络）</td><td>Liftoff / Vungle</td><td>聚合网络（插屏/激励）</td><td>liftoff.io / vungle.com privacy</td></tr>
+        <tr><td>广告（网络）</td><td>InMobi</td><td>聚合网络</td><td>inmobi.com/privacy</td></tr>
+        <tr><td>广告（网络）</td><td>Meta Audience Network</td><td>聚合网络</td><td>facebook.com/privacy</td></tr>
+        <tr><td>广告（网络）</td><td>Chartboost, BIGO Ads</td><td>聚合网络（BIGO 目前仅经 TopOn）</td><td>chartboost.com/privacy / bigo.sg/privacy</td></tr>
+        <tr><td>播放</td><td>Tencent LiteAV Player SDK（<code>com.tencent.liteav:LiteAVSDK_Player</code>）</td><td>HLS 播放、播放许可校验、画质与播放诊断</td><td>tencent.com/privacy</td></tr>
         <tr><td>支付</td><td>Google Play Billing 8.0</td><td>订阅与内购</td><td>policies.google.com/privacy</td></tr>
         <tr><td>安装</td><td>Google Play Install Referrer</td><td>安装归因</td><td>policies.google.com/privacy</td></tr>
-        <tr><td>归因辅助</td><td>Meta Facebook SDK（应用 ID <code>1431167418901587</code>）</td><td>Tenjin 的 Meta 安装来源解密</td><td>facebook.com/privacy</td></tr>
+        <tr><td>归因辅助</td><td>Meta Facebook SDK（应用 ID <code>1431167418901587</code>）</td><td>供 Tenjin 解密 Meta 安装来源</td><td>facebook.com/privacy</td></tr>
     </table>
-    <p>若 Tenjin 或广告 SDK 因占位/不可用而实例为 <code>null</code>，则不会发送数据。</p>
+    <p>若 Tenjin 或广告 SDK 因占位/不可用而被门控，其实例为 <code>null</code>，不会发送任何数据。</p>
+    <p><b>HuntShorts.AI 内容 SDK</b> 由 HuntShorts.AI 提供（<code>ai.huntshorts:dramasdk</code>），为我们提供短剧内容：列表、详情、剧集、封面图与带签名的 HLS 播放地址。为此，我们向其发送请求体 <code>baseInfo</code>（设备型号、品牌、制造商、设备标识、系统版本与系统语言）、应用标识 <code>com.nq.ZapReels</code>，以及匿名的安装级 ID（<code>deviceId</code>，非账号，卸载重装后会重新生成）；该 ID 由其服务端保存，以保留您的收藏与点赞。收藏、点赞与播放状态/进度会上报给它，用于内容分发（含推荐）与内容统计；您输入的搜索关键词也会发送给它，以返回搜索结果。其隐私政策：<code>https://huntshorts.ai/privacy.html</code>。</p>
 
     <h2>4. 信息使用方式</h2>
-    <p>我们将数据用于：运营剧集目录与 ExoPlayer ViewPager2 播放器（3 播放器 LRU 池）；计算与追踪奖励（7 日签到状态机、看集/看时长/看广告任务、钻石账本 <code>pendingDelta</code> + 服务端快照、按集消耗的加油包额度）；通过 eCPM 瀑布流（<code>control_ad</code>）按位 TTL（SPLASH 4h、ITS/REWARD/PLAY_BACK 1h、FEED 30m）与信息流频次上限投放与衡量广告；应用首期订阅定价阶段并在服务端校验权益；尽力推送可跳转 <code>zapreels://drama</code> 的通知；检测欺诈（时钟防回拨、在途计费守卫）并保证 16 KB 页面兼容；改进体验、履行法定义务并回复支持。</p>
+    <p>我们将数据用于：运营短剧目录，以及在 ViewPager2 画面中运行 Tencent LiteAV 播放器（3 播放器 LRU 池）；计算与追踪奖励（7 日签到状态机、看集/看时长/看广告任务、钻石账本 <code>pendingDelta</code> + 服务端快照、按集消耗的加油包额度）；通过 eCPM 瀑布流（<code>control_ad</code>）投放与衡量广告，并遵循各广告位 TTL（SPLASH 4h、ITS/REWARD/PLAY_BACK 1h、FEED 30m）与信息流频次上限；套用订阅首期定价阶段并在服务端校验权益；发送尽力而为的推送，可深链至 <code>zapreels://drama</code>；检测欺诈（时钟防回拨、在途计费守卫）并确保 16 KB 页面兼容；改进用户体验并履行法定义务；以及回复客服请求。</p>
 
     <h2>5. 数据共享与披露</h2>
-    <p>我们不出售您的个人信息。可能共享的情形包括：</p>
+    <p>我们不出售您的个人信息。我们可能在以下情形共享数据：</p>
     <ul>
-        <li>与 §3 所列 SDK 提供方按所述用途共享（例如向 AdMob/Pangle/Liftoff/InMobi 共享 GAID/IP 以竞价；向 Google Play 共享 deviceId/购买 token；向 Firebase/Tenjin/Adjust 共享 <code>AdValue/responseInfo</code> 用于 ILRD；向 Tapjoy/Unity 及其广告主共享积分墙数据）；</li>
-        <li>与我们的后端 <code>hwdj.nqlian.com</code> 进行 HMAC 校验的 API 调用；</li>
-        <li>按法律要求向执法/监管机构披露；</li>
-        <li>在合并、收购或资产出售时进行转移；</li>
-        <li>经您同意或按您指示共享。</li>
+        <li>与 §3 所列 SDK 提供方按各自所列用途共享（例如向 TopOn 或 LevelPlay 及其聚合的各广告网络共享 GAID/IP 用于竞价；向 Google Play 共享 deviceId/购买 token；向 Firebase/Tenjin/Adjust 共享 <code>AdValue/responseInfo</code> 用于 ILRD；向 Tencent 共享设备与播放元数据用于播放许可校验）；</li>
+        <li>与我们的后端 <code>hwdj.nqlian.com</code> 进行经 HMAC 校验的 API 调用；</li>
+        <li>在法律要求时向执法/监管机构披露；</li>
+        <li>在合并、收购或资产出售中；</li>
+        <li>经您同意或按您指示。</li>
     </ul>
-    <p>Tapjoy 是积分墙金币的托管方；我们不在本地持有金币余额（仅通过 <code>getCurrencyBalance</code> 展示）。</p>
 
     <h2>6. 数据保留</h2>
-    <p>使用/行为数据最长保留 24 个月。聚合匿名分析可能永久保留。本地 <code>UserPrefs</code>（deviceId、语言、钻石/加油包余额、任务/签到历史、首页插屏/信息流计数、评分使用）与 Room 表（<code>history/favorite/ep_cache/event_queue</code>，schema v3）在您清除数据/重装前持续保留；破坏性降级将清除。心跳 WorkManager（15 分钟）将重试 <code>event_queue</code> 直至上传。积分墙金币余额存于 Tapjoy 服务端。账户数据保留至您删除账户或请求删除；我们在验证请求后删除/匿名化，受限于法定保留义务。</p>
+    <p>使用/行为数据最长保留 24 个月。聚合匿名分析数据可能永久保留。本地 <code>UserPrefs</code>（deviceId、语言、钻石/加油包余额、任务/签到历史、首页插屏/信息流计数、评分使用）与 Room 表（<code>history/favorite/ep_cache/event_queue</code>，schema v3）在您清除数据/重装前持续保留；破坏性降级将清除这些数据。心跳 WorkManager（15 分钟）会重试 <code>event_queue</code> 直至上传成功。账户数据保留至您删除账户或请求删除；我们在核实请求后删除/匿名化，但受法定保留义务约束。</p>
 
     <h2>7. 同意、隐私选择与 DMA</h2>
-    <p>应用在首次启动时（按需）在适用地区展示 Google UMP 同意表单。<b>Fail-closed：</b>状态为 <code>UNKNOWN</code> 或 <code>DENIED</code> 时将抑制广告请求（<code>ConsentGate.canRequestAds()</code>）。Debug 构建以记录的覆盖将 <code>UNKNOWN→NOT_REQUIRED</code> 旁路。</p>
-    <p>当您授予/拒绝时，同意将分发至：</p>
+    <p>应用在首次启动时（在需要的情况下）展示 Google UMP 同意表单。<b>Fail-closed：</b>当状态为 <code>UNKNOWN</code> 或 <code>DENIED</code> 时，广告请求将被抑制（<code>ConsentGate.canRequestAds()</code>）。Debug 构建通过会记录日志的覆盖设置将 <code>UNKNOWN→NOT_REQUIRED</code> 旁路。</p>
+    <p>当您授予或拒绝同意后，同意状态将应用于：</p>
     <ul>
-        <li><b>Pangle</b> 经 <code>PAGConsent</code>，</li>
-        <li><b>Liftoff/Vungle</b> 经 <code>VunglePrivacySettings.setGDPRStatus/setCCPAStatus</code>，</li>
-        <li><b>InMobi</b> 经 <code>InMobiPrivacyCompliance.setDoNotSell(!granted)</code>，</li>
-        <li><b>Tapjoy</b> 经 <code>TJPrivacyPolicy setUSPrivacy / setBelowConsentAge / setUsageStatsConsent</code>（subjectToGdpr 硬编码 true），</li>
-        <li><b>Tenjin</b> 经 <code>optIn/optOut</code> 及 Google DMA <code>setGoogleDMAParameters / optInGoogleDMA / optOutGoogleDMA</code>（我们不调用 Tenjin 的 <code>optInOutUsingCMP</code>，否则在 TCF 为空时会覆盖我们 fail-closed 的 optOut）。</li>
+        <li><b>当前生效的广告聚合平台</b>（由远程配置选择 TopOn 或 Unity LevelPlay）：它会把同意状态传递给其运行的每一个网络适配器，因此我们不会直接调用各广告网络的 SDK，</li>
+        <li><b>Tenjin</b> 经 <code>optIn/optOut</code> 及 Google DMA 的 <code>setGoogleDMAParameters / optInGoogleDMA / optOutGoogleDMA</code>（我们不调用 Tenjin 的 <code>optInOutUsingCMP</code>——在 TCF 为空时它会覆盖我们 fail-closed 的 optOut）。</li>
     </ul>
-    <p>Tenjin 以 60 秒节流（<code>setConnectInterval(60s)</code>）连接，并在每次 <code>onResume</code> 重连；收入分通道上报：订阅经 <code>subscription(Purchase, price, currency)</code>（以末 pricing phase 即原价为准），一次性内购经 <code>transaction</code>——<code>iap_purchase</code> 事件不带收入以防双计。</p>
-    <p>您可通过重新展示 UMP 表单（应用内设置可用时）或系统设置撤回同意；也可重置 GAID、开启“选择停用广告个性化”、在“设置 → 推送”或系统通知设置中关闭推送，以及对积分墙 withheld 同意（“赚金币”按钮在未连接时仅提示加载中）。</p>
+    <p>Tenjin 以 60 秒节流（<code>setConnectInterval(60s)</code>）连接，并在每次 <code>onResume</code> 时重连；收入按独立通道上报：订阅经 <code>subscription(Purchase, price, currency)</code>（最后一个定价阶段即常规价），一次性内购经 <code>transaction</code>——<code>iap_purchase</code> 事件不携带收入，以避免重复计费。</p>
+    <p>您可通过重新展示 UMP 表单（应用内设置可用时）或系统设置撤回同意；也可重置 GAID、开启“停用广告个性化”、在 <code>Settings → Push</code> 或系统通知设置中关闭推送。</p>
 
     <h2>8. 儿童隐私</h2>
-    <p>本应用不面向 13 岁以下儿童，亦不会有意收集其数据。我们通过 <code>setTagForUnderAgeOfConsent(false)</code> 标记请求，并在同意前采取 fail-closed 措施避免展示个性化广告。若发现 13 岁以下儿童提供了个人信息，我们将删除。欧盟 16 岁以下用户请在监护人同意下使用。</p>
+    <p>本应用不面向 13 岁以下儿童，亦不会有意收集其数据。我们通过 <code>setTagForUnderAgeOfConsent(false)</code> 标记请求，并在同意前采取 fail-closed 措施避免展示个性化广告。若我们得知 13 岁以下儿童提供了数据，将予删除。欧盟 16 岁以下用户请在监护人同意下使用本应用。</p>
 
     <h2>9. 您的权利</h2>
-    <p>根据您所在司法辖区（欧盟 GDPR、英国 GDPR、巴西 LGPD、美国 CCPA/CPRA 等），您可能享有：访问我们持有的个人数据；更正不准确数据；删除数据；限制或反对处理；以可携格式接收数据；在基于同意的处理中撤回同意；以及选择退出出售/共享（我们不出售；InMobi <code>setDoNotSell</code> 尊重您的退出）。行使权利请联系 nqhl259@gmail.com，我们将在适用法律要求的时限内回应。</p>
+    <p>根据您所在司法辖区（欧盟 GDPR、英国 GDPR、巴西 LGPD、美国加州 CCPA/CPRA 等），您可能享有：访问我们持有的个人数据；更正不准确数据；删除您的数据；限制或反对处理；以可携格式接收数据；在基于同意的处理中撤回同意；以及选择退出出售/共享（我们不出售；InMobi <code>setDoNotSell</code> 尊重您的退出）。行使权利请联系 nqhl259@gmail.com。我们将在适用法律要求的时限内回应。</p>
 
     <h2>10. 数据安全</h2>
-    <p>我们采取合理的技术与组织措施：<code>usesCleartextTraffic=false</code> + <code>network_security_config</code>、HMAC-SHA256 请求签名（<code>Rapid-Api: v2.&lt;hex&gt;</code>）、<code>allowBackup=false</code>、R8 全量混淆 + 资源压缩、16 KB 页面对齐，以及用于离线法务文档的 WebView 加固（<code>javaScriptEnabled=false、allowFileAccess=false</code>）。没有任何方法能保证 100% 安全。</p>
+    <p>我们采取合理的技术与组织措施：<code>usesCleartextTraffic=false</code> + <code>network_security_config</code>、HMAC-SHA256 请求签名（<code>Rapid-Api: v2.&lt;hex&gt;</code>）、<code>allowBackup=false</code>、R8 全量混淆 + 资源压缩、16 KB 页面对齐，以及为离线法务文档加固的 WebView（<code>javaScriptEnabled=false, allowFileAccess=false</code>）。没有任何方法能保证 100% 安全。</p>
 
     <h2>11. 跨境数据传输</h2>
-    <p>您的数据可能被传输并在您居住国以外的国家处理，包括美国及 Google、Adjust、Tenjin、Pangle、Liftoff、InMobi、Tapjoy/Unity 运营的其他地区。按要求时，传输依赖标准合同条款或充分性认定。</p>
+    <p>您的数据可能被传输至您居住国以外的国家或地区处理，包括美国，以及 Google、TopOn、Unity、Tencent、Adjust、Tenjin 与各聚合广告网络运营的其他地区。在需要时，此类传输依据标准合同条款或充分性认定进行。</p>
 
     <h2>12. 政策变更</h2>
-    <p>我们可能不时更新本政策。我们将在应用内发布更新后的政策并更新上方的“最后更新”日期。您在生效后继续使用即表示接受。</p>
+    <p>我们可能不时更新本政策。对于重大变更，我们将在应用内发布更新后的政策（并更新上方的“最后更新”日期）以通知您。您在生效日期后继续使用即构成接受。</p>
 
     <h2>13. 联系我们</h2>
-    <p>如对本政策或我们的数据实践有任何疑问，请联系 nqhl259@gmail.com。条款相关请联系 nqhl259@gmail.com。</p>
+    <p>如对本政策或我们的数据实践有任何疑问或顾虑，请联系 nqhl259@gmail.com。条款相关事宜请联系 nqhl259@gmail.com。</p>
 </body>
 </html>

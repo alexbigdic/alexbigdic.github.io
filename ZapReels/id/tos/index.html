@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ketentuan Layanan</title>
+    <style>
+        body { font-family: -apple-system, "Roboto", sans-serif; background: #0d0d0d; color: #eaeaea; margin: 16px; line-height: 1.55; font-size: 15px; }
+        h1 { font-size: 20px; margin-bottom: 4px; }
+        h2 { font-size: 16px; margin-top: 20px; color: #d8b4ff; }
+        h3 { font-size: 14px; margin-top: 14px; color: #b9a0ff; }
+        p, li { color: #cfcfcf; }
+        a { color: #9dbeff; }
+        .meta { color: #7a7a7a; font-size: 12px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background: #1a1a1a; color: #eaeaea; }
+    </style>
+</head>
+<body>
+    <h1>Ketentuan Layanan ZapReels</h1>
+    <p class="meta">Terakhir diperbarui: November 6, 2026</p>
+
+    <h2>1. Penerimaan Ketentuan</h2>
+    <p>Dengan mengunduh, menginstal, atau menggunakan aplikasi ZapReels ("Aplikasi"), Anda setuju untuk terikat oleh Ketentuan Layanan ini ("Ketentuan"). Jika Anda tidak menyetujui Ketentuan ini, jangan gunakan Aplikasi.</p>
+
+    <h2>2. Kelayakan</h2>
+    <p>Anda harus berusia minimal 13 tahun (atau usia dewasa di yurisdiksi Anda, 16 tahun di EEA bila berlaku) untuk menggunakan Aplikasi. Dengan menggunakan Aplikasi, Anda menyatakan dan menjamin bahwa Anda memenuhi persyaratan usia ini. Jika Anda belum dewasa, orang tua atau wali hukum harus meninjau dan menyetujui Ketentuan ini atas nama Anda. Aplikasi menandai dirinya sebagai tidak ditujukan untuk anak di bawah 13 tahun dan tidak dengan sengaja menerapkan perlakuan yang diarahkan kepada anak.</p>
+
+    <h2>3. Pendaftaran Akun</h2>
+    <p>Aplikasi dapat digunakan tanpa membuat akun. Saat instalasi, kami membuat ID perangkat anonim yang stabil yang mengidentifikasi instalasi Anda untuk masuk, riwayat, dan dukungan. Fitur tertentu mungkin nantinya memerlukan akun; Anda bertanggung jawab menjaga kerahasiaan kredensial apa pun dan atas semua aktivitas di bawah instalasi Anda. Anda setuju untuk memberikan informasi yang akurat dan menjaganya tetap mutakhir. Versi saat ini berjalan dalam mode anonim (identitas ID perangkat); keluar hanya memicu analitik dan tidak dengan sendirinya menghapus data lokal — lihat Kebijakan Privasi untuk penghapusan.</p>
+
+    <h2>4. Item Virtual: Berlian &amp; Paket Booster</h2>
+    <p>Item virtual tidak memiliki nilai moneter di dunia nyata, tidak dapat dialihkan, tidak dapat ditukar dengan uang tunai, dan tidak boleh dijual, dihadiahkan, atau ditukarkan di luar Aplikasi. Kami dapat mengubah, menangguhkan, atau menghentikan item virtual apa pun kapan saja.</p>
+    <h3>4.1 Berlian</h3>
+    <p>Berlian membuka kunci episode individual. Paket dijual sebagai barang sekali pakai di Google Play: 5,000 / 10,000 / 30,000 / 50,000 berlian. Harga ditampilkan dalam mata uang lokal Anda saat pembayaran melalui Google Play Billing (pajak/biaya sesuai berlaku). Setelah pembelian, item harus “dikonsumsi” untuk mengkreditkan saldo Anda; pembelian yang belum dikonsumsi tidak dapat dibeli ulang dan Google Play mengembalikan dananya secara otomatis setelah ~3 hari. Berlian tidak kedaluwarsa, tetapi hangus saat penghentian akun dan tidak dapat dipulihkan setelah penurunan versi basis data lokal yang destruktif.</p>
+    <h3>4.2 Paket Booster</h3>
+    <p>Paket Booster membuka beberapa episode sekaligus: 5 / 10 / 20 episode. Paket ini juga barang sekali pakai dengan aturan konsumsi-dan-pengembalian dana yang sama. Pembelian memberikan kuota (misalnya, “Buka 10 episode”) yang dibelanjakan secara otomatis saat Anda maju melewati episode terkunci. Episode yang memicu pembelian diberikan gratis dan tidak menghabiskan kuota (paket N episode = episode saat ini gratis + N episode berikutnya). Kuota disimpan secara lokal dan dikurangi per episode yang dibuka.</p>
+    <p>Saldo berlian lokal dipelihara sebagai <code>mirror = server snapshot + pendingDelta</code>. Delta tertunda tidak pernah dihapus oleh snapshot server (server tidak melacak pembelanjaan lokal) dan dipulihkan saat aplikasi dimulai dari awal, sehingga pembelanjaan atau pemberian offline tidak “dihidupkan kembali” oleh penyegaran server berikutnya.</p>
+
+    <h2>5. Langganan, Pembayaran, Penawaran Pengantar &amp; Pengembalian Dana</h2>
+    <p>ZapReels menawarkan langganan VIP yang diperpanjang otomatis: Mingguan (<code>zapreels_weekly</code>) dan Bulanan (<code>zapreels_monthly</code>), yang dijual secara eksklusif melalui Google Play Billing Library 8.0. Semua harga ditampilkan dalam mata uang lokal Anda saat pembayaran; Anda ditagih melalui Google Play pada harga reguler setelah periode pengantar apa pun.</p>
+    <h3>5.1 Cara Kerja Langganan</h3>
+    <ul>
+        <li><b>Periode:</b> Mingguan ≈ 7 hari, Bulanan ≈ 30 hari. Periode dan harga yang ditampilkan berasal dari fase harga produk Play; “—” berarti harga belum dimuat.</li>
+        <li><b>Perpanjangan otomatis:</b> Langganan diperpanjang secara otomatis setiap periode hingga dibatalkan. Batalkan setidaknya 24 jam sebelum perpanjangan berikutnya di Google Play (Play Store → Pembayaran &amp; langganan → Langganan → ZapReels → Batalkan). Manfaat tetap aktif hingga akhir periode berbayar.</li>
+        <li><b>Pemulihan:</b> Menginstal ulang atau berganti perangkat memulihkan langganan aktif saat Anda masuk ke akun Google yang sama melalui “Pulihkan Pembelian” (Play Billing <code>queryPurchasesAsync</code> SUBS).</li>
+        <li><b>Verifikasi server:</b> Token/tanda tangan pembelian dan kedaluwarsa diverifikasi di sisi server (<code>POST /subscription/report</code>); kedaluwarsa lokal hanyalah perkiraan dan tidak pernah memberikan akses permanen (0 bukan “selamanya”).</li>
+    </ul>
+    <h3>5.2 Harga Pengantar / Promosi</h3>
+    <p>Dari waktu ke waktu kami menawarkan harga pengantar untuk pelanggan baru sekitar <b>diskon 65%</b> (dihitung secara dinamis sebagai <code>(1 − introPrice/regularPrice) × 100</code>). Penawaran saat ini bila tersedia: <b>Mingguan — 3 minggu pertama dengan harga pengantar, lalu harga reguler/minggu</b>; <b>Bulanan — 2 bulan pertama dengan harga pengantar, lalu harga reguler/bulan</b>. Harga pengantar hanya untuk pelanggan pertama kali, hanya untuk periode pertama, lalu harga reguler berlaku secara otomatis. Lencana “Eksklusif pengguna baru: diskon 65%” dan teks “untuk X pertama seharga ¥Y (reguler ¥Z)” di VIP dan ZapReels Shop mencerminkan fase harga Play secara langsung.</p>
+    <h3>5.3 Perubahan Harga &amp; Uji Coba</h3>
+    <p>Bila uji coba gratis tersedia, itu adalah fase pertama berharga 0; jika tidak, fase pertama adalah harga pengantar yang didiskon. Kami dapat mengubah harga reguler; Anda akan diberi tahu melalui Play dan harus menerimanya untuk melanjutkan. Tidak ada prorata yang diterapkan pada peningkatan/penurunan paket di luar bawaan Play.</p>
+    <h3>5.4 Pengembalian Dana &amp; Chargeback</h3>
+    <p>Pengembalian dana ditangani oleh Google Play sesuai kebijakan pengembalian dananya. Item virtual yang telah dikonsumsi atau diberikan (misalnya, berlian yang dikreditkan, kuota yang diberikan) tidak dapat dikembalikan langsung dalam bentuk uang tunai. Penghindaran Play Billing, tanda terima palsu, atau penyalahgunaan sistem hadiah dapat mengakibatkan penangguhan tanpa pengembalian dana.</p>
+
+    <h2>6. Konten dan Kekayaan Intelektual</h2>
+    <p>Semua drama, video, gambar, teks, grafik, dan konten lainnya dimiliki oleh atau dilisensikan kepada kami. Anda dapat menonton konten secara streaming semata-mata untuk penggunaan pribadi dan non-komersial melalui Aplikasi. Anda tidak boleh merekam, mengunduh, memperbanyak, mendistribusikan ulang, memodifikasi, melakukan scraping, atau membuat karya turunan tanpa izin tertulis sebelumnya. Cache sementara untuk pemutaran dan pustaka native yang memenuhi syarat 16 KB bukanlah lisensi untuk mengunduh.</p>
+
+    <h2>7. Perilaku Pengguna</h2>
+    <p>Anda setuju untuk tidak: (a) menggunakan Aplikasi secara melanggar hukum; (b) mengganggu Aplikasi atau server; (c) mendapatkan akses tanpa izin; (d) menggunakan cara otomatis untuk melakukan scraping atau menggunakan data aplikasi; (e) menghindari perlindungan teknologi; (f) menyalahgunakan sistem hadiah atau check-in (anti-rollback jam); (g) melakukan perulangan, farming, atau memalsukan tayangan iklan, pembelian, atau atribusi (termasuk melewati pengaman peluncuran penagihan 2.5s atau pengaman selama proses berjalan `RewardAdLauncher`); atau (h) menggunakan `REAL_AD_UNITS` dengan ID perangkat non-uji.</p>
+
+    <h2>8. Layanan Pihak Ketiga &amp; Periklanan</h2>
+    <p>Aplikasi menampilkan iklan melalui tumpukan mediasi ganda yang dikendalikan oleh Remote Config <code>control_ad</code>: <b>TopOn</b> (bawaan) atau <b>Unity LevelPlay</b>, dipilih saat aplikasi berjalan dengan pengalihan otomatis. Slotnya adalah <code>SPLASH (4h TTL), ITS_UNLOCK/ITS_NORMAL/REWARD/PLAY_BACK (1h), FEED (30m queue)</code>, ditambah banner bawah di halaman pemutar. Jaringan yang dimediasi melalui mediator terpilih, masing-masing dengan adaptornya sendiri, dapat mencakup:</p>
+    <ul>
+        <li><b>Google AdMob</b> — lelang &amp; penyajian</li>
+        <li><b>Pangle</b> (App ID 8865232)</li>
+        <li><b>Liftoff / Vungle</b></li>
+        <li><b>InMobi</b></li>
+        <li><b>Meta Audience Network</b></li>
+        <li><b>Chartboost</b> dan <b>BIGO Ads</b> (BIGO saat ini hanya melalui TopOn)</li>
+    </ul>
+    <p>Pemutaran video dikirimkan oleh Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>), yang memvalidasi lisensi pemutaran dan memproses data perangkat/pemutaran yang diperlukan untuk mendekode dan melakukan streaming video.</p>
+    <p>Interaksi iklan dapat mengalihkan ke situs/aplikasi pihak ketiga yang diatur oleh ketentuan mereka sendiri. Kami tidak bertanggung jawab atas konten pihak ketiga.</p>
+
+    <h2>9. Notifikasi Push</h2>
+    <p>Melalui Firebase Cloud Messaging (FCM), kami dapat mengirim push khusus data yang dirender secara lokal sebagai notifikasi (saluran <code>shortdrama_default</code>). Notifikasi dapat berisi <code>title/body/drama_id/start_ep</code> yang bertaut langsung ( <code>zapreels://drama?drama_id=&amp;start_ep=</code> ) ke pemutar. Anda dapat menonaktifkan push di dalam aplikasi (<code>Settings → Push</code>) atau di pengaturan notifikasi sistem. Unggahan token push dilakukan dengan upaya terbaik.</p>
+
+    <h2>10. Penghentian</h2>
+    <p>Kami dapat menangguhkan atau menghentikan akses Anda tanpa pemberitahuan sebelumnya jika Anda melanggar Ketentuan ini, melakukan penipuan, atau menimbulkan risiko bagi Aplikasi atau pengguna. Setelah penghentian, hak Anda untuk menggunakan Aplikasi berhenti segera; item virtual/kuota yang belum digunakan hangus dan tidak memberi Anda hak atas pengembalian dana. Langganan berbayar yang aktif tetap aktif hingga periode saat ini berakhir bahkan setelah penghentian Aplikasi (batalkan melalui Google Play). Data lokal (riwayat/favorit/cache/antrean peristiwa) disimpan di Room v3 dan dihapus pada penurunan versi basis data yang destruktif.</p>
+
+    <h2>11. Penafian Jaminan</h2>
+    <p>Aplikasi disediakan berdasarkan “sebagaimana adanya” dan “sebagaimana tersedia”. Sejauh diizinkan oleh hukum, kami menafikan semua jaminan, tersurat maupun tersirat, termasuk kelayakan jual, kesesuaian untuk tujuan tertentu, dan non-pelanggaran. Kami tidak menjamin Aplikasi akan berjalan tanpa gangguan, bebas kesalahan, atau aman. Remote Config dapat menonaktifkan slot iklan apa pun (misalnya, waterfall kosong → tidak ada iklan terisi).</p>
+
+    <h2>12. Pembatasan Tanggung Jawab</h2>
+    <p>Sejauh diizinkan oleh hukum yang berlaku, kami tidak bertanggung jawab atas kerugian tidak langsung, insidental, khusus, konsekuensial, atau punitif yang timbul dari atau berkaitan dengan penggunaan Aplikasi oleh Anda, baik berdasarkan jaminan, kontrak, perbuatan melawan hukum, atau teori hukum lainnya, bahkan jika telah diberitahu tentang kemungkinan kerugian tersebut. Tanggung jawab agregat kami tidak akan melebihi jumlah yang Anda bayarkan kepada kami dalam 12 bulan sebelum klaim.</p>
+
+    <h2>13. Hukum yang Mengatur</h2>
+    <p>Ketentuan ini diatur oleh dan ditafsirkan sesuai dengan hukum yang berlaku di yurisdiksi Anda, tanpa memperhatikan prinsip konflik hukum. Sengketa apa pun akan diselesaikan di pengadilan yang berwenang. Jika Anda berada di EEA, Anda juga mungkin memiliki hak forum perlindungan konsumen yang bersifat wajib di negara tempat tinggal Anda.</p>
+
+    <h2>14. Perubahan Ketentuan Ini</h2>
+    <p>Kami dapat memperbarui Ketentuan ini dari waktu ke waktu. Kami akan memberi tahu Anda tentang perubahan material dengan memposting Ketentuan yang diperbarui di dalam Aplikasi (dan memperbarui tanggal “Terakhir diperbarui” di atas). Penggunaan Anda yang berkelanjutan setelah tanggal efektif merupakan penerimaan. Jika perubahan memengaruhi harga atau ketentuan langganan aktif, Google Play akan meminta persetujuan Anda sebelum perpanjangan berikutnya.</p>
+
+    <h2>15. Hubungi Kami</h2>
+    <p>Jika Anda memiliki pertanyaan tentang Ketentuan ini, silakan hubungi kami di nqhl259@gmail.com. Untuk urusan privasi, gunakan nqhl259@gmail.com.</p>
+</body>
+</html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -19,78 +19,79 @@
 </head>
 <body>
     <h1>Termos de Serviço do ZapReels</h1>
-    <p class="meta">Última atualização: 7 de setembro de 2026</p>
+    <p class="meta">Última atualização: 6 de novembro de 2026</p>
 
-    <h2>1. Aceitação</h2>
-    <p>Ao baixar, instalar ou usar o aplicativo ZapReels ("o Aplicativo"), você concorda com estes Termos de Serviço ("Termos"). Se não concordar, não use o Aplicativo.</p>
+    <h2>1. Aceitação dos Termos</h2>
+    <p>Ao baixar, instalar ou usar o aplicativo ZapReels (“o Aplicativo”), você concorda em ficar vinculado a estes Termos de Serviço (“Termos”). Se você não concordar com estes Termos, não use o Aplicativo.</p>
 
     <h2>2. Elegibilidade</h2>
-    <p>Você deve ter pelo menos 13 anos (ou a maioridade na sua jurisdição, 16 no EEE) para usar o Aplicativo. Ao usar, declara cumprir o requisito. Menores precisam de consentimento de responsável. O Aplicativo é marcado como não direcionado a menores de 13.</p>
+    <p>Você deve ter pelo menos 13 anos (ou a maioridade na sua jurisdição, 16 no EEE quando aplicável) para usar o Aplicativo. Ao usar o Aplicativo, você declara e garante que cumpre esse requisito de idade. Se você for menor de idade, um pai, mãe ou responsável legal deve revisar e consentir com estes Termos em seu nome. O Aplicativo se marca como não direcionado a crianças menores de 13 anos e não aplica intencionalmente tratamento voltado a crianças.</p>
 
     <h2>3. Registro de conta</h2>
-    <p>O Aplicativo funciona sem conta. Na instalação geramos um ID de instalação anônimo estável para login, histórico e suporte. Funções futuras podem exigir conta; você é responsável pela confidencialidade das credenciais. A build atual é anônima (ID de dispositivo); sair apenas dispara analítica e não apaga dados locais — ver Política de Privacidade.</p>
+    <p>O Aplicativo pode ser usado sem criar uma conta. Na instalação, geramos um ID de dispositivo anônimo estável que identifica sua instalação para login, histórico e suporte. Certos recursos podem futuramente exigir uma conta; você é responsável por manter quaisquer credenciais em sigilo e por toda atividade na sua instalação. Você concorda em fornecer informações precisas e mantê-las atualizadas. As versões atuais funcionam em modo anônimo (identidade por ID de dispositivo); sair da conta apenas dispara analítica e não apaga por si só os dados locais — consulte a Política de Privacidade para exclusão.</p>
 
-    <h2>4. Itens virtuais: diamantes, pacotes de reforço e moedas de Offerwall</h2>
-    <p>Itens virtuais não têm valor monetário real, são intransferíveis e não conversíveis em dinheiro. Podemos modificar, suspender ou descontinuá-los a qualquer momento.</p>
+    <h2>4. Itens virtuais: diamantes e pacotes de reforço</h2>
+    <p>Itens virtuais não têm valor monetário no mundo real, são intransferíveis, não são conversíveis em dinheiro e não podem ser vendidos, presenteados ou resgatados fora do Aplicativo. Podemos modificar, suspender ou descontinuar qualquer item virtual a qualquer momento.</p>
     <h3>4.1 Diamantes</h3>
-    <p>Diamantes desbloqueiam episódios individuais. Packs como consumíveis únicos no Google Play: 5.000 / 10.000 / 30.000 / 50.000 diamantes. Preço em sua moeda local no checkout via Google Play Billing. Após compra deve ser “consumido” para creditar o saldo; não consumido não pode ser recomprado e é reembolsado automaticamente após ~3 dias. Diamantes não expiram, mas são perdidos no encerramento da conta.</p>
+    <p>Diamantes desbloqueiam episódios individuais. Os pacotes são vendidos como consumíveis avulsos no Google Play: 5.000 / 10.000 / 30.000 / 50.000 diamantes. O preço é exibido na sua moeda local no momento do pagamento via Google Play Billing (impostos/taxas conforme aplicável). Após a compra, o item deve ser “consumido” para creditar seu saldo; uma compra não consumida não pode ser comprada novamente e o Google Play a reembolsa automaticamente após ~3 dias. Os diamantes não expiram, mas são perdidos no encerramento da conta e não podem ser restaurados após um downgrade destrutivo do banco de dados local.</p>
     <h3>4.2 Pacotes de reforço</h3>
-    <p>Pacotes de reforço desbloqueiam vários episódios: 5 / 10 / 20 episódios. Também consumíveis únicos. A compra concede uma cota (ex. “Desbloqueie 10 episódios”) consumida silenciosamente ao avançar por bloqueados. O episódio que dispara a compra é grátis e não consome cota (pack N = episódio atual grátis + N futuros).</p>
-    <h3>4.3 Moedas de Offerwall (hospedadas pela Tapjoy)</h3>
-    <p>“Ganhe moedas” (Unity LevelPlay / Tapjoy) é um saldo hospedado pela Tapjoy exibido via <code>getCurrencyBalance</code> e creditado via <code>setEarnedCurrencyListener</code>, independente de diamantes. Completar tarefas pode compartilhar seu ID publicitário com Tapjoy e anunciante.</p>
-    <p>Saldo local de diamantes = <code>mirror = snapshot do servidor + pendingDelta</code>. pendingDelta nunca é zerado por snapshot e é restaurado no cold start.</p>
+    <p>Pacotes de reforço desbloqueiam vários episódios de uma vez: 5 / 10 / 20 episódios. Também são consumíveis avulsos com a mesma regra de consumo e reembolso. A compra concede uma cota (por exemplo, “Desbloquear 10 episódios”) que é gasta silenciosamente conforme você avança por episódios bloqueados. O episódio que dispara a compra é concedido gratuitamente e não consome cota (pacote de N episódios = episódio atual grátis + N episódios futuros). A cota é armazenada localmente e decrementada por episódio desbloqueado.</p>
+    <p>O saldo local de diamantes é mantido como <code>mirror = server snapshot + pendingDelta</code>. O delta pendente nunca é zerado por um snapshot do servidor (o servidor não acompanha gastos locais) e é restaurado na inicialização a frio, de modo que gastos ou concessões offline não são “revividos” por uma atualização posterior do servidor.</p>
 
     <h2>5. Assinaturas, pagamentos, ofertas introdutórias e reembolsos</h2>
-    <p>Assinaturas VIP auto-renováveis: Semanal (<code>zapreels_weekly</code>) e Mensal (<code>zapreels_monthly</code>), vendidas exclusivamente via Google Play Billing 8.0.</p>
-    <h3>5.1 Como funciona</h3>
+    <p>O ZapReels oferece assinaturas VIP com renovação automática: Semanal (<code>zapreels_weekly</code>) e Mensal (<code>zapreels_monthly</code>), vendidas exclusivamente pela Google Play Billing Library 8.0. Todos os preços são exibidos na sua moeda local no momento do pagamento; você é cobrado pelo Google Play pelo preço regular após qualquer período introdutório.</p>
+    <h3>5.1 Como funcionam as assinaturas</h3>
     <ul>
-        <li><b>Períodos:</b> Semanal ≈7 dias, Mensal ≈30 dias. Período e preço vêm das fases de preços do Play; “—” = preço ainda não carregado.</li>
-        <li><b>Renovação automática:</b> Renova até cancelar com pelo menos 24h de antecedência em Google Play (Play Store → Pagamentos e assinaturas → Assinaturas → ZapReels → Cancelar). Benefícios permanecem até o fim do período pago.</li>
-        <li><b>Restauração:</b> Reinstalar ou trocar de aparelho restaura a assinatura ativa ao logar na mesma conta Google via “Restaurar compra”.</li>
-        <li><b>Verificação servidor:</b> Token/assinatura e expiração são verificados via <code>POST /subscription/report</code>; expiração local é só estimativa, 0 não é “para sempre”.</li>
+        <li><b>Períodos:</b> Semanal ≈ 7 dias, Mensal ≈ 30 dias. O período e o preço exibidos vêm das fases de preço do produto no Play; “—” significa preço ainda não carregado.</li>
+        <li><b>Renovação automática:</b> A assinatura é renovada automaticamente a cada período até ser cancelada. Cancele pelo menos 24 horas antes da próxima renovação no Google Play (Play Store → Pagamentos e assinaturas → Assinaturas → ZapReels → Cancelar). Os benefícios permanecem ativos até o fim do período pago.</li>
+        <li><b>Restauração:</b> Reinstalar ou trocar de dispositivo restaura uma assinatura ativa quando você entra na mesma conta Google via “Restaurar compra” (Play Billing <code>queryPurchasesAsync</code> SUBS).</li>
+        <li><b>Verificação no servidor:</b> Token/assinatura de compra e expiração são verificados no servidor (<code>POST /subscription/report</code>); a expiração local é apenas uma estimativa e nunca concede acesso perpétuo (0 não significa “para sempre”).</li>
     </ul>
     <h3>5.2 Preço introdutório / promocional</h3>
-    <p>Ocasionalmente oferecemos preço introdutório de aprox. <b>65% OFF</b> (calculado dinamicamente). Oferta atual onde disponível: <b>Semanal — primeiras 3 semanas a preço intro, depois regular/semana</b>; <b>Mensal — primeiros 2 meses a preço intro, depois regular/mês</b>. Apenas para novos assinantes, apenas primeiro período, depois regular automático. Badges “Exclusivo 65% OFF” e cadeias “pelos primeiros X por ¥Y (regular ¥Z)” em VIP e Loja refletem fases vivas do Play.</p>
-    <h3>5.3 Mudanças de preço e trials</h3>
-    <p>Se houver trial gratuito, é primeira fase a 0; caso contrário a primeira fase é o preço intro. Mudanças são notificadas via Play e exigem aceite.</p>
-    <h3>5.4 Reembolsos</h3>
-    <p>Reembolsos via Google Play. Itens virtuais consumidos não são reembolsáveis em dinheiro. Burlar o Billing, recibos falsos ou abuso pode levar à suspensão sem reembolso.</p>
+    <p>De tempos em tempos, oferecemos um preço introdutório de aproximadamente <b>65% OFF</b> para novos assinantes (calculado dinamicamente como <code>(1 − introPrice/regularPrice) × 100</code>). Oferta atual onde disponível: <b>Semanal — primeiras 3 semanas no preço introdutório, depois preço regular/semana</b>; <b>Mensal — primeiros 2 meses no preço introdutório, depois preço regular/mês</b>. O preço introdutório é apenas para assinantes de primeira vez, apenas no primeiro período, e depois o preço regular se aplica automaticamente. Selos “Exclusivo para novos usuários: 65% OFF” e textos “pelos primeiros X por ¥Y (regular ¥Z)” no VIP e na ZapReels Shop refletem as fases de preço vigentes do Play.</p>
+    <h3>5.3 Alterações de preço e testes</h3>
+    <p>Quando existe um teste gratuito, ele é uma primeira fase de preço 0; caso contrário, a primeira fase é o preço introdutório com desconto. Podemos alterar os preços regulares; você será notificado via Play e deverá aceitar para continuar. Nenhum cálculo proporcional é aplicado em upgrade/downgrade além do padrão do Play.</p>
+    <h3>5.4 Reembolsos e estornos</h3>
+    <p>Os reembolsos são tratados pelo Google Play conforme sua política de reembolso. Itens virtuais já consumidos ou concedidos (por exemplo, diamantes creditados, cota concedida) não são diretamente reembolsáveis em dinheiro. A burla do Play Billing, recibos falsos ou abuso do sistema de recompensas podem resultar em suspensão sem reembolso.</p>
 
     <h2>6. Conteúdo e propriedade intelectual</h2>
-    <p>Todos os dramas, vídeos, imagens e textos são de nossa propriedade ou licenciados. Você só pode transmitir para uso pessoal e não comercial. Não pode gravar, baixar, reproduzir, redistribuir, modificar ou criar obras derivadas sem permissão.</p>
+    <p>Todos os dramas, vídeos, imagens, textos, gráficos e demais conteúdos são de nossa propriedade ou licenciados para nós. Você pode transmitir o conteúdo apenas para uso pessoal e não comercial por meio do Aplicativo. Você não pode gravar, baixar, reproduzir, redistribuir, modificar, extrair por scraping ou criar obras derivadas sem permissão prévia por escrito. O cache efêmero para reprodução e a biblioteca nativa compatível com 16 KB não constituem licença para baixar.</p>
 
     <h2>7. Conduta do usuário</h2>
-    <p>Você concorda em não: (a) usar a App ilegalmente; (b) interferir nos servidores; (c) acesso não autorizado; (d) scraping automatizado; (e) burlar proteções; (f) abusar de recompensas, check-in ou Offerwall; (g) loop/farm/spoof de ads, compras ou atribuição (incluindo bypass do guard 2.5s ou RewardAdLauncher); (h) usar <code>REAL_AD_UNITS</code> com IDs não de teste.</p>
+    <p>Você concorda em não: (a) usar o Aplicativo de forma ilegal; (b) interferir no Aplicativo ou nos servidores; (c) obter acesso não autorizado; (d) usar meios automatizados para extrair ou usar dados do aplicativo; (e) burlar proteções tecnológicas; (f) abusar dos sistemas de recompensa ou check-in (anti-retrocesso de relógio); (g) fazer loop, farm ou spoof de visualizações de anúncios, compras ou atribuição (incluindo contornar a proteção de 2.5s do lançamento de cobrança ou a proteção in-flight do `RewardAdLauncher`); ou (h) usar `REAL_AD_UNITS` com IDs de dispositivo que não sejam de teste.</p>
 
-    <h2>8. Serviços de terceiros, publicidade e Offerwall</h2>
-    <p>Anúncios via waterfall mediado pelo Google AdMob controlado por <code>control_ad</code>. Slots: <code>SPLASH (4h), ITS_UNLOCK/ITS_NORMAL/REWARD/PLAY_BACK (1h), FEED (30m fila)</code>. Redes via AdMob:</p>
+    <h2>8. Serviços de terceiros e publicidade</h2>
+    <p>O Aplicativo exibe anúncios por meio de uma pilha de mediação dupla controlada pelo Remote Config <code>control_ad</code>: <b>TopOn</b> (padrão) ou <b>Unity LevelPlay</b>, selecionado em tempo de execução com fallback automático. Os slots são <code>SPLASH (4h TTL), ITS_UNLOCK/ITS_NORMAL/REWARD/PLAY_BACK (1h), FEED (30m queue)</code>, além de um banner inferior na página do player. As redes mediadas pelo mediador selecionado, cada uma com seu próprio adaptador, podem incluir:</p>
     <ul>
-        <li><b>Google AdMob 25.4.0</b> (ID 9801017953687132)</li>
-        <li><b>Pangle 6.5.1.2</b> (ID 8865232)</li>
-        <li><b>Liftoff / Vungle 7.7.7</b> (ID 6a8803e0d03e09dce31fdfe3)</li>
-        <li><b>InMobi 11.4.1</b> (Conta 10000223375)</li>
-        <li><b>Unity LevelPlay / Tapjoy Offerwall 14.8.0</b> — direto, placement <code>Offerwall</code></li>
+        <li><b>Google AdMob</b> — bidding e veiculação</li>
+        <li><b>Pangle</b> (App ID 8865232)</li>
+        <li><b>Liftoff / Vungle</b></li>
+        <li><b>InMobi</b></li>
+        <li><b>Meta Audience Network</b></li>
+        <li><b>Chartboost</b> e <b>BIGO Ads</b> (BIGO atualmente apenas via TopOn)</li>
     </ul>
+    <p>A reprodução de vídeo é fornecida pelo Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>), que valida a licença de reprodução e processa os dados de dispositivo/reprodução necessários para decodificar e transmitir o vídeo.</p>
+    <p>As interações com anúncios podem redirecionar para sites/aplicativos de terceiros regidos por seus próprios termos. Não somos responsáveis pelo conteúdo de terceiros.</p>
 
     <h2>9. Notificações push</h2>
-    <p>Via Firebase Cloud Messaging (canal <code>shortdrama_default</code>) com dados <code>title/body/drama_id/start_ep</code> que abrem <code>zapreels://drama</code>. Desative em <code>Configurações → Push</code> ou sistema.</p>
+    <p>Via Firebase Cloud Messaging (FCM), podemos enviar pushes somente dados renderizados localmente como notificações (canal <code>shortdrama_default</code>). Uma notificação pode conter <code>title/body/drama_id/start_ep</code> que abre um deep link ( <code>zapreels://drama?drama_id=&amp;start_ep=</code> ) no player. Você pode desativar os pushes no aplicativo (<code>Settings → Push</code>) ou nas configurações de notificações do sistema. O envio do token de push é de melhor esforço.</p>
 
     <h2>10. Rescisão</h2>
-    <p>Podemos suspender/encerrar seu acesso sem aviso se violar Termos, fraudar ou representar risco. Itens/quotas não usados são perdidos. Assinaturas pagas permanecem até o fim do período (cancele no Play). Dados locais (history/favorite/cache/queue Room v3) são apagados em downgrade destrutivo.</p>
+    <p>Podemos suspender ou encerrar seu acesso sem aviso prévio se você violar estes Termos, praticar fraude ou representar risco para o Aplicativo ou para os usuários. No encerramento, seu direito de usar o Aplicativo cessa imediatamente; itens virtuais/cotas não utilizados são perdidos e não dão direito a reembolso. Assinaturas pagas ativas permanecem ativas até o fim do período atual mesmo após o encerramento do Aplicativo (cancele pelo Google Play). Os dados locais (histórico/favoritos/cache/fila de eventos) são armazenados no Room v3 e são removidos em um downgrade destrutivo do banco de dados.</p>
 
     <h2>11. Isenção de garantias</h2>
-    <p>App “como está” e “conforme disponível”. Na medida máxima da lei, renunciamos a garantias de comercialização, adequação e não infração. Não garantimos ininterrupção ou ausência de erros.</p>
+    <p>O Aplicativo é fornecido “como está” e “conforme disponível”. Na máxima extensão permitida por lei, renunciamos a todas as garantias, expressas ou implícitas, incluindo comercialização, adequação a uma finalidade específica e não violação. Não garantimos que o Aplicativo será ininterrupto, livre de erros ou seguro. O Remote Config pode desativar qualquer slot de anúncio (por exemplo, waterfall vazio → sem preenchimento).</p>
 
     <h2>12. Limitação de responsabilidade</h2>
-    <p>Não seremos responsáveis por danos indiretos, incidentais, especiais, consequentes ou punitivos. Nossa responsabilidade agregada não excede o pago por você nos 12 meses anteriores.</p>
+    <p>Na máxima extensão permitida pela lei aplicável, não seremos responsáveis por quaisquer danos indiretos, incidentais, especiais, consequenciais ou punitivos decorrentes de ou relacionados ao seu uso do Aplicativo, seja com base em garantia, contrato, ato ilícito ou qualquer outra teoria jurídica, mesmo que tenhamos sido avisados da possibilidade de tais danos. Nossa responsabilidade agregada não excederá o valor que você nos pagou nos 12 meses anteriores à reclamação.</p>
 
     <h2>13. Lei aplicável</h2>
-    <p>Regido pelas leis da sua jurisdição. Disputas nos tribunais competentes. Usuários EEE têm direitos de foro consumidor no país de residência.</p>
+    <p>Estes Termos serão regidos e interpretados de acordo com as leis aplicáveis na sua jurisdição, sem considerar princípios de conflito de leis. Quaisquer disputas serão resolvidas nos tribunais de jurisdição competente. Se você estiver no EEE, também poderá ter direitos obrigatórios de foro de proteção ao consumidor no seu país de residência.</p>
 
     <h2>14. Alterações nestes Termos</h2>
-    <p>Podemos atualizar estes Termos publicando na App e atualizando a data. Uso continuado após vigência constitui aceite. Mudanças de preço de assinatura exigem aceite via Play antes da próxima renovação.</p>
+    <p>Podemos atualizar estes Termos periodicamente. Notificaremos você sobre mudanças materiais publicando os Termos atualizados no Aplicativo (e atualizando a data de “Última atualização” acima). O uso continuado após a data de vigência constitui aceitação. Se as mudanças afetarem o preço ou os termos de uma assinatura ativa, o Google Play buscará sua aceitação antes da próxima renovação.</p>
 
-    <h2>15. Contato</h2>
-    <p>Dúvidas sobre Termos: nqhl259@gmail.com. Privacidade: nqhl259@gmail.com.</p>
+    <h2>15. Fale conosco</h2>
+    <p>Se você tiver alguma dúvida sobre estes Termos, contate-nos em nqhl259@gmail.com. Para assuntos de privacidade, use nqhl259@gmail.com.</p>
 </body>
 </html>

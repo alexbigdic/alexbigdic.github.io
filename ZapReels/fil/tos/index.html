@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mga Tuntunin ng Serbisyo</title>
+    <style>
+        body { font-family: -apple-system, "Roboto", sans-serif; background: #0d0d0d; color: #eaeaea; margin: 16px; line-height: 1.55; font-size: 15px; }
+        h1 { font-size: 20px; margin-bottom: 4px; }
+        h2 { font-size: 16px; margin-top: 20px; color: #d8b4ff; }
+        h3 { font-size: 14px; margin-top: 14px; color: #b9a0ff; }
+        p, li { color: #cfcfcf; }
+        a { color: #9dbeff; }
+        .meta { color: #7a7a7a; font-size: 12px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background: #1a1a1a; color: #eaeaea; }
+    </style>
+</head>
+<body>
+    <h1>Mga Tuntunin ng Serbisyo ng ZapReels</h1>
+    <p class="meta">Huling na-update: Nobyembre 6, 2026</p>
+
+    <h2>1. Pagtanggap ng Mga Tuntunin</h2>
+    <p>Sa pag-download, pag-install, o paggamit ng application na ZapReels ("ang App"), sumasang-ayon kang maging saklaw ng Mga Tuntunin ng Serbisyo na ito ("Mga Tuntunin"). Kung hindi ka sumasang-ayon sa Mga Tuntunin na ito, huwag gamitin ang App.</p>
+
+    <h2>2. Pagiging Karapat-dapat</h2>
+    <p>Dapat kang hindi bababa sa 13 taong gulang (o ang edad ng mayoridad sa iyong hurisdiksyon, 16 sa EEA kung naaangkop) upang gamitin ang App. Sa paggamit ng App, kinakatawan at ginagarantiya mo na natutugunan mo ang kinakailangang edad na ito. Kung wala ka pa sa edad ng mayoridad, dapat suriin ng isang magulang o legal na tagapag-alaga ang Mga Tuntunin na ito at pahintulutan ang mga ito sa iyong ngalan. Itinatakda ng App ang sarili nito bilang hindi nakatuon sa mga batang wala pang 13 taong gulang at hindi sadyang naglalapat ng child-directed treatment.</p>
+
+    <h2>3. Pagpaparehistro ng Account</h2>
+    <p>Magagamit ang App nang hindi gumagawa ng account. Sa pag-install, gumagawa kami ng stable na anonymous na device ID na kumikilala sa iyong installation para sa login, kasaysayan, at suporta. Maaaring mangailangan ng account ang ilang feature sa hinaharap; ikaw ang may pananagutan sa pagpapanatiling kumpidensyal ng anumang kredensyal at sa lahat ng aktibidad sa ilalim ng iyong installation. Sumasang-ayon kang magbigay ng tumpak na impormasyon at panatilihin itong napapanahon. Ang kasalukuyang mga build ay tumatakbo sa anonymous mode (pagkakakilanlang device-ID); ang pag-log out ay nagpapadala lamang ng analytics at hindi nag-aalis sa sarili nito ng lokal na data — tingnan ang Patakaran sa Pagkapribado para sa pag-delete.</p>
+
+    <h2>4. Mga Virtual na Item: Diyamante &amp; Mga Booster Pack</h2>
+    <p>Walang tunay na halagang pampananalapi sa mundo ang mga virtual na item, hindi ito naililipat, hindi maipapalit sa cash, at hindi maaaring ibenta, iregalo, o i-redeem sa labas ng App. Maaari naming baguhin, suspindihin, o itigil ang anumang virtual na item anumang oras.</p>
+    <h3>4.1 Mga Diyamante</h3>
+    <p>Binubuksan ng mga diyamante ang mga indibidwal na episode. Ang mga pack ay ibinebenta bilang one-time consumable sa Google Play: 5,000 / 10,000 / 30,000 / 50,000 diyamante. Ang presyo ay ipinapakita sa iyong lokal na currency sa checkout sa pamamagitan ng Google Play Billing (mga buwis/bayarin ayon sa naaangkop). Pagkatapos ng pagbili, ang item ay dapat i-“consume” upang maikredito sa iyong balanse; ang hindi na-consume na pagbili ay hindi na muling mabibili at awtomatikong ire-refund ito ng Google Play pagkalipas ng ~3 araw. Ang mga diyamante ay hindi nag-eexpire, ngunit nawawala ang mga ito kapag tinapos ang account at hindi maibabalik pagkatapos ng destructive downgrade ng lokal na database.</p>
+    <h3>4.2 Mga Booster Pack</h3>
+    <p>Binubuksan ng mga Booster Pack ang maraming episode nang sabay-sabay: 5 / 10 / 20 episode. Ito rin ay one-time consumable na may parehong patakaran sa consume-at-refund. Ang pagbili ay nagbibigay ng quota (hal., “I-unlock ang 10 episode”) na tahimik na ginagamit habang nagpapatuloy ka sa mga naka-lock na episode. Ang episode na nag-trigger ng pagbili ay ibinibigay nang libre at hindi gumagamit ng quota (N-episode pack = libre ang kasalukuyang episode + N panghinaharap na episode). Ang quota ay nakaimbak nang lokal at binabawasan kada na-unlock na episode.</p>
+    <p>Ang lokal na balanse ng diyamante ay pinapanatili bilang <code>mirror = server snapshot + pendingDelta</code>. Ang pending delta ay hindi kailanman tinatanggal ng server snapshot (hindi sinusubaybayan ng server ang lokal na gastos) at ibinabalik ito sa cold start, kaya ang mga gastos o offline na grant ay hindi “bubuhayin” ng susunod na pag-refresh mula sa server.</p>
+
+    <h2>5. Mga Subscription, Pagbabayad, Mga Introductory Offer &amp; Refund</h2>
+    <p>Naghahandog ang ZapReels ng auto-renewing na VIP subscription: Weekly (<code>zapreels_weekly</code>) at Monthly (<code>zapreels_monthly</code>), na ibinebenta lamang sa pamamagitan ng Google Play Billing Library 8.0. Lahat ng presyo ay ipinapakita sa iyong lokal na currency sa checkout; sinisingil ka sa pamamagitan ng Google Play sa regular na presyo pagkatapos ng anumang introductory period.</p>
+    <h3>5.1 Paano Gumagana ang mga Subscription</h3>
+    <ul>
+        <li><b>Mga Panahon:</b> Weekly ≈ 7 araw, Monthly ≈ 30 araw. Ang ipinapakitang panahon at presyo ay nagmumula sa mga pricing phase ng Play product; ang “—” ay nangangahulugang hindi pa na-load ang presyo.</li>
+        <li><b>Auto-renewal:</b> Awtomatikong nire-renew ang subscription kada panahon hanggang sa ito ay kanselahin. Kanselahin nang hindi bababa sa 24 oras bago ang susunod na renewal sa Google Play (Play Store → Payments &amp; subscriptions → Subscriptions → ZapReels → Cancel). Nananatiling aktibo ang mga benepisyo hanggang sa katapusan ng bayad na panahon.</li>
+        <li><b>Pag-restore:</b> Ang muling pag-install o paglipat ng device ay nagre-restore ng aktibong subscription kapag naka-sign in sa parehong Google account sa pamamagitan ng “Restore Purchase” (Play Billing <code>queryPurchasesAsync</code> SUBS).</li>
+        <li><b>Pag-verify sa server:</b> Ang purchase token/signature at expiry ay vine-verify sa server (<code>POST /subscription/report</code>); ang lokal na expiry ay tantyaman lamang at hindi kailanman nagbibigay ng perpetual na access (ang 0 ay hindi “forever”).</li>
+    </ul>
+    <h3>5.2 Introductory / Promotional na Presyo</h3>
+    <p>Paminsan-minsan, nag-aalok kami ng introductory na presyo para sa bagong subscriber na humigit-kumulang <b>65% OFF</b> (kinakalkula nang dynamic bilang <code>(1 − introPrice/regularPrice) × 100</code>). Kasalukuyang alok kung available: <b>Weekly — unang 3 linggo sa intro na presyo, pagkatapos ay regular na presyo/linggo</b>; <b>Monthly — unang 2 buwan sa intro na presyo, pagkatapos ay regular na presyo/buwan</b>. Ang intro pricing ay para lamang sa mga first-time na subscriber, para sa unang panahon lamang, pagkatapos ay awtomatikong nalalapat ang regular na presyo. Ang mga badge na “Eksklusibo para sa bagong user: 65% OFF” at ang mga string na “para sa unang X sa ¥Y (regular ¥Z)” sa VIP at ZapReels Shop ay sumasalamin sa live na pricing phase ng Play.</p>
+    <h3>5.3 Mga Pagbabago sa Presyo &amp; Trial</h3>
+    <p>Kung mayroong libreng trial, ito ay isang first phase na may 0 na presyo; kung wala, ang unang phase ay ang discounted na intro na presyo. Maaari naming baguhin ang mga regular na presyo; aabisuhan ka sa pamamagitan ng Play at kailangan mong tanggapin upang magpatuloy. Walang proration na inilalapat sa upgrade/downgrade na lampas sa default ng Play.</p>
+    <h3>5.4 Mga Refund &amp; Chargeback</h3>
+    <p>Ang mga refund ay pinangangasiwaan ng Google Play sa ilalim ng patakaran nito sa refund. Ang mga virtual na item na na-consume o naibigay na (hal., naikreditong diyamante, naibigay na quota) ay hindi direktang maire-refund sa cash. Ang pag-iwas sa Play Billing, pekeng resibo, o pag-abuso sa reward system ay maaaring magresulta sa suspension nang walang refund.</p>
+
+    <h2>6. Nilalaman at Intellectual Property</h2>
+    <p>Pagmamay-ari namin o lisensyado sa amin ang lahat ng drama, video, larawan, teksto, graphics, at iba pang nilalaman. Maaari mong i-stream ang nilalaman para lamang sa personal, hindi komersyal na paggamit sa pamamagitan ng App. Hindi ka maaaring mag-record, mag-download, mag-reproduce, mag-redistribute, mag-modify, mag-scrape, o gumawa ng derivative na gawa nang walang paunang nakasulat na pahintulot. Ang ephemeral na pag-cache para sa playback at ang native library na karapat-dapat sa 16 KB ay hindi lisensya para mag-download.</p>
+
+    <h2>7. Pag-uugali ng User</h2>
+    <p>Sumasang-ayon kang hindi: (a) gagamitin ang App nang labag sa batas; (b) makikialam sa App o sa mga server; (c) makakakuha ng hindi awtorisadong access; (d) gagamit ng automated na paraan upang mag-scrape o gumamit ng data ng app; (e) lalabag sa mga teknolohikal na proteksyon; (f) mag-aabuso sa reward o check-in (anti-clock-rollback) na mga sistema; (g) mag-loop, mag-farm, o mag-spoof ng mga ad view, pagbili, o attribution (kabilang ang pag-iwas sa 2.5s billing-launch guard o `RewardAdLauncher` in-flight guard); o (h) gagamit ng `REAL_AD_UNITS` sa mga di-test na device ID.</p>
+
+    <h2>8. Mga Serbisyo ng Ikatlong Partido &amp; Advertising</h2>
+    <p>Nagpapakita ang App ng mga ad sa pamamagitan ng dual mediation stack na kinokontrol ng Remote Config <code>control_ad</code>: <b>TopOn</b> (default) o <b>Unity LevelPlay</b>, na pinipili sa runtime na may automatic fallback. Ang mga slot ay <code>SPLASH (4h TTL), ITS_UNLOCK/ITS_NORMAL/REWARD/PLAY_BACK (1h), FEED (30m queue)</code>, kasama pa ang isang bottom banner sa player page. Ang mga network na minemediate sa pamamagitan ng napiling mediator, na bawat isa ay may sariling adapter, ay maaaring kabilang ang:</p>
+    <ul>
+        <li><b>Google AdMob</b> — bidding &amp; pag-serve</li>
+        <li><b>Pangle</b> (App ID 8865232)</li>
+        <li><b>Liftoff / Vungle</b></li>
+        <li><b>InMobi</b></li>
+        <li><b>Meta Audience Network</b></li>
+        <li><b>Chartboost</b> at <b>BIGO Ads</b> (BIGO sa ngayon ay sa pamamagitan lamang ng TopOn)</li>
+    </ul>
+    <p>Ang video playback ay inihahatid ng Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>), na nagpapatunay ng playback licence at nagpoproseso ng device/playback data na kailangan upang ma-decode at ma-stream ang video.</p>
+    <p>Ang mga interaksyon sa ad ay maaaring mag-redirect sa mga third-party site/app na pinamamahalaan ng kanilang sariling mga tuntunin. Hindi kami responsable sa nilalaman ng ikatlong partido.</p>
+
+    <h2>9. Mga Push Notification</h2>
+    <p>Sa pamamagitan ng Firebase Cloud Messaging (FCM), maaari kaming magpadala ng data-only na push na nire-render nang lokal bilang mga notification (channel <code>shortdrama_default</code>). Ang isang notification ay maaaring maglaman ng <code>title/body/drama_id/start_ep</code> na nagde-deep-link ( <code>zapreels://drama?drama_id=&amp;start_ep=</code> ) papunta sa player. Maaari mong i-disable ang mga push sa app (<code>Settings → Push</code>) o sa mga setting ng notification ng system. Ang pag-upload ng push token ay best-effort.</p>
+
+    <h2>10. Pagwawakas</h2>
+    <p>Maaari naming suspindihin o wakasan ang iyong access nang walang paunang abiso kung lalabag ka sa Mga Tuntunin na ito, gagawa ng pandaraya, o magdudulot ng panganib sa App o sa mga user. Sa pagwawakas, agad na titigil ang iyong karapatang gamitin ang App; ang hindi pa nagamit na virtual na item/quota ay nawawala at hindi nagbibigay sa iyo ng karapatan sa refund. Ang aktibong bayad na subscription ay nananatiling aktibo hanggang sa matapos ang kasalukuyang panahon nito kahit pagkatapos ng pagwawakas ng App (kanselahin sa pamamagitan ng Google Play). Ang lokal na data (kasaysayan, paborito, cache, event queue) ay nakaimbak sa Room v3 at tinatanggal sa isang destructive database downgrade.</p>
+
+    <h2>11. Pagtatanggi sa mga Warranty</h2>
+    <p>Ang App ay ibinibigay sa “as is” at “as available” na batayan. Sa pinakamalawak na lawak na pinahihintulutan ng batas, itinatakwil namin ang lahat ng warranty, hayag man o ipinahiwatig, kabilang ang merchantability, fitness para sa isang partikular na layunin, at non-infringement. Hindi namin ginagarantiyahan na ang App ay walang patid, walang error, o secure. Maaaring i-disable ng Remote Config ang anumang ad slot (hal., walang laman na waterfall → walang fill).</p>
+
+    <h2>12. Limitasyon ng Pananagutan</h2>
+    <p>Sa pinakamalawak na lawak na pinahihintulutan ng naaangkop na batas, hindi kami mananagot sa anumang indirect, incidental, special, consequential, o punitive na pinsala na nagmumula sa o may kaugnayan sa iyong paggamit ng App, nakabatay man sa warranty, kontrata, tort, o anumang iba pang legal na teorya, kahit na ipinaalam sa amin ang posibilidad ng gayong mga pinsala. Ang aming pinagsama-samang pananagutan ay hindi lalampas sa halagang binayaran mo sa amin sa loob ng 12 buwan bago ang claim.</p>
+
+    <h2>13. Namamahalang Batas</h2>
+    <p>Ang Mga Tuntunin na ito ay sasailalim sa mga batas na naaangkop sa iyong hurisdiksyon at bibigyang-kahulugan alinsunod sa mga ito, nang walang pagsasaalang-alang sa mga prinsipyong conflict of law. Ang anumang hindi pagkakaunawaan ay aayusin sa mga hukuman na may karampatang hurisdiksyon. Kung nasa EEA ka, maaaring mayroon ka ring mandatory na consumer-protection venue rights sa iyong bansang tinitirhan.</p>
+
+    <h2>14. Mga Pagbabago sa Mga Tuntuning Ito</h2>
+    <p>Maaari naming i-update ang Mga Tuntunin na ito paminsan-minsan. Aabisuhan ka namin tungkol sa mahahalagang pagbabago sa pamamagitan ng pag-post ng na-update na Mga Tuntunin sa loob ng App (at pag-update ng petsa ng “Huling na-update” sa itaas). Ang patuloy mong paggamit pagkatapos ng petsa ng bisa ay nangangahulugang pagtanggap. Kung may epekto ang mga pagbabago sa presyo o sa mga tuntunin ng isang aktibong subscription, hihingin ng Google Play ang iyong pagtanggap bago ang susunod na renewal.</p>
+
+    <h2>15. Makipag-ugnayan sa Amin</h2>
+    <p>Kung mayroon kang anumang mga tanong tungkol sa Mga Tuntunin na ito, makipag-ugnayan sa amin sa nqhl259@gmail.com. Para sa mga usaping may kinalaman sa pagkapribado, gamitin ang nqhl259@gmail.com.</p>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kebijakan Privasi</title>
+    <style>
+        body { font-family: -apple-system, "Roboto", sans-serif; background: #0d0d0d; color: #eaeaea; margin: 16px; line-height: 1.55; font-size: 15px; }
+        h1 { font-size: 20px; margin-bottom: 4px; }
+        h2 { font-size: 16px; margin-top: 20px; color: #d8b4ff; }
+        h3 { font-size: 14px; margin-top: 12px; color: #b9a0ff; }
+        p, li { color: #cfcfcf; }
+        a { color: #9dbeff; }
+        .meta { color: #7a7a7a; font-size: 12px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background: #1a1a1a; color: #eaeaea; }
+    </style>
+</head>
+<body>
+    <h1>Kebijakan Privasi ZapReels</h1>
+    <p class="meta">Terakhir diperbarui: November 6, 2026</p>
+
+    <h2>1. Informasi yang Kami Kumpulkan</h2>
+    <ul>
+        <li><b>Perangkat &amp; jaringan:</b> ID instalasi anonim yang stabil (<code>deviceId</code>), versi OS/aplikasi, model perangkat, bahasa/locale/tag (termasuk pilihan <code>en/es/pt-BR/pt-PT/zh-CN/de/fr/it/fil/id/ja/ko/th/vi</code>), jenis jaringan, alamat IP (sebagaimana terlihat oleh server dan SDK kami), dan perkiraan wilayah.</li>
+        <li><b>ID Iklan:</b> Google Advertising ID (GAID/AAID) atau ID iklan tingkat perangkat yang setara, dan, bila Anda menyetujuinya, kemampuan untuk mengatribusikan pemasangan melalui ID tersebut.</li>
+        <li><b>Penggunaan &amp; konten:</b> drama yang ditonton, progres &amp; posisi menonton, riwayat pembukaan kunci (<code>unlockIndex</code>), episode/durasi yang ditonton, tugas yang diselesaikan, tanggal &amp; rentetan check-in harian, kuota booster, saldo berlian &amp; delta tertunda, jumlah impresi iklan beranda/interstisial/feed, waktu penggunaan rating, waktu tampil splash, dan interaksi iklan.</li>
+        <li><b>Pembelian &amp; hak akses:</b> ID produk Play Billing (<code>zapreels_weekly, zapreels_monthly, zapreels_booster_5/10/20, zapreels_diamond_5000/10000/30000/50000</code>), token pembelian, tanda tangan &amp; JSON pesanan, waktu pembelian, harga penagihan dalam mikro/mata uang &amp; fase harga, kedaluwarsa langganan, status pembelian tertunda, dan pengaman anti-pengeluaran ganda.</li>
+        <li><b>Akun (jika dibuat):</b> ID pengguna, email jika diberikan, bidang profil yang Anda bagikan. Versi saat ini berjalan anonim (tanpa perlu email); data di bawah “akun” adalah ID instalasi anonim hingga Anda memilih masuk ke akun di masa mendatang.</li>
+        <li><b>Diagnostik:</b> jejak crash melalui Firebase Crashlytics, info respons iklan &amp; nilai peristiwa berbayar dalam mikro/presisi/mata uang (<code>AdValue, responseInfo, adSourceName</code>) untuk ILRD, dan payload antrean peristiwa heartbeat.</li>
+        <li><b>Push:</b> token Firebase Cloud Messaging saat Anda mengizinkan notifikasi, dan payload push khusus data (<code>title/body/drama_id/start_ep</code>).</li>
+        <li><b>Atribusi &amp; referrer:</b> URL tautan langsung tertunda, ID klik, ID kampanye, Play Install Referrer, dan Meta install referrer (melalui ID aplikasi Facebook <code>1431167418901587</code>).</li>
+    </ul>
+
+    <h2>2. Cara Kami Mengumpulkan Informasi</h2>
+    <p>Kami mengumpulkan informasi: (a) secara otomatis di perangkat melalui SDK kami dan Aplikasi; (b) saat Anda memberikannya secara sukarela (pesan dukungan, pembuatan akun); (c) dari mitra pihak ketiga (analitik, iklan, atribusi); (d) melalui panggilan API bertanda tangan HMAC ke backend kami (<code>https://hwdj.nqlian.com/</code> dalam rilis, endpoint uji dalam debug) yang membawa header <code>X-Device-Id, X-Ts, X-Nonce, Rapid-Api v2.HMAC-SHA256</code>; (e) melalui panggilan balik Google Play Billing dan Google Play Install Referrer API; dan (f) melalui interaksi Anda dengan formulir persetujuan UMP.</p>
+
+    <h2>3. SDK Pihak Ketiga</h2>
+    <p>Aplikasi mengintegrasikan SDK berikut. Masing-masing memproses data di bawah kebijakannya sendiri; kami menyarankan Anda untuk meninjaunya. Data dapat mencakup GAID, deviceId, IP, locale, token pembelian, dan peristiwa iklan, yang dibagikan hanya sejauh yang diperlukan untuk tujuan yang tercantum.</p>
+    <table>
+        <tr><th>Kategori</th><th>SDK / Provider</th><th>Tujuan</th><th>Policy</th></tr>
+        <tr><td>Analitik</td><td>Firebase Analytics (Google)</td><td>Analitik penggunaan, pencatatan peristiwa</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Analitik</td><td>Firebase Remote Config (Google)</td><td>Flag fitur: <code>control_rapid/control_ad/task_config/diamond_config/app_update/subs_pop_config</code></td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Analitik / Atribusi</td><td>Adjust (token aplikasi <code>2sy17xu2vwu8</code>)</td><td>Atribusi pemasangan &amp; pengukuran kampanye</td><td>adjust.com/terms/privacy</td></tr>
+        <tr><td>Analitik / Atribusi</td><td>Tenjin (bergantung pada kunci, nilai sementara <code>REPLACE_WITH_TENJIN_API_KEY</code> saat dinonaktifkan)</td><td>Atribusi, DMA, pendapatan langganan vs transaksi (ILRD vs pembelian)</td><td>tenjin.com/privacy</td></tr>
+        <tr><td>Diagnostik</td><td>Firebase Crashlytics (Google)</td><td>Stabilitas &amp; diagnostik crash</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Perpesanan</td><td>Firebase Cloud Messaging (Google)</td><td>Pengiriman push (saluran <code>shortdrama_default</code>)</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Konten</td><td>HuntShorts.AI content SDK (<code>ai.huntshorts:dramasdk</code>)</td><td>Katalog drama, detail, episode, gambar sampul &amp; URL pemutaran HLS bertanda tangan; pelaporan favorit/suka/progres pemutaran</td><td>huntshorts.ai/privacy.html</td></tr>
+        <tr><td>Periklanan (mediasi)</td><td>TopOn 6.6.41</td><td>Mediasi iklan, lelang &amp; waterfall, ILRD peristiwa berbayar</td><td>toponad.com/privacy</td></tr>
+        <tr><td>Periklanan (mediasi)</td><td>Unity LevelPlay 9.2.0</td><td>Mediasi iklan, lelang &amp; waterfall, ILRD peristiwa berbayar</td><td>unity.com/legal/privacy</td></tr>
+        <tr><td>Periklanan (jaringan)</td><td>Google AdMob</td><td>Jaringan mediasi: lelang &amp; penyajian</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Periklanan (jaringan)</td><td>Pangle</td><td>Jaringan mediasi</td><td>pangle.io privacy</td></tr>
+        <tr><td>Periklanan (jaringan)</td><td>Liftoff / Vungle</td><td>Jaringan mediasi (interstisial/berhadiah)</td><td>liftoff.io / vungle.com privacy</td></tr>
+        <tr><td>Periklanan (jaringan)</td><td>InMobi</td><td>Jaringan mediasi</td><td>inmobi.com/privacy</td></tr>
+        <tr><td>Periklanan (jaringan)</td><td>Meta Audience Network</td><td>Jaringan mediasi</td><td>facebook.com/privacy</td></tr>
+        <tr><td>Periklanan (jaringan)</td><td>Chartboost, BIGO Ads</td><td>Jaringan mediasi (BIGO saat ini hanya melalui TopOn)</td><td>chartboost.com/privacy / bigo.sg/privacy</td></tr>
+        <tr><td>Pemutaran</td><td>Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>)</td><td>Pemutaran HLS, validasi lisensi pemutaran, kualitas &amp; diagnostik pemutaran</td><td>tencent.com/privacy</td></tr>
+        <tr><td>Pembayaran</td><td>Google Play Billing 8.0</td><td>Langganan &amp; pembelian dalam aplikasi</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Instalasi</td><td>Google Play Install Referrer</td><td>Atribusi pemasangan</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Pembantu atribusi</td><td>Meta Facebook SDK (ID aplikasi <code>1431167418901587</code>)</td><td>Dekripsi Meta Install Referrer untuk Tenjin</td><td>facebook.com/privacy</td></tr>
+    </table>
+    <p>Jika Tenjin atau SDK iklan dibatasi karena nilai sementara/ketidaktersediaan, instansinya adalah <code>null</code> dan tidak ada data yang dikirim.</p>
+    <p><b>SDK konten HuntShorts.AI</b> dari HuntShorts.AI (<code>ai.huntshorts:dramasdk</code>) menyediakan konten drama: katalog, detail, episode, gambar sampul, dan URL pemutaran HLS bertanda tangan. Untuk itu kami mengirimkan badan permintaan <code>baseInfo</code> (model perangkat, merek, produsen, pengenal perangkat, versi OS, dan bahasa sistem), pengenal aplikasi <code>com.nq.ZapReels</code>, dan ID tingkat instalasi anonim (<code>deviceId</code>; bukan akun, dibuat ulang saat instal ulang), yang disimpannya di sisi server untuk mempertahankan favorit dan suka Anda. Favorit, suka, dan status/progres pemutaran dilaporkan kepadanya untuk distribusi konten (termasuk rekomendasi) dan statistik konten, dan kata kunci pencarian yang Anda ketik dikirim kepadanya untuk mengembalikan hasil. Kebijakan privasinya: <code>https://huntshorts.ai/privacy.html</code>.</p>
+
+    <h2>4. Cara Kami Menggunakan Informasi Anda</h2>
+    <p>Kami menggunakan data untuk: mengoperasikan katalog drama &amp; pemutar Tencent LiteAV di dalam permukaan ViewPager2 dengan pool LRU berisi 3 pemutar; menghitung dan melacak hadiah (mesin status check-in 7 hari, tugas menonton episode/menit/iklan, buku besar berlian <code>pendingDelta</code> + snapshot server, kuota booster per episode); menyajikan dan mengukur iklan melalui waterfall eCPM (<code>control_ad</code>) dengan TTL slot (SPLASH 4 jam, ITS/REWARD/PLAY_BACK 1 jam, FEED 30 menit) dan batas frekuensi feed; menerapkan fase harga langganan pengantar dan memverifikasi hak akses di sisi server; mengirim push dengan upaya terbaik yang bertaut langsung ke <code>zapreels://drama</code>; mendeteksi penipuan (anti-rollback jam, pengaman penagihan selama proses berjalan) dan memastikan kompatibilitas ukuran halaman 16 KB; meningkatkan UX dan memenuhi kewajiban hukum; serta merespons dukungan.</p>
+
+    <h2>5. Pembagian dan Pengungkapan Data</h2>
+    <p>Kami tidak menjual informasi pribadi Anda. Kami dapat membagikan data:</p>
+    <ul>
+        <li>Dengan penyedia SDK di §3 untuk tujuan yang tercantum (misalnya, GAID/IP ke TopOn atau LevelPlay dan jaringan yang mereka mediasi untuk lelang; deviceId/token pembelian ke Google Play; <code>AdValue/responseInfo</code> ke Firebase/Tenjin/Adjust untuk ILRD; metadata perangkat dan pemutaran ke Tencent untuk validasi lisensi pemutaran);</li>
+        <li>Dengan backend kami <code>hwdj.nqlian.com</code> untuk panggilan API yang diverifikasi HMAC;</li>
+        <li>Dengan aparat penegak hukum/regulator bila diwajibkan oleh hukum;</li>
+        <li>Dalam rangka merger/akuisisi/penjualan aset;</li>
+        <li>Dengan persetujuan Anda atau atas arahan Anda.</li>
+    </ul>
+
+    <h2>6. Retensi Data</h2>
+    <p>Data penggunaan/perilaku hingga 24 bulan. Analitik anonim teragregasi dapat disimpan tanpa batas waktu. <code>UserPrefs</code> lokal (deviceId, bahasa, saldo berlian/coach, riwayat tugas/check-in, jumlah interstisial beranda/feed, penggunaan rating) dan tabel Room (<code>history/favorite/ep_cache/event_queue</code>, skema v3) tetap ada hingga Anda menghapus data/instal ulang; penurunan versi yang destruktif akan menghapusnya. WorkManager Heartbeat (15 menit) mencoba ulang <code>event_queue</code> hingga terunggah. Data akun disimpan hingga Anda menghapus akun atau meminta penghapusan; kami menghapus/menganonimkan data atas permintaan yang terverifikasi dengan tetap tunduk pada kewajiban retensi hukum.</p>
+
+    <h2>7. Persetujuan, Pilihan Privasi &amp; DMA</h2>
+    <p>Aplikasi menampilkan formulir persetujuan Google UMP saat peluncuran pertama (bila diwajibkan). <b>Menolak secara bawaan:</b> selama statusnya <code>UNKNOWN</code> atau <code>DENIED</code>, permintaan iklan ditekan (<code>ConsentGate.canRequestAds()</code>). Versi debug melewati <code>UNKNOWN→NOT_REQUIRED</code> dengan penimpaan yang dicatat di log.</p>
+    <p>Saat Anda memberikan/menolak persetujuan, persetujuan diterapkan pada:</p>
+    <ul>
+        <li><b>Mediator iklan yang aktif</b> (TopOn atau Unity LevelPlay, dipilih oleh Remote Config): mediator ini meneruskan status persetujuan ke setiap adaptor jaringan yang dijalankannya, sehingga SDK jaringan individual tidak dipanggil langsung oleh kami,</li>
+        <li><b>Tenjin</b> melalui <code>optIn/optOut</code> plus Google DMA <code>setGoogleDMAParameters / optInGoogleDMA / optOutGoogleDMA</code> (kami tidak memanggil <code>optInOutUsingCMP</code> milik Tenjin — itu akan menimpa penolakan (optOut) bawaan kami saat TCF kosong).</li>
+    </ul>
+    <p>Tenjin terhubung dengan pembatasan 60 detik (<code>setConnectInterval(60s)</code>) dan terhubung kembali pada setiap <code>onResume</code>; pendapatan dilaporkan dalam saluran terpisah: langganan melalui <code>subscription(Purchase, price, currency)</code> (fase harga terakhir = harga reguler) dan pembelian dalam aplikasi sekali beli melalui <code>transaction</code> — peristiwa <code>iap_purchase</code> tidak membawa pendapatan untuk menghindari penghitungan ganda.</p>
+    <p>Anda dapat menarik persetujuan dengan menampilkan kembali formulir UMP (di pengaturan dalam aplikasi bila tersedia) atau melalui pengaturan sistem; Anda juga dapat mereset GAID, mengaktifkan “Tidak ikut Personalisasi Iklan”, menonaktifkan push melalui <code>Settings → Push</code> atau pengaturan notifikasi sistem.</p>
+
+    <h2>8. Privasi Anak</h2>
+    <p>Aplikasi tidak ditujukan untuk anak di bawah 13 tahun dan tidak dengan sengaja mengumpulkan data dari mereka. Kami menandai permintaan dengan <code>setTagForUnderAgeOfConsent(false)</code> dan mengambil langkah-langkah penolakan bawaan untuk menghindari menampilkan iklan yang dipersonalisasi sebelum persetujuan. Jika kami mengetahui bahwa anak di bawah 13 tahun telah memberikan data, kami akan menghapusnya. Pengguna EEA di bawah 16 tahun sebaiknya menggunakan Aplikasi hanya dengan persetujuan wali.</p>
+
+    <h2>9. Hak Anda</h2>
+    <p>Tergantung pada yurisdiksi (EEA GDPR, UK GDPR, Brazil LGPD, California CCPA/CPRA, dll.), Anda mungkin memiliki hak untuk: mengakses data pribadi yang kami simpan; memperbaiki data yang tidak akurat; menghapus data Anda; membatasi atau menolak pemrosesan; menerima data dalam format portabel; menarik persetujuan bila pemrosesan didasarkan pada persetujuan; dan menolak penjualan/pembagian (kami tidak menjual; <code>setDoNotSell</code> InMobi menghormati penolakan Anda). Untuk menggunakan hak Anda, hubungi nqhl259@gmail.com. Kami merespons dalam jangka waktu yang diwajibkan oleh hukum yang berlaku.</p>
+
+    <h2>10. Keamanan Data</h2>
+    <p>Kami menerapkan langkah-langkah teknis dan organisasi yang wajar: <code>usesCleartextTraffic=false</code> + <code>network_security_config</code>, penandatanganan permintaan HMAC-SHA256 (<code>Rapid-Api: v2.&lt;hex&gt;</code>), <code>allowBackup=false</code>, obfuskasi penuh R8 + penyusutan resource, perataan ukuran halaman 16 KB, dan WebView yang dikunci (<code>javaScriptEnabled=false, allowFileAccess=false</code>) untuk dokumen hukum offline. Tidak ada metode yang 100% aman.</p>
+
+    <h2>11. Transfer Data Internasional</h2>
+    <p>Data Anda dapat ditransfer ke dan diproses di negara-negara di luar tempat tinggal Anda, termasuk Amerika Serikat dan wilayah lain tempat Google, TopOn, Unity, Tencent, Adjust, Tenjin, dan jaringan iklan yang dimediasi beroperasi. Bila diwajibkan, transfer mengandalkan Klausul Kontraktual Standar atau keputusan kecukupan.</p>
+
+    <h2>12. Perubahan Kebijakan Ini</h2>
+    <p>Kami dapat memperbarui Kebijakan ini dari waktu ke waktu. Kami akan memberi tahu Anda tentang perubahan material dengan memposting kebijakan yang diperbarui di dalam Aplikasi (dan memperbarui tanggal “Terakhir diperbarui” di atas). Penggunaan Anda yang berkelanjutan setelah tanggal efektif merupakan penerimaan.</p>
+
+    <h2>13. Hubungi Kami</h2>
+    <p>Jika Anda memiliki pertanyaan atau kekhawatiran tentang Kebijakan ini atau praktik data kami, hubungi nqhl259@gmail.com. Untuk urusan Ketentuan, gunakan nqhl259@gmail.com.</p>
+</body>
+</html>
