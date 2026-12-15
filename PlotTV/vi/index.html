@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chính sách quyền riêng tư</title>
+    <style>
+        body { font-family: -apple-system, "Roboto", sans-serif; background: #0d0d0d; color: #eaeaea; margin: 16px; line-height: 1.55; font-size: 15px; }
+        h1 { font-size: 20px; margin-bottom: 4px; }
+        h2 { font-size: 16px; margin-top: 20px; color: #d8b4ff; }
+        h3 { font-size: 14px; margin-top: 12px; color: #b9a0ff; }
+        p, li { color: #cfcfcf; }
+        a { color: #9dbeff; }
+        .meta { color: #7a7a7a; font-size: 12px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background: #1a1a1a; color: #eaeaea; }
+    </style>
+</head>
+<body>
+    <h1>Chính sách quyền riêng tư của PlotTV</h1>
+    <p class="meta">Cập nhật lần cuối: ngày 6 tháng 11 năm 2026</p>
+
+    <h2>1. Thông tin chúng tôi thu thập</h2>
+    <ul>
+        <li><b>Thiết bị &amp; mạng:</b> mã cài đặt ẩn danh ổn định (<code>deviceId</code>), phiên bản hệ điều hành/ứng dụng, kiểu thiết bị, ngôn ngữ/ngôn ngữ khu vực/thẻ (tag) (bao gồm lựa chọn <code>en/es/pt-BR/pt-PT/zh-CN/de/fr/it/fil/id/ja/ko/th/vi</code>), loại mạng, địa chỉ IP (theo ghi nhận của máy chủ và các SDK của chúng tôi), và khu vực gần đúng.</li>
+        <li><b>ID quảng cáo:</b> Google Advertising ID (GAID/AAID) hoặc ID quảng cáo cấp thiết bị tương đương, và khi bạn đã đồng ý, khả năng gán nguồn một lượt cài đặt thông qua ID đó.</li>
+        <li><b>Sử dụng &amp; nội dung:</b> các bộ phim đã xem, tiến độ &amp; vị trí xem, lịch sử mở khóa (<code>unlockIndex</code>), số tập/thời lượng đã xem, các nhiệm vụ đã hoàn thành, ngày điểm danh hằng ngày &amp; chuỗi ngày liên tiếp, hạn mức Booster, số dư kim cương &amp; khoản chênh lệch đang chờ, số lần hiển thị quảng cáo trang chủ/quảng cáo xen kẽ/feed, thời gian sử dụng tính năng đánh giá, thời điểm hiển thị splash, và các tương tác quảng cáo.</li>
+        <li><b>Giao dịch mua &amp; quyền lợi:</b> ID sản phẩm Play Billing (<code>plottv_weekly, plottv_monthly, plottv_booster_5/10/20, plottv_diamond_5000/10000/30000/50000</code>), mã giao dịch (purchase token), chữ ký &amp; JSON của đơn hàng, thời điểm mua, giá tính bằng micro/tiền tệ &amp; các giai đoạn giá của Billing, ngày hết hạn đăng ký, trạng thái giao dịch đang chờ, và các chốt chặn chống chi tiêu trùng lặp.</li>
+        <li><b>Tài khoản (nếu được tạo):</b> ID người dùng, email nếu bạn cung cấp, các trường hồ sơ mà bạn chia sẻ. Các bản dựng hiện tại chạy ẩn danh (không yêu cầu email); dữ liệu thuộc “tài khoản” chính là ID cài đặt ẩn danh cho đến khi bạn chọn tham gia một cơ chế đăng nhập trong tương lai.</li>
+        <li><b>Chẩn đoán:</b> dấu vết sự cố qua Firebase Crashlytics, thông tin phản hồi quảng cáo &amp; giá trị sự kiện trả phí dạng micro/độ chính xác/tiền tệ (<code>AdValue, responseInfo, adSourceName</code>) cho ILRD, và nội dung tải trọng của hàng đợi sự kiện heartbeat.</li>
+        <li><b>Thông báo đẩy:</b> mã token Firebase Cloud Messaging khi bạn cho phép nhận thông báo, và tải trọng đẩy chỉ chứa dữ liệu (<code>title/body/drama_id/start_ep</code>).</li>
+        <li><b>Gán nguồn &amp; người giới thiệu:</b> URL liên kết sâu trì hoãn, click ID, campaign ID, Play Install Referrer, và Meta install referrer (thông qua Facebook app ID <code>1431167418901587</code>).</li>
+    </ul>
+
+    <h2>2. Cách chúng tôi thu thập thông tin</h2>
+    <p>Chúng tôi thu thập thông tin: (a) tự động trên thiết bị thông qua các SDK và Ứng dụng; (b) khi bạn tự nguyện cung cấp (tin nhắn hỗ trợ, tạo tài khoản); (c) từ các đối tác bên thứ ba (phân tích, quảng cáo, gán nguồn); (d) thông qua các lời gọi API có chữ ký HMAC tới máy chủ backend của chúng tôi (<code>https://hwdj.nqlian.com/</code> ở bản phát hành, điểm cuối kiểm thử ở bản debug) mang các tiêu đề <code>X-Device-Id, X-Ts, X-Nonce, Rapid-Api v2.HMAC-SHA256</code>; (e) thông qua các callback của Google Play Billing và API Google Play Install Referrer; và (f) thông qua tương tác của bạn với biểu mẫu đồng ý UMP.</p>
+
+    <h2>3. SDK của bên thứ ba</h2>
+    <p>Ứng dụng tích hợp các SDK sau đây. Mỗi SDK xử lý dữ liệu theo chính sách riêng của mình; chúng tôi khuyến khích bạn xem xét các chính sách đó. Dữ liệu có thể bao gồm GAID, deviceId, IP, ngôn ngữ khu vực, purchase token và các sự kiện quảng cáo, chỉ được chia sẻ trong phạm vi cần thiết cho mục đích được nêu.</p>
+    <table>
+        <tr><th>Danh mục</th><th>SDK / Provider</th><th>Mục đích</th><th>Policy</th></tr>
+        <tr><td>Phân tích</td><td>Firebase Analytics (Google)</td><td>Phân tích việc sử dụng, ghi nhật ký sự kiện</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Phân tích</td><td>Firebase Remote Config (Google)</td><td>Cờ tính năng: <code>control_rapid/control_ad/task_config/diamond_config/app_update/subs_pop_config</code></td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Phân tích / Gán nguồn</td><td>Adjust (mã token ứng dụng <code>2sy17xu2vwu8</code>)</td><td>Gán nguồn cài đặt &amp; đo lường chiến dịch</td><td>adjust.com/terms/privacy</td></tr>
+        <tr><td>Phân tích / Gán nguồn</td><td>Tenjin (yêu cầu khóa, giá trị giữ chỗ <code>REPLACE_WITH_TENJIN_API_KEY</code> khi bị vô hiệu hóa)</td><td>Gán nguồn, DMA, doanh thu đăng ký so với doanh thu giao dịch (ILRD so với mua hàng)</td><td>tenjin.com/privacy</td></tr>
+        <tr><td>Chẩn đoán</td><td>Firebase Crashlytics (Google)</td><td>Độ ổn định &amp; chẩn đoán sự cố</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Nhắn tin</td><td>Firebase Cloud Messaging (Google)</td><td>Gửi thông báo đẩy (kênh <code>shortdrama_default</code>)</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Nội dung</td><td>HuntShorts.AI content SDK (<code>ai.huntshorts:dramasdk</code>)</td><td>Danh mục phim, chi tiết, tập phim, ảnh bìa &amp; URL phát lại HLS có chữ ký; báo cáo yêu thích/thích/tiến độ phát</td><td>huntshorts.ai/privacy.html</td></tr>
+        <tr><td>Quảng cáo (trung gian hòa giải)</td><td>TopOn 6.6.41</td><td>Trung gian hòa giải quảng cáo, đấu giá &amp; waterfall, ILRD cho sự kiện trả phí</td><td>toponad.com/privacy</td></tr>
+        <tr><td>Quảng cáo (trung gian hòa giải)</td><td>Unity LevelPlay 9.2.0</td><td>Trung gian hòa giải quảng cáo, đấu giá &amp; waterfall, ILRD cho sự kiện trả phí</td><td>unity.com/legal/privacy</td></tr>
+        <tr><td>Quảng cáo (mạng quảng cáo)</td><td>Google AdMob</td><td>Mạng được hòa giải: đấu giá &amp; phân phối</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Quảng cáo (mạng quảng cáo)</td><td>Pangle</td><td>Mạng được hòa giải</td><td>pangle.io privacy</td></tr>
+        <tr><td>Quảng cáo (mạng quảng cáo)</td><td>Liftoff / Vungle</td><td>Mạng được hòa giải (quảng cáo xen kẽ/có thưởng)</td><td>liftoff.io / vungle.com privacy</td></tr>
+        <tr><td>Quảng cáo (mạng quảng cáo)</td><td>InMobi</td><td>Mạng được hòa giải</td><td>inmobi.com/privacy</td></tr>
+        <tr><td>Quảng cáo (mạng quảng cáo)</td><td>Meta Audience Network</td><td>Mạng được hòa giải</td><td>facebook.com/privacy</td></tr>
+        <tr><td>Quảng cáo (mạng quảng cáo)</td><td>Chartboost, BIGO Ads</td><td>Mạng được hòa giải (BIGO hiện chỉ qua TopOn)</td><td>chartboost.com/privacy / bigo.sg/privacy</td></tr>
+        <tr><td>Phát lại</td><td>Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>)</td><td>Phát lại HLS, xác thực giấy phép phát lại, chẩn đoán chất lượng &amp; phát lại</td><td>tencent.com/privacy</td></tr>
+        <tr><td>Thanh toán</td><td>Google Play Billing 8.0</td><td>Đăng ký &amp; mua hàng trong ứng dụng</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Cài đặt ứng dụng</td><td>Google Play Install Referrer</td><td>Gán nguồn cài đặt</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Trợ giúp gán nguồn</td><td>Meta Facebook SDK (app ID <code>1431167418901587</code>)</td><td>Giải mã Meta Install Referrer cho Tenjin</td><td>facebook.com/privacy</td></tr>
+    </table>
+    <p>Nếu Tenjin hoặc các SDK quảng cáo bị chặn bởi giá trị giữ chỗ hoặc do không khả dụng, thực thể của chúng là <code>null</code> và không dữ liệu nào được gửi đi.</p>
+    <p><b>HuntShorts.AI content SDK</b> từ HuntShorts.AI (<code>ai.huntshorts:dramasdk</code>) cung cấp nội dung phim: danh mục, chi tiết, tập phim, ảnh bìa và URL phát lại HLS có chữ ký. Để làm việc đó, chúng tôi gửi tới SDK phần thân yêu cầu <code>baseInfo</code> (kiểu thiết bị, thương hiệu, nhà sản xuất, mã định danh thiết bị, phiên bản hệ điều hành và ngôn ngữ hệ thống), mã định danh ứng dụng <code>com.nq.PlotTV</code> và ID cấp bản cài đặt ẩn danh (<code>deviceId</code>; không phải tài khoản, được tạo lại khi cài đặt lại), những dữ liệu này được SDK lưu phía máy chủ để giữ lại mục yêu thích và lượt thích của bạn. Mục yêu thích, lượt thích và trạng thái/tiến độ phát được báo cáo tới SDK nhằm phân phối nội dung (bao gồm gợi ý) và thống kê nội dung, và các từ khóa tìm kiếm bạn nhập được gửi tới SDK để trả về kết quả. Chính sách quyền riêng tư của SDK: <code>https://huntshorts.ai/privacy.html</code>.</p>
+
+    <h2>4. Cách chúng tôi sử dụng thông tin của bạn</h2>
+    <p>Chúng tôi sử dụng dữ liệu để: vận hành danh mục phim &amp; trình phát Tencent LiteAV bên trong một bề mặt ViewPager2 với nhóm LRU 3 trình phát; tính toán và theo dõi phần thưởng (máy trạng thái điểm danh 7 ngày, nhiệm vụ xem tập/phút/quảng cáo, sổ cái kim cương <code>pendingDelta</code> + ảnh chụp máy chủ, hạn mức Booster theo từng tập); phân phối và đo lường quảng cáo qua waterfall eCPM (<code>control_ad</code>) với TTL theo vị trí (SPLASH 4h, ITS/REWARD/PLAY_BACK 1h, FEED 30m) và giới hạn tần suất feed; áp dụng các giai đoạn giá đăng ký ưu đãi và xác minh quyền lợi phía máy chủ; gửi thông báo đẩy theo nỗ lực tối đa có liên kết sâu tới <code>plottv://drama</code>; phát hiện gian lận (chống quay ngược đồng hồ, các chốt chặn thanh toán đang xử lý) và bảo đảm tương thích kích thước trang 16 KB; cải thiện trải nghiệm người dùng và thực hiện các nghĩa vụ pháp lý; và phản hồi yêu cầu hỗ trợ.</p>
+
+    <h2>5. Chia sẻ và tiết lộ dữ liệu</h2>
+    <p>Chúng tôi không bán thông tin cá nhân của bạn. Chúng tôi có thể chia sẻ dữ liệu:</p>
+    <ul>
+        <li>Với các nhà cung cấp SDK tại §3 cho các mục đích đã nêu của họ (ví dụ: GAID/IP cho TopOn hoặc LevelPlay và các mạng mà họ hòa giải để đấu giá; deviceId/purchase token cho Google Play; <code>AdValue/responseInfo</code> cho Firebase/Tenjin/Adjust để tính ILRD; siêu dữ liệu thiết bị và phát lại cho Tencent để xác thực giấy phép phát lại);</li>
+        <li>Với máy chủ backend của chúng tôi <code>hwdj.nqlian.com</code> cho các lời gọi API được xác thực bằng HMAC;</li>
+        <li>Với cơ quan thực thi pháp luật/cơ quan quản lý khi pháp luật yêu cầu;</li>
+        <li>Trong trường hợp sáp nhập/mua lại/bán tài sản;</li>
+        <li>Khi có sự đồng ý hoặc theo chỉ dẫn của bạn.</li>
+    </ul>
+
+    <h2>6. Thời gian lưu trữ dữ liệu</h2>
+    <p>Dữ liệu sử dụng/hành vi được lưu tối đa 24 tháng. Dữ liệu phân tích ẩn danh tổng hợp có thể được lưu vô thời hạn. <code>UserPrefs</code> cục bộ (deviceId, ngôn ngữ, số dư kim cương/coach, lịch sử nhiệm vụ/điểm danh, số lần hiển thị quảng cáo trang chủ/feed, việc sử dụng tính năng đánh giá) và các bảng Room (<code>history/favorite/ep_cache/event_queue</code>, lược đồ v3) tồn tại cho đến khi bạn xóa dữ liệu/cài đặt lại; một lần hạ cấp phá hủy dữ liệu (destructive downgrade) sẽ xóa chúng. Heartbeat WorkManager (15 phút) thử lại <code>event_queue</code> cho đến khi tải lên thành công. Dữ liệu tài khoản được lưu cho đến khi bạn xóa tài khoản hoặc yêu cầu xóa; chúng tôi xóa/ẩn danh hóa theo yêu cầu đã xác minh, tùy thuộc nghĩa vụ lưu trữ theo pháp luật.</p>
+
+    <h2>7. Sự đồng ý, lựa chọn quyền riêng tư &amp; DMA</h2>
+    <p>Ứng dụng hiển thị biểu mẫu đồng ý Google UMP trong lần khởi chạy đầu tiên (khi được yêu cầu). <b>Đóng khi không chắc chắn (fail-closed):</b> khi trạng thái là <code>UNKNOWN</code> hoặc <code>DENIED</code>, các yêu cầu quảng cáo bị chặn (<code>ConsentGate.canRequestAds()</code>). Các bản dựng debug bỏ qua <code>UNKNOWN→NOT_REQUIRED</code> bằng một ghi đè có ghi nhật ký.</p>
+    <p>Khi bạn cấp/thu hồi sự đồng ý, trạng thái đồng ý được áp dụng cho:</p>
+    <ul>
+        <li><b>Trình trung gian quảng cáo đang hoạt động</b> (TopOn hoặc Unity LevelPlay, do Remote Config lựa chọn): trình này truyền trạng thái đồng ý tới mọi bộ điều hợp mạng mà nó chạy, vì vậy bản thân chúng tôi không gọi trực tiếp các SDK mạng riêng lẻ,</li>
+        <li><b>Tenjin</b> thông qua <code>optIn/optOut</code> cùng Google DMA <code>setGoogleDMAParameters / optInGoogleDMA / optOutGoogleDMA</code> (chúng tôi không gọi <code>optInOutUsingCMP</code> của Tenjin — lệnh đó sẽ ghi đè optOut fail-closed của chúng tôi khi TCF trống).</li>
+    </ul>
+    <p>Tenjin kết nối với giới hạn 60 giây (<code>setConnectInterval(60s)</code>) và kết nối lại mỗi lần <code>onResume</code>; doanh thu được báo cáo theo các kênh riêng: đăng ký qua <code>subscription(Purchase, price, currency)</code> (giai đoạn giá cuối cùng = giá thông thường) và mua hàng một lần trong ứng dụng qua <code>transaction</code> — các sự kiện <code>iap_purchase</code> không mang doanh thu để tránh tính trùng.</p>
+    <p>Bạn có thể rút lại sự đồng ý bằng cách hiển thị lại biểu mẫu UMP (trong phần cài đặt của ứng dụng khi có) hoặc qua cài đặt hệ thống; bạn cũng có thể đặt lại GAID, bật “Từ chối cá nhân hóa quảng cáo”, tắt thông báo đẩy qua <code>Settings → Push</code> hoặc trong cài đặt thông báo của hệ thống.</p>
+
+    <h2>8. Quyền riêng tư của trẻ em</h2>
+    <p>Ứng dụng không hướng tới trẻ em dưới 13 tuổi và không cố ý thu thập dữ liệu của trẻ em. Chúng tôi gắn thẻ cho các yêu cầu bằng <code>setTagForUnderAgeOfConsent(false)</code> và thực hiện các bước fail-closed để tránh hiển thị quảng cáo cá nhân hóa trước khi có sự đồng ý. Nếu chúng tôi biết một trẻ em dưới 13 tuổi đã cung cấp dữ liệu, chúng tôi sẽ xóa dữ liệu đó. Người dùng EEA dưới 16 tuổi chỉ nên sử dụng Ứng dụng khi có sự đồng ý của người giám hộ.</p>
+
+    <h2>9. Các quyền của bạn</h2>
+    <p>Tùy thuộc khu vực tài phán (GDPR của EEA, UK GDPR, LGPD của Brazil, CCPA/CPRA của California, v.v.), bạn có thể có quyền: truy cập dữ liệu cá nhân mà chúng tôi nắm giữ; chỉnh sửa dữ liệu không chính xác; xóa dữ liệu của bạn; hạn chế hoặc phản đối việc xử lý; nhận dữ liệu ở định dạng có thể chuyển giao; rút lại sự đồng ý khi việc xử lý dựa trên sự đồng ý; và từ chối việc bán/chia sẻ (chúng tôi không bán; <code>setDoNotSell</code> của InMobi tôn trọng lựa chọn từ chối của bạn). Để thực hiện các quyền của mình, hãy liên hệ nqhl259@gmail.com. Chúng tôi phản hồi trong khung thời gian mà pháp luật hiện hành yêu cầu.</p>
+
+    <h2>10. Bảo mật dữ liệu</h2>
+    <p>Chúng tôi áp dụng các biện pháp kỹ thuật và tổ chức hợp lý: <code>usesCleartextTraffic=false</code> + <code>network_security_config</code>, ký yêu cầu bằng HMAC-SHA256 (<code>Rapid-Api: v2.&lt;hex&gt;</code>), <code>allowBackup=false</code>, làm rối toàn bộ bằng R8 + thu gọn tài nguyên, căn chỉnh kích thước trang 16 KB, và WebView được khóa chặt (<code>javaScriptEnabled=false, allowFileAccess=false</code>) cho các tài liệu pháp lý ngoại tuyến. Không phương pháp nào an toàn 100%.</p>
+
+    <h2>11. Chuyển dữ liệu quốc tế</h2>
+    <p>Dữ liệu của bạn có thể được chuyển tới và xử lý tại các quốc gia ngoài nơi cư trú của bạn, bao gồm Hoa Kỳ và các khu vực khác nơi Google, TopOn, Unity, Tencent, Adjust, Tenjin và các mạng quảng cáo được hòa giải đang hoạt động. Khi được yêu cầu, việc chuyển dữ liệu dựa trên các Điều khoản hợp đồng tiêu chuẩn (Standard Contractual Clauses) hoặc các quyết định về mức độ bảo vệ tương đương (adequacy decisions).</p>
+
+    <h2>12. Thay đổi đối với Chính sách này</h2>
+    <p>Chúng tôi có thể cập nhật Chính sách này theo thời gian. Chúng tôi sẽ thông báo cho bạn về các thay đổi trọng yếu bằng cách đăng chính sách đã cập nhật trong Ứng dụng (và cập nhật ngày “Cập nhật lần cuối” ở trên). Việc bạn tiếp tục sử dụng sau ngày có hiệu lực được coi là chấp nhận Chính sách này.</p>
+
+    <h2>13. Liên hệ</h2>
+    <p>Nếu bạn có câu hỏi hoặc quan ngại về Chính sách này hoặc các hoạt động xử lý dữ liệu của chúng tôi, hãy liên hệ nqhl259@gmail.com. Đối với các vấn đề về Điều khoản, vui lòng dùng nqhl259@gmail.com.</p>
+</body>
+</html>

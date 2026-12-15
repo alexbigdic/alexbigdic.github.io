@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>プライバシーポリシー</title>
+    <style>
+        body { font-family: -apple-system, "Roboto", sans-serif; background: #0d0d0d; color: #eaeaea; margin: 16px; line-height: 1.55; font-size: 15px; }
+        h1 { font-size: 20px; margin-bottom: 4px; }
+        h2 { font-size: 16px; margin-top: 20px; color: #d8b4ff; }
+        h3 { font-size: 14px; margin-top: 12px; color: #b9a0ff; }
+        p, li { color: #cfcfcf; }
+        a { color: #9dbeff; }
+        .meta { color: #7a7a7a; font-size: 12px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background: #1a1a1a; color: #eaeaea; }
+    </style>
+</head>
+<body>
+    <h1>PlotTV プライバシーポリシー</h1>
+    <p class="meta">最終更新日: 2026年11月6日</p>
+
+    <h2>1. 収集する情報</h2>
+    <ul>
+        <li><b>デバイス &amp; ネットワーク：</b>安定した匿名のインストールID（<code>deviceId</code>）、OS／アプリのバージョン、デバイスの機種、言語／ロケール／タグ（<code>en/es/pt-BR/pt-PT/zh-CN/de/fr/it/fil/id/ja/ko/th/vi</code> の選択を含みます）、ネットワークの種類、IPアドレス（当社サーバーおよびSDKから見えるもの）、ならびにおおよその地域。</li>
+        <li><b>広告識別子：</b>Google広告ID（GAID/AAID）またはそれに相当するデバイス単位の広告ID、およびオプトインされている場合は、そのIDによってインストールを帰属させる機能。</li>
+        <li><b>利用状況 &amp; コンテンツ：</b>視聴したドラマ、視聴の進捗 &amp; 再生位置、アンロック履歴（<code>unlockIndex</code>）、視聴したエピソード数／視聴時間、完了したタスク、毎日のチェックインの日付 &amp; 連続日数、ブースターの残量、ダイヤモンド残高 &amp; 保留中の差分（pending delta）、ホーム／インタースティシャル／フィード広告のインプレッション数、評価機能の利用時間、スプラッシュの表示時間、広告の操作。</li>
+        <li><b>購入 &amp; 権利：</b>Play Billingの商品ID（<code>plottv_weekly, plottv_monthly, plottv_booster_5/10/20, plottv_diamond_5000/10000/30000/50000</code>）、購入トークン、注文の署名 &amp; JSON、購入時刻、請求価格のマイクロ単位／通貨 &amp; 価格フェーズ、サブスクリプションの有効期限、保留中の購入状態、および二重支出を防ぐためのガード。</li>
+        <li><b>アカウント（作成した場合）：</b>ユーザーID、提供された場合のメールアドレス、あなたが共有するプロフィール項目。現在のビルドは匿名（メール不要）で動作しており、「アカウント」に含まれるデータは、将来のログインにオプトインするまでの匿名インストールIDです。</li>
+        <li><b>診断情報：</b>Firebase Crashlyticsによるクラッシュトレース、ILRDのための広告レスポンス情報 &amp; 支払いイベントの金額（マイクロ単位）／精度／通貨（<code>AdValue, responseInfo, adSourceName</code>）、ならびにハートビートのイベントキュー送信データ。</li>
+        <li><b>プッシュ通知：</b>通知を許可した場合のFirebase Cloud Messagingトークン、およびデータ専用プッシュのペイロード（<code>title/body/drama_id/start_ep</code>）。</li>
+        <li><b>帰属 &amp; リファラー：</b>遅延ディープリンクのURL、クリックID、キャンペーンID、Play Install Referrer、およびMetaインストールリファラー（FacebookアプリID <code>1431167418901587</code> 経由）。</li>
+    </ul>
+
+    <h2>2. 情報の収集方法</h2>
+    <p>当社は次の方法で情報を収集します：(a) 当社のSDKおよび本アプリを通じてデバイス上で自動的に、(b) あなたが自発的に提供した場合（サポートへのメッセージ、アカウントの作成）、(c) 第三者のパートナー（分析、広告、帰属）から、(d) 当社バックエンドへのHMAC署名付きAPI呼び出し（リリース版では <code>https://hwdj.nqlian.com/</code>、デバッグ版ではテスト用エンドポイント）で、<code>X-Device-Id, X-Ts, X-Nonce, Rapid-Api v2.HMAC-SHA256</code> ヘッダーを伴うもの、(e) Google Play BillingのコールバックおよびGoogle Play Install Referrer API、(f) UMP同意フォームへのあなたの操作。</p>
+
+    <h2>3. 第三者SDK</h2>
+    <p>本アプリは以下のSDKを組み込んでいます。各SDKはそれぞれ独自のポリシーに基づいてデータを処理しており、内容をご確認いただくことをおすすめします。データにはGAID、deviceId、IPアドレス、ロケール、購入トークン、広告イベントが含まれる場合があり、記載された目的に必要な範囲でのみ共有されます。</p>
+    <table>
+        <tr><th>カテゴリ</th><th>SDK / Provider</th><th>目的</th><th>Policy</th></tr>
+        <tr><td>分析</td><td>Firebase Analytics（Google）</td><td>利用状況の分析、イベントの記録</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>分析</td><td>Firebase Remote Config（Google）</td><td>機能フラグ：<code>control_rapid/control_ad/task_config/diamond_config/app_update/subs_pop_config</code></td><td>firebase.google.com/policies</td></tr>
+        <tr><td>分析／帰属</td><td>Adjust（アプリトークン <code>2sy17xu2vwu8</code>）</td><td>インストールの帰属 &amp; キャンペーン測定</td><td>adjust.com/terms/privacy</td></tr>
+        <tr><td>分析／帰属</td><td>Tenjin（キーによりゲートされ、無効時はプレースホルダー <code>REPLACE_WITH_TENJIN_API_KEY</code>）</td><td>帰属、DMA、サブスクリプションとトランザクションの収益（ILRDと購入）</td><td>tenjin.com/privacy</td></tr>
+        <tr><td>診断</td><td>Firebase Crashlytics（Google）</td><td>安定性 &amp; クラッシュ診断</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>メッセージング</td><td>Firebase Cloud Messaging（Google）</td><td>プッシュ配信（チャネル <code>shortdrama_default</code>）</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>コンテンツ</td><td>HuntShorts.AI content SDK（<code>ai.huntshorts:dramasdk</code>）</td><td>ドラマのカタログ、詳細、エピソード、カバー画像 &amp; 署名付きHLS再生URL；お気に入り／いいね／再生進捗の報告</td><td>huntshorts.ai/privacy.html</td></tr>
+        <tr><td>広告（メディエーション）</td><td>TopOn 6.6.41</td><td>広告のメディエーション、ビディング &amp; ウォーターフォール、支払いイベントのILRD</td><td>toponad.com/privacy</td></tr>
+        <tr><td>広告（メディエーション）</td><td>Unity LevelPlay 9.2.0</td><td>広告のメディエーション、ビディング &amp; ウォーターフォール、支払いイベントのILRD</td><td>unity.com/legal/privacy</td></tr>
+        <tr><td>広告（ネットワーク）</td><td>Google AdMob</td><td>メディエーション対象ネットワーク：ビディング &amp; 配信</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>広告（ネットワーク）</td><td>Pangle</td><td>メディエーション対象ネットワーク</td><td>pangle.io privacy</td></tr>
+        <tr><td>広告（ネットワーク）</td><td>Liftoff / Vungle</td><td>メディエーション対象ネットワーク（インタースティシャル／リワード）</td><td>liftoff.io / vungle.com privacy</td></tr>
+        <tr><td>広告（ネットワーク）</td><td>InMobi</td><td>メディエーション対象ネットワーク</td><td>inmobi.com/privacy</td></tr>
+        <tr><td>広告（ネットワーク）</td><td>Meta Audience Network</td><td>メディエーション対象ネットワーク</td><td>facebook.com/privacy</td></tr>
+        <tr><td>広告（ネットワーク）</td><td>Chartboost, BIGO Ads</td><td>メディエーション対象ネットワーク（BIGOは現在TopOn経由のみ）</td><td>chartboost.com/privacy / bigo.sg/privacy</td></tr>
+        <tr><td>再生</td><td>Tencent LiteAV Player SDK（<code>com.tencent.liteav:LiteAVSDK_Player</code>）</td><td>HLS再生、再生ライセンスの検証、品質 &amp; 再生の診断</td><td>tencent.com/privacy</td></tr>
+        <tr><td>支払い</td><td>Google Play Billing 8.0</td><td>サブスクリプション &amp; アプリ内購入</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>インストール</td><td>Google Play Install Referrer</td><td>インストールの帰属</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>帰属ヘルパー</td><td>Meta Facebook SDK（アプリID <code>1431167418901587</code>）</td><td>TenjinのためのMeta Install Referrerの復号</td><td>facebook.com/privacy</td></tr>
+    </table>
+    <p>Tenjinまたは広告SDKがプレースホルダーや利用不可の状態によってゲートされている場合、そのインスタンスは <code>null</code> となり、データは送信されません。</p>
+    <p><b>HuntShorts.AIコンテンツSDK</b>（HuntShorts.AI提供、<code>ai.huntshorts:dramasdk</code>）は、ドラマのコンテンツ（カタログ、詳細、エピソード、カバー画像、署名付きHLS再生URL）を提供します。そのために当社は、リクエスト本文の <code>baseInfo</code>（デバイスの機種、ブランド、製造元、デバイス識別子、OSバージョン、システム言語）、アプリ識別子 <code>com.nq.PlotTV</code>、および匿名のインストール単位ID（<code>deviceId</code>。アカウントではなく、再インストール時に再生成されます）を同SDKに送信し、同SDKはこれらをお気に入りやいいねを保持するためにサーバー側で保管します。お気に入り、いいね、再生状況／進捗は、コンテンツ配信（レコメンドを含みます）およびコンテンツ統計のために同SDKへ報告され、あなたが入力した検索キーワードは検索結果を返すために同SDKへ送信されます。同SDKのプライバシーポリシー：<code>https://huntshorts.ai/privacy.html</code>。</p>
+
+    <h2>4. 情報の利用目的</h2>
+    <p>当社は、次の目的でデータを利用します：ViewPager2のサーフェス内で3プレーヤーのLRUプールを備えたドラマのカタログ &amp; Tencent LiteAVプレーヤーを動作させること、特典（7日間のチェックイン状態マシン、タスクの視聴エピソード数／視聴分数／広告視聴、ダイヤモンド台帳の <code>pendingDelta</code> とサーバースナップショット、エピソード単位のブースター枠）を計算および追跡すること、スロットごとのTTL（SPLASH 4時間、ITS／REWARD／PLAY_BACK 1時間、FEED 30分）とフィードの表示頻度上限を伴うeCPMウォーターフォール（<code>control_ad</code>）を通じて広告を配信および計測すること、サブスクリプションの初回価格フェーズを適用し権利をサーバー側で検証すること、<code>plottv://drama</code> へディープリンクするベストエフォートのプッシュ通知を送信すること、不正行為（時計の巻き戻し検知、請求処理中の多重実行ガード）を検出し、16 KBページサイズへの互換性を確保すること、UXを改善し法的義務を果たすこと、およびサポートに対応すること。</p>
+
+    <h2>5. データの共有および開示</h2>
+    <p>当社はあなたの個人情報を販売しません。次の場合にデータを共有することがあります：</p>
+    <ul>
+        <li>第3条に記載されたSDK提供者との間で、それぞれの記載目的のために（例：ビディングのためにGAID/IPをTopOnまたはLevelPlayおよびそれらがメディエーションする各ネットワークへ、deviceId／購入トークンをGoogle Playへ、ILRDのために <code>AdValue/responseInfo</code> をFirebase／Tenjin／Adjustへ、再生ライセンスの検証のためにデバイスと再生のメタデータをTencentへ）；</li>
+        <li>HMAC検証付きのAPI呼び出しのために当社バックエンド <code>hwdj.nqlian.com</code> との間で；</li>
+        <li>法律で求められる場合に、法執行機関／規制当局との間で；</li>
+        <li>合併／買収／資産譲渡の場合に；</li>
+        <li>あなたの同意がある場合、またはあなたの指示による場合に。</li>
+    </ul>
+
+    <h2>6. データの保持</h2>
+    <p>利用データ／行動データは最長24か月間保持します。集計・匿名化された分析データは無期限に保持する場合があります。ローカルの <code>UserPrefs</code>（deviceId、言語、ダイヤモンド／コーチ残高、タスク／チェックイン履歴、ホームのインタースティシャル／フィードの回数、評価機能の利用状況）およびRoomのテーブル（<code>history/favorite/ep_cache/event_queue</code>、スキーマv3）は、あなたがデータを消去するか再インストールするまで保持され、破壊的なダウングレード時には消去されます。ハートビートのWorkManager（15分）は、アップロードが完了するまで <code>event_queue</code> を再試行します。アカウントデータは、あなたがアカウントを削除するか削除を請求するまで保持され、当社は検証済みの請求に基づき、法定の保存義務の範囲内で削除または匿名化します。</p>
+
+    <h2>7. 同意、プライバシーに関する選択肢 &amp; DMA</h2>
+    <p>本アプリは、初回起動時に（必要な地域で）Google UMPの同意フォームを表示します。<b>フェイルクローズド：</b>ステータスが <code>UNKNOWN</code> または <code>DENIED</code> の間は、広告リクエストが抑止されます（<code>ConsentGate.canRequestAds()</code>）。デバッグビルドでは、ログに記録されるオーバーライドによって <code>UNKNOWN→NOT_REQUIRED</code> をバイパスします。</p>
+    <p>あなたが同意または拒否すると、その同意は次に適用されます：</p>
+    <ul>
+        <li><b>有効な広告メディエーター</b>（Remote Configにより選択されるTopOnまたはUnity LevelPlay）：これは自身が実行するすべてのネットワークアダプターに同意状態を伝播するため、個々のネットワークSDKが当社から直接呼び出されることはありません、</li>
+        <li><b>Tenjin</b> には <code>optIn/optOut</code> およびGoogle DMAの <code>setGoogleDMAParameters / optInGoogleDMA / optOutGoogleDMA</code> を通じて適用されます（当社はTenjinの <code>optInOutUsingCMP</code> を呼び出しません。TCFが空の場合に当社のフェイルクローズドのoptOutを上書きしてしまうためです）。</li>
+    </ul>
+    <p>Tenjinは60秒のスロットル（<code>setConnectInterval(60s)</code>）で接続し、<code>onResume</code> のたびに再接続します。収益は別々のチャネルで報告されます：サブスクリプションは <code>subscription(Purchase, price, currency)</code>（最後の価格フェーズ＝通常価格）で、都度課金のアプリ内購入は <code>transaction</code> で報告されます。<code>iap_purchase</code> イベントは二重計上を避けるため収益を伴いません。</p>
+    <p>あなたは、UMPフォームを再表示する（対応している場合はアプリ内の設定から）か、システム設定を通じて同意を撤回できます。また、GAIDのリセット、［広告のパーソナライズをオプトアウト］の有効化、アプリ内の <code>Settings → Push</code> またはシステムの通知設定でのプッシュ通知の無効化も可能です。</p>
+
+    <h2>8. 児童のプライバシー</h2>
+    <p>本アプリは13歳未満の児童を対象としておらず、児童から故意にデータを収集することもありません。当社は <code>setTagForUnderAgeOfConsent(false)</code> でリクエストにタグを付し、同意前にパーソナライズ広告を表示しないようフェイルクローズドの措置を講じています。13歳未満の児童がデータを提供したことが判明した場合、当社はそれを削除します。EEAの16歳未満のユーザーは、保護者の同意を得た場合に限り本アプリをご利用ください。</p>
+
+    <h2>9. あなたの権利</h2>
+    <p>法域（EEAのGDPR、英国GDPR、ブラジルのLGPD、カリフォルニア州のCCPA/CPRAなど）に応じて、あなたは次の権利を有する場合があります：当社が保有する個人データへのアクセス、不正確なデータの訂正、データの削除、処理の制限または異議申立て、ポータブル形式でのデータの受領、同意に基づく処理についての同意の撤回、販売／共有からのオプトアウト（当社は販売を行いません。InMobiの <code>setDoNotSell</code> はあなたのオプトアウトを尊重します）。権利を行使するには nqhl259@gmail.com までご連絡ください。当社は、適用法で定められた期間内に回答します。</p>
+
+    <h2>10. データのセキュリティ</h2>
+    <p>当社は合理的な技術的・組織的措置を講じています：<code>usesCleartextTraffic=false</code> と <code>network_security_config</code>、HMAC-SHA256によるリクエスト署名（<code>Rapid-Api: v2.&lt;hex&gt;</code>）、<code>allowBackup=false</code>、R8による完全な難読化とリソースの縮小、16 KBページサイズへのアラインメント、およびオフラインの法的文書に対するWebViewのロックダウン（<code>javaScriptEnabled=false, allowFileAccess=false</code>）。いかなる方法も100%安全ではありません。</p>
+
+    <h2>11. 国際的なデータ移転</h2>
+    <p>あなたのデータは、お住まいの国以外の国（米国、およびGoogle、TopOn、Unity、Tencent、Adjust、Tenjin、ならびにメディエーション対象の広告ネットワークが事業を行うその他の地域を含みます）へ移転され、そこで処理される場合があります。必要な場合、移転は標準契約条項または十分性認定に依拠します。</p>
+
+    <h2>12. 本ポリシーの変更</h2>
+    <p>当社は本ポリシーを随時更新することがあります。重要な変更がある場合は、アプリ内に更新後のポリシーを掲載する（あわせて上記の「最終更新日」を更新する）ことによりお知らせします。効力発生日以降も本アプリの利用を継続した場合、変更後の内容に同意したものとみなされます。</p>
+
+    <h2>13. お問い合わせ</h2>
+    <p>本ポリシーまたは当社のデータ取扱いについてご質問やご懸念がある場合は、nqhl259@gmail.com までご連絡ください。利用規約に関するお問い合わせは nqhl259@gmail.com までお願いいたします。</p>
+</body>
+</html>

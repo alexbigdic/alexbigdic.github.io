@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Política de Privacidad</title>
+    <style>
+        body { font-family: -apple-system, "Roboto", sans-serif; background: #0d0d0d; color: #eaeaea; margin: 16px; line-height: 1.55; font-size: 15px; }
+        h1 { font-size: 20px; margin-bottom: 4px; }
+        h2 { font-size: 16px; margin-top: 20px; color: #d8b4ff; }
+        h3 { font-size: 14px; margin-top: 12px; color: #b9a0ff; }
+        p, li { color: #cfcfcf; }
+        a { color: #9dbeff; }
+        .meta { color: #7a7a7a; font-size: 12px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background: #1a1a1a; color: #eaeaea; }
+    </style>
+</head>
+<body>
+    <h1>Política de Privacidad de PlotTV</h1>
+    <p class="meta">Última actualización: 6 de noviembre de 2026</p>
+
+    <h2>1. Información que recopilamos</h2>
+    <ul>
+        <li><b>Dispositivo y red:</b> ID de instalación anónimo estable (<code>deviceId</code>), versión de OS/app, modelo del dispositivo, idioma/locale/tags (incluida la selección <code>en/es/pt-BR/pt-PT/zh-CN/de/fr/it/fil/id/ja/ko/th/vi</code>), tipo de red, dirección IP (tal como la ven nuestros servidores y SDKs) y región aproximada.</li>
+        <li><b>IDs publicitarios:</b> Google Advertising ID (GAID/AAID) o un ID publicitario equivalente a nivel de dispositivo y, cuando se acepta, la capacidad de atribuir una instalación mediante ese ID.</li>
+        <li><b>Uso y contenido:</b> dramas vistos, progreso y posición de visualización, historial de desbloqueos (<code>unlockIndex</code>), episodios/duraciones vistos, tareas completadas, fechas y rachas de registro diario, cuota de refuerzo, saldo de diamantes y pending delta, conteos de impresiones de anuncios de home/intersticial/feed, tiempo de uso para rating, tiempo de splash mostrado e interacciones con anuncios.</li>
+        <li><b>Compras y titularidad:</b> IDs de producto de Play Billing (<code>plottv_weekly, plottv_monthly, plottv_booster_5/10/20, plottv_diamond_5000/10000/30000/50000</code>), token de compra, firma y JSON del pedido, hora de compra, precio de facturación en micros/moneda y fases de precios, caducidad de la suscripción, estado de compra pendiente y protecciones anti-doble-gasto.</li>
+        <li><b>Cuenta (si se crea):</b> ID de usuario, email si se proporciona y campos de perfil que compartas. Las builds actuales funcionan de forma anónima (no se requiere email); los datos bajo “cuenta” son el ID de instalación anónimo hasta que optes por un futuro inicio de sesión.</li>
+        <li><b>Diagnóstico:</b> trazas de crash vía Firebase Crashlytics, información de respuesta de anuncios y valor de los eventos pagados en micros/precisión/moneda (<code>AdValue, responseInfo, adSourceName</code>) para ILRD, y payloads de la cola de eventos de heartbeat.</li>
+        <li><b>Push:</b> token de Firebase Cloud Messaging cuando permites las notificaciones, y el payload push data-only (<code>title/body/drama_id/start_ep</code>).</li>
+        <li><b>Atribución y referrer:</b> URL de deep link diferido, click IDs, campaign IDs, Play Install Referrer y el Meta install referrer (vía Facebook app ID <code>1431167418901587</code>).</li>
+    </ul>
+
+    <h2>2. Cómo recopilamos información</h2>
+    <p>Recopilamos información: (a) automáticamente en el dispositivo a través de nuestros SDKs y de la App; (b) cuando nos la proporcionas voluntariamente (mensajes de soporte, creación de cuenta); (c) de socios terceros (analítica, anuncios, atribución); (d) vía llamadas API firmadas con HMAC a nuestro backend (<code>https://hwdj.nqlian.com/</code> en release, endpoint de test en debug) que llevan las cabeceras <code>X-Device-Id, X-Ts, X-Nonce, Rapid-Api v2.HMAC-SHA256</code>; (e) vía callbacks de Google Play Billing y la Google Play Install Referrer API; y (f) vía tu interacción con el formulario de consentimiento UMP.</p>
+
+    <h2>3. SDKs de terceros</h2>
+    <p>La App integra los siguientes SDKs. Cada uno procesa datos bajo su propia política; te animamos a revisarlas. Los datos pueden incluir GAID, deviceId, IP, locale, tokens de compra y eventos de anuncios, compartidos solo en la medida necesaria para el fin indicado.</p>
+    <table>
+        <tr><th>Categoría</th><th>SDK / Provider</th><th>Propósito</th><th>Policy</th></tr>
+        <tr><td>Analítica</td><td>Firebase Analytics (Google)</td><td>Analítica de uso, registro de eventos</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Analítica</td><td>Firebase Remote Config (Google)</td><td>Feature flags: <code>control_rapid/control_ad/task_config/diamond_config/app_update/subs_pop_config</code></td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Analítica / Atribución</td><td>Adjust (token de app <code>2sy17xu2vwu8</code>)</td><td>Atribución de instalación y medición de campañas</td><td>adjust.com/terms/privacy</td></tr>
+        <tr><td>Analítica / Atribución</td><td>Tenjin (limitado por clave, placeholder <code>REPLACE_WITH_TENJIN_API_KEY</code> cuando está desactivado)</td><td>Atribución, DMA, ingresos de suscripción vs transacción (ILRD vs compra)</td><td>tenjin.com/privacy</td></tr>
+        <tr><td>Diagnóstico</td><td>Firebase Crashlytics (Google)</td><td>Estabilidad y diagnóstico de crashes</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Mensajería</td><td>Firebase Cloud Messaging (Google)</td><td>Entrega push (canal <code>shortdrama_default</code>)</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Contenido</td><td>SDK de contenido HuntShorts.AI (<code>ai.huntshorts:dramasdk</code>)</td><td>Catálogo de dramas, detalles, episodios, portadas y URLs de reproducción HLS firmadas; reporte de favoritos/likes/progreso de reproducción</td><td>huntshorts.ai/privacy.html</td></tr>
+        <tr><td>Publicidad (mediación)</td><td>TopOn 6.6.41</td><td>Mediación de anuncios, bidding y waterfall, ILRD de eventos pagados</td><td>toponad.com/privacy</td></tr>
+        <tr><td>Publicidad (mediación)</td><td>Unity LevelPlay 9.2.0</td><td>Mediación de anuncios, bidding y waterfall, ILRD de eventos pagados</td><td>unity.com/legal/privacy</td></tr>
+        <tr><td>Publicidad (red)</td><td>Google AdMob</td><td>Red mediada: bidding y serving</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Publicidad (red)</td><td>Pangle</td><td>Red mediada</td><td>pangle.io privacy</td></tr>
+        <tr><td>Publicidad (red)</td><td>Liftoff / Vungle</td><td>Red mediada (intersticial/rewarded)</td><td>liftoff.io / vungle.com privacy</td></tr>
+        <tr><td>Publicidad (red)</td><td>InMobi</td><td>Red mediada</td><td>inmobi.com/privacy</td></tr>
+        <tr><td>Publicidad (red)</td><td>Meta Audience Network</td><td>Red mediada</td><td>facebook.com/privacy</td></tr>
+        <tr><td>Publicidad (red)</td><td>Chartboost, BIGO Ads</td><td>Red mediada (BIGO actualmente solo vía TopOn)</td><td>chartboost.com/privacy / bigo.sg/privacy</td></tr>
+        <tr><td>Reproducción</td><td>Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>)</td><td>Reproducción HLS, validación de la licencia de reproducción, calidad y diagnóstico de reproducción</td><td>tencent.com/privacy</td></tr>
+        <tr><td>Pagos</td><td>Google Play Billing 8.0</td><td>Suscripciones y compras in-app</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Instalación</td><td>Google Play Install Referrer</td><td>Atribución de instalación</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Ayuda de atribución</td><td>Meta Facebook SDK (app ID <code>1431167418901587</code>)</td><td>Descifrado de Meta Install Referrer para Tenjin</td><td>facebook.com/privacy</td></tr>
+    </table>
+    <p>Si Tenjin o los SDKs de anuncios están limitados por un placeholder o por no estar disponibles, su instancia es <code>null</code> y no se envían datos.</p>
+    <p><b>SDK de contenido HuntShorts.AI</b> de HuntShorts.AI (<code>ai.huntshorts:dramasdk</code>) presta el servicio de contenido de dramas: catálogo, detalles, episodios, portadas y URLs de reproducción HLS firmadas. Para ello le enviamos el cuerpo de solicitud <code>baseInfo</code> (modelo, marca y fabricante del dispositivo, identificador del dispositivo, versión del sistema e idioma del sistema), el identificador de la app <code>com.nq.PlotTV</code> y el ID anónimo a nivel de instalación (<code>deviceId</code>; no es una cuenta y cambia al reinstalar), que conserva en su servidor para mantener tus favoritos y likes. Los favoritos, los likes y el estado/progreso de reproducción se le comunican para la distribución de contenido (incluidas las recomendaciones) y las estadísticas de contenido, y las palabras clave que escribes se le envían para devolver resultados. Su política de privacidad: <code>https://huntshorts.ai/privacy.html</code>.</p>
+
+    <h2>4. Cómo usamos tu información</h2>
+    <p>Usamos los datos para: operar el catálogo de dramas y el reproductor Tencent LiteAV dentro de una superficie ViewPager2 con un pool LRU de 3 reproductores; calcular y rastrear recompensas (máquina de estados de check-in de 7 días, tareas de ver episodios/minutos/anuncios, libro de diamantes <code>pendingDelta</code> + snapshot del servidor, cuota de refuerzo por episodio); servir y medir anuncios vía waterfall de eCPM (<code>control_ad</code>) con TTLs por slot (SPLASH 4h, ITS/REWARD/PLAY_BACK 1h, FEED 30m) y límites de frecuencia del feed; aplicar fases de precio introductorio en las suscripciones y verificar la titularidad en el servidor; enviar pushes best-effort que enlazan a <code>plottv://drama</code>; detectar fraude (anti-retroceso del reloj, protecciones de billing en vuelo) y asegurar la compatibilidad con páginas de 16 KB; mejorar la UX y cumplir obligaciones legales; y responder a soporte.</p>
+
+    <h2>5. Compartición y divulgación de datos</h2>
+    <p>No vendemos tu información personal. Podemos compartir datos:</p>
+    <ul>
+        <li>Con los proveedores de SDK de la §3 para los fines indicados (p. ej., GAID/IP a TopOn o LevelPlay y a las redes que median para bidding; deviceId/token de compra a Google Play; <code>AdValue/responseInfo</code> a Firebase/Tenjin/Adjust para ILRD; metadatos del dispositivo y de reproducción a Tencent para la validación de la licencia de reproducción);</li>
+        <li>Con nuestro backend <code>hwdj.nqlian.com</code> para llamadas API verificadas por HMAC;</li>
+        <li>Con fuerzas del orden/reguladores cuando lo exija la ley;</li>
+        <li>En una fusión/adquisición/venta de activos;</li>
+        <li>Con tu consentimiento o a tu indicación.</li>
+    </ul>
+
+    <h2>6. Retención de datos</h2>
+    <p>Datos de uso/comportamiento hasta 24 meses. La analítica agregada anonimizada puede conservarse indefinidamente. Los <code>UserPrefs</code> locales (deviceId, idioma, saldos de diamantes/coach, historial de tareas/check-in, conteos de home-intersticial/feed, uso de rating) y las tablas Room (<code>history/favorite/ep_cache/event_queue</code>, schema v3) persisten hasta que borres los datos/reinstales; un downgrade destructivo las borra. El WorkManager de heartbeat (15 min) reintenta la <code>event_queue</code> hasta subirla. Los datos de cuenta se conservan hasta que elimines tu cuenta o solicites su eliminación; los borramos/anonimizamos ante una solicitud verificada, sujeto a la retención legal.</p>
+
+    <h2>7. Consentimiento, opciones de privacidad y DMA</h2>
+    <p>La App muestra un formulario de consentimiento de Google UMP en el primer inicio (donde sea necesario). <b>Fail-closed:</b> mientras el estado sea <code>UNKNOWN</code> o <code>DENIED</code>, las solicitudes de anuncios se suprimen (<code>ConsentGate.canRequestAds()</code>). Las builds de debug bypasean <code>UNKNOWN→NOT_REQUIRED</code> con un override registrado en el log.</p>
+    <p>Cuando otorgas/deniegas el consentimiento, este se aplica a:</p>
+    <ul>
+        <li><b>El mediador de anuncios activo</b> (TopOn o Unity LevelPlay, seleccionado por Remote Config): propaga el estado de consentimiento a cada adaptador de red que ejecuta, por lo que no llamamos directamente a los SDK de cada red,</li>
+        <li><b>Tenjin</b> vía <code>optIn/optOut</code> más los parámetros DMA de Google <code>setGoogleDMAParameters / optInGoogleDMA / optOutGoogleDMA</code> (no llamamos a <code>optInOutUsingCMP</code> de Tenjin: sobrescribiría nuestro optOut fail-closed cuando TCF está vacío).</li>
+    </ul>
+    <p>Tenjin conecta con un throttle de 60s (<code>setConnectInterval(60s)</code>) y reconecta en cada <code>onResume</code>; los ingresos se reportan por canales separados: suscripciones vía <code>subscription(Purchase, price, currency)</code> (la última fase de precios = precio regular) y compras únicas in-app vía <code>transaction</code> — los eventos <code>iap_purchase</code> no llevan ingresos para evitar el doble conteo.</p>
+    <p>Puedes retirar el consentimiento volviendo a mostrar el formulario UMP (en los ajustes in-app donde esté disponible) o vía los ajustes del sistema; también puedes restablecer el GAID, activar “Opt out of Ads Personalization” o desactivar los push vía <code>Settings → Push</code> o en los ajustes de notificaciones del sistema.</p>
+
+    <h2>8. Privacidad infantil</h2>
+    <p>La App no está dirigida a menores de 13 años y no recopila a sabiendas datos de ellos. Etiquetamos las solicitudes con <code>setTagForUnderAgeOfConsent(false)</code> y tomamos medidas fail-closed para evitar mostrar anuncios personalizados antes del consentimiento. Si sabemos que un menor de 13 años ha proporcionado datos, los eliminaremos. Los usuarios del EEE menores de 16 años deben usar la App solo con el consentimiento de un tutor.</p>
+
+    <h2>9. Tus derechos</h2>
+    <p>Según tu jurisdicción (RGPD del EEE, RGPD del Reino Unido, LGPD de Brasil, CCPA/CPRA de California, etc.), puedes tener derecho a: acceder a los datos personales que conservamos; corregir datos inexactos; eliminar tus datos; restringir u oponerte al tratamiento; recibir los datos en un formato portátil; retirar el consentimiento cuando el tratamiento se base en él; y optar por no participar en la venta/compartición (no vendemos; <code>setDoNotSell</code> de InMobi respeta tu opt-out). Para ejercer tus derechos, contacta con nqhl259@gmail.com. Respondemos dentro del plazo exigido por la ley aplicable.</p>
+
+    <h2>10. Seguridad de datos</h2>
+    <p>Aplicamos medidas técnicas y organizativas razonables: <code>usesCleartextTraffic=false</code> + <code>network_security_config</code>, firma de solicitudes HMAC-SHA256 (<code>Rapid-Api: v2.&lt;hex&gt;</code>), <code>allowBackup=false</code>, ofuscación completa R8 + shrinking de recursos, alineación a páginas de 16 KB y WebView bloqueado (<code>javaScriptEnabled=false, allowFileAccess=false</code>) para los documentos legales offline. Ningún método es 100 % seguro.</p>
+
+    <h2>11. Transferencias internacionales</h2>
+    <p>Tus datos pueden transferirse y procesarse en países fuera de tu residencia, incluidos Estados Unidos y otras regiones donde operan Google, TopOn, Unity, Tencent, Adjust, Tenjin y las redes de anuncios mediadas. Cuando se requiere, las transferencias se basan en Cláusulas Contractuales Estándar o en decisiones de adecuación.</p>
+
+    <h2>12. Cambios en esta política</h2>
+    <p>Podemos actualizar esta Política ocasionalmente. Te notificaremos los cambios materiales publicando la política actualizada dentro de la App (y actualizando la fecha “Última actualización” arriba). Tu uso continuado tras la fecha de vigencia constituye aceptación.</p>
+
+    <h2>13. Contacto</h2>
+    <p>Si tienes preguntas o inquietudes sobre esta Política o nuestras prácticas de datos, contacta con nqhl259@gmail.com. Para asuntos de Términos, usa nqhl259@gmail.com.</p>
+</body>
+</html>

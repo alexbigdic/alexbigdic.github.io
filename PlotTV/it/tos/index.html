@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Termini di Servizio</title>
+    <style>
+        body { font-family: -apple-system, "Roboto", sans-serif; background: #0d0d0d; color: #eaeaea; margin: 16px; line-height: 1.55; font-size: 15px; }
+        h1 { font-size: 20px; margin-bottom: 4px; }
+        h2 { font-size: 16px; margin-top: 20px; color: #d8b4ff; }
+        h3 { font-size: 14px; margin-top: 14px; color: #b9a0ff; }
+        p, li { color: #cfcfcf; }
+        a { color: #9dbeff; }
+        .meta { color: #7a7a7a; font-size: 12px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background: #1a1a1a; color: #eaeaea; }
+    </style>
+</head>
+<body>
+    <h1>Termini di Servizio di PlotTV</h1>
+    <p class="meta">Ultimo aggiornamento: 6 novembre 2026</p>
+
+    <h2>1. Accettazione dei Termini</h2>
+    <p>Scaricando, installando o utilizzando l'applicazione PlotTV ("l'App"), accetti di essere vincolato dai presenti Termini di Servizio ("i Termini"). Se non accetti i presenti Termini, non usare l'App.</p>
+
+    <h2>2. Idoneità</h2>
+    <p>Devi avere almeno 13 anni (o la maggiore età nella tua giurisdizione, 16 nello SEE ove applicabile) per usare l'App. Utilizzando l'App, dichiari e garantisci di soddisfare questo requisito di età. Se sei minorenne, un genitore o tutore legale deve esaminare e acconsentire ai presenti Termini per tuo conto. L'App si contrassegna come non destinata a minori di 13 anni e non applica consapevolmente un trattamento diretto ai minori.</p>
+
+    <h2>3. Registrazione account</h2>
+    <p>L'App è utilizzabile senza creare un account. All'installazione generiamo un ID dispositivo anonimo stabile che identifica la tua installazione per login, cronologia e supporto. Alcune funzionalità potrebbero in futuro richiedere un account; sei responsabile della riservatezza di eventuali credenziali e di ogni attività svolta sotto la tua installazione. Accetti di fornire informazioni accurate e di mantenerle aggiornate. Le build attuali funzionano in modalità anonima (identità basata sull'ID dispositivo); il logout attiva solo l'analitica e non elimina di per sé i dati locali — consulta l'Informativa sulla privacy per la cancellazione.</p>
+
+    <h2>4. Oggetti virtuali: diamanti e pacchetti Booster</h2>
+    <p>Gli oggetti virtuali non hanno valore monetario reale, non sono trasferibili, non sono convertibili in denaro e non possono essere venduti, regalati o riscattati al di fuori dell'App. Possiamo modificare, sospendere o dismettere qualsiasi oggetto virtuale in qualsiasi momento.</p>
+    <h3>4.1 Diamanti</h3>
+    <p>I diamanti sbloccano singoli episodi. I pacchetti sono venduti come consumabili una tantum su Google Play: 5.000 / 10.000 / 30.000 / 50.000 diamanti. Il prezzo è mostrato nella valuta locale al checkout tramite Google Play Billing (tasse/spese come applicabili). Dopo l'acquisto l'articolo deve essere “consumato” per accreditare il saldo; un acquisto non consumato non può essere riacquistato e Google Play lo rimborsa automaticamente dopo ~3 giorni. I diamanti non scadono, ma sono persi alla chiusura dell'account e non possono essere ripristinati dopo un downgrade distruttivo del database locale.</p>
+    <h3>4.2 Pacchetti Booster</h3>
+    <p>I pacchetti Booster sbloccano più episodi contemporaneamente: 5 / 10 / 20 episodi. Sono anch'essi consumabili una tantum con la stessa regola di consumo e rimborso. L'acquisto concede una quota (ad es. “Sblocca 10 episodi”) spesa silenziosamente man mano che avanzi tra gli episodi bloccati. L'episodio che avvia l'acquisto è concesso gratuitamente e non consuma quota (pacchetto N = episodio corrente gratis + N episodi futuri). La quota è memorizzata localmente e decrementata per ogni episodio sbloccato.</p>
+    <p>Il saldo diamanti locale è mantenuto come <code>mirror = server snapshot + pendingDelta</code>. Il delta in sospeso non viene mai azzerato da uno snapshot del server (il server non traccia la spesa locale) e viene ripristinato all'avvio a freddo, così spese o accrediti offline non vengono “riattivati” da un successivo refresh del server.</p>
+
+    <h2>5. Abbonamenti, pagamenti, offerte introduttive &amp; rimborsi</h2>
+    <p>PlotTV offre abbonamenti VIP a rinnovo automatico: Settimanale (<code>plottv_weekly</code>) e Mensile (<code>plottv_monthly</code>), venduti esclusivamente tramite Google Play Billing Library 8.0. Tutti i prezzi sono mostrati nella valuta locale al checkout; l'addebito avviene tramite Google Play al prezzo regolare dopo l'eventuale periodo introduttivo.</p>
+    <h3>5.1 Come funziona</h3>
+    <ul>
+        <li><b>Periodi:</b> Settimanale ≈ 7 giorni, Mensile ≈ 30 giorni. Il periodo e il prezzo visualizzati provengono dalle fasi di prezzo del prodotto Play; “—” significa prezzo non ancora caricato.</li>
+        <li><b>Rinnovo automatico:</b> l'abbonamento si rinnova automaticamente a ogni periodo fino alla disdetta. Disdici almeno 24 ore prima del rinnovo successivo in Google Play (Play Store → Pagamenti e abbonamenti → Abbonamenti → PlotTV → Annulla). I vantaggi restano attivi fino alla fine del periodo pagato.</li>
+        <li><b>Ripristino:</b> reinstallando o cambiando dispositivo, un abbonamento attivo viene ripristinato effettuando l'accesso con lo stesso account Google tramite “Ripristina acquisto” (Play Billing <code>queryPurchasesAsync</code> SUBS).</li>
+        <li><b>Verifica lato server:</b> token di acquisto/firma e scadenza sono verificati lato server (<code>POST /subscription/report</code>); la scadenza locale è solo una stima e non concede mai accesso perpetuo (0 non significa “per sempre”).</li>
+    </ul>
+    <h3>5.2 Prezzo introduttivo / promozionale</h3>
+    <p>Occasionalmente offriamo ai nuovi abbonati un prezzo introduttivo di circa <b>65% OFF</b> (calcolato dinamicamente come <code>(1 − introPrice/regularPrice) × 100</code>). Offerta attuale ove disponibile: <b>Settimanale — prime 3 settimane a prezzo introduttivo, poi prezzo regolare/settimana</b>; <b>Mensile — primi 2 mesi a prezzo introduttivo, poi prezzo regolare/mese</b>. Il prezzo introduttivo è riservato ai nuovi abbonati, solo per il primo periodo, poi si applica automaticamente il prezzo regolare. I badge “Esclusiva nuovi utenti: 65% OFF” e le stringhe “per i primi X a ¥Y (regolare ¥Z)” in VIP e nello PlotTV Shop riflettono le fasi di prezzo live di Play.</p>
+    <h3>5.3 Variazioni di prezzo &amp; trial</h3>
+    <p>Ove esista una prova gratuita, si tratta di una prima fase a prezzo 0; altrimenti la prima fase è il prezzo introduttivo scontato. Possiamo modificare i prezzi regolari; sarai avvisato tramite Play e dovrai accettare per continuare. Nessun conguaglio proporzionale (proration) è applicato in caso di upgrade/downgrade oltre a quanto previsto di default da Play.</p>
+    <h3>5.4 Rimborsi</h3>
+    <p>I rimborsi sono gestiti da Google Play secondo la sua politica di rimborso. Gli oggetti virtuali già consumati o concessi (ad es. diamanti accreditati, quota concessa) non sono direttamente rimborsabili in denaro. L'aggiramento di Play Billing, le ricevute false o l'abuso del sistema di ricompense possono comportare la sospensione senza rimborso.</p>
+
+    <h2>6. Contenuti e proprietà intellettuale</h2>
+    <p>Tutti i drammi, i video, le immagini, i testi, la grafica e gli altri contenuti sono di nostra proprietà o concessi in licenza a noi. Puoi riprodurre in streaming i contenuti esclusivamente per uso personale e non commerciale tramite l'App. Non puoi registrare, scaricare, riprodurre, ridistribuire, modificare, fare scraping o creare opere derivate senza preventiva autorizzazione scritta. La cache temporanea per la riproduzione e la libreria nativa idonea ai 16 KB non costituiscono una licenza per il download.</p>
+
+    <h2>7. Condotta utente</h2>
+    <p>Accetti di non: (a) usare l'App illegalmente; (b) interferire con l'App o con i server; (c) ottenere accessi non autorizzati; (d) usare mezzi automatizzati per fare scraping o usare i dati dell'app; (e) eludere le protezioni tecnologiche; (f) abusare dei sistemi di ricompensa o di check-in (anti-arretramento dell'orologio); (g) creare loop, farm o falsificare visualizzazioni pubblicitarie, acquisti o attribuzioni (incluso il bypass della protezione di 2.5s all'avvio del billing o della guardia in-flight di `RewardAdLauncher`); o (h) usare `REAL_AD_UNITS` con ID dispositivo non di test.</p>
+
+    <h2>8. Servizi terzi &amp; pubblicità</h2>
+    <p>L'App mostra annunci tramite uno stack di doppia mediazione controllato da Remote Config <code>control_ad</code>: <b>TopOn</b> (predefinito) o <b>Unity LevelPlay</b>, selezionato a runtime con fallback automatico. Gli slot sono <code>SPLASH (4h TTL), ITS_UNLOCK/ITS_NORMAL/REWARD/PLAY_BACK (1h), FEED (30m queue)</code>, più un banner in fondo alla pagina del player. Le network mediate tramite il mediatore selezionato, ciascuna con il proprio adapter, possono includere:</p>
+    <ul>
+        <li><b>Google AdMob</b> — bidding e serving</li>
+        <li><b>Pangle</b> (App ID 8865232)</li>
+        <li><b>Liftoff / Vungle</b></li>
+        <li><b>InMobi</b></li>
+        <li><b>Meta Audience Network</b></li>
+        <li><b>Chartboost</b> e <b>BIGO Ads</b> (BIGO attualmente solo tramite TopOn)</li>
+    </ul>
+    <p>La riproduzione video è fornita dal Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>), che valida la licenza di riproduzione e tratta i dati del dispositivo e di riproduzione necessari per decodificare e trasmettere il video.</p>
+    <p>Le interazioni con gli annunci possono reindirizzare a siti o app di terzi regolati dai rispettivi termini. Non siamo responsabili dei contenuti di terzi.</p>
+
+    <h2>9. Notifiche push</h2>
+    <p>Tramite Firebase Cloud Messaging (FCM) possiamo inviare push data-only renderizzati localmente come notifiche (canale <code>shortdrama_default</code>). Una notifica può contenere <code>title/body/drama_id/start_ep</code> che apre un deep link ( <code>plottv://drama?drama_id=&amp;start_ep=</code> ) nel player. Puoi disattivare i push in-app (<code>Settings → Push</code>) o nelle impostazioni di notifica di sistema. Il caricamento del token push è best-effort.</p>
+
+    <h2>10. Terminazione</h2>
+    <p>Possiamo sospendere o terminare il tuo accesso senza preavviso se violi i presenti Termini, commetti frodi o rappresenti un rischio per l'App o per gli utenti. Alla terminazione il tuo diritto di usare l'App cessa immediatamente; gli oggetti virtuali/quote non utilizzati sono persi e non danno diritto a rimborso. Gli abbonamenti a pagamento attivi restano attivi fino al termine del periodo corrente anche dopo la terminazione dell'App (annulla tramite Google Play). I dati locali (cronologia/preferiti/cache/coda eventi) sono memorizzati in Room v3 e vengono rimossi in caso di downgrade distruttivo del database.</p>
+
+    <h2>11. Esclusione garanzie</h2>
+    <p>L'App è fornita “così com'è” e “come disponibile”. Nella misura massima consentita dalla legge, decliniamo ogni garanzia, espressa o implicita, incluse commerciabilità, idoneità a uno scopo particolare e non violazione. Non garantiamo che l'App sia priva di interruzioni, errori o sicura. Remote Config può disabilitare qualsiasi slot pubblicitario (ad es. waterfall vuoto → no fill).</p>
+
+    <h2>12. Limitazione responsabilità</h2>
+    <p>Nella misura massima consentita dalla legge applicabile, non saremo responsabili per danni indiretti, incidentali, speciali, consequenziali o punitivi derivanti da o relativi all'uso dell'App, sia per garanzia, contratto, illecito o qualsiasi altra teoria giuridica, anche se informati della possibilità di tali danni. La nostra responsabilità complessiva non eccederà l'importo che ci hai pagato nei 12 mesi precedenti la richiesta.</p>
+
+    <h2>13. Legge applicabile</h2>
+    <p>I presenti Termini sono disciplinati e interpretati in conformità alle leggi applicabili nella tua giurisdizione, senza riguardo ai principi sul conflitto di leggi. Eventuali controversie saranno risolte davanti ai tribunali competenti. Se ti trovi nello SEE, puoi anche avere diritti inderogabili di foro di tutela del consumatore nel tuo paese di residenza.</p>
+
+    <h2>14. Modifiche</h2>
+    <p>Possiamo aggiornare i presenti Termini di tanto in tanto. Ti notificheremo le modifiche sostanziali pubblicando i Termini aggiornati all'interno dell'App (e aggiornando la data di “Ultimo aggiornamento” sopra). L'uso continuato successivamente alla data di entrata in vigore costituisce accettazione. Se le modifiche riguardano il prezzo o i termini di un abbonamento attivo, Google Play richiederà la tua accettazione prima del rinnovo successivo.</p>
+
+    <h2>15. Contatti</h2>
+    <p>Per qualsiasi domanda sui presenti Termini, contattaci all'indirizzo nqhl259@gmail.com. Per questioni relative alla privacy usa nqhl259@gmail.com.</p>
+</body>
+</html>

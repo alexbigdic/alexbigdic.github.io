@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patakaran sa Pagkapribado</title>
+    <style>
+        body { font-family: -apple-system, "Roboto", sans-serif; background: #0d0d0d; color: #eaeaea; margin: 16px; line-height: 1.55; font-size: 15px; }
+        h1 { font-size: 20px; margin-bottom: 4px; }
+        h2 { font-size: 16px; margin-top: 20px; color: #d8b4ff; }
+        h3 { font-size: 14px; margin-top: 12px; color: #b9a0ff; }
+        p, li { color: #cfcfcf; }
+        a { color: #9dbeff; }
+        .meta { color: #7a7a7a; font-size: 12px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+        th, td { border: 1px solid #333; padding: 8px; text-align: left; }
+        th { background: #1a1a1a; color: #eaeaea; }
+    </style>
+</head>
+<body>
+    <h1>Patakaran sa Pagkapribado ng PlotTV</h1>
+    <p class="meta">Huling na-update: Nobyembre 6, 2026</p>
+
+    <h2>1. Impormasyong Kinokolekta Namin</h2>
+    <ul>
+        <li><b>Device &amp; Network:</b> stable na anonymous na installation ID (<code>deviceId</code>), bersyon ng OS/app, modelo ng device, wika/locale/mga tag (kabilang ang pagpili ng <code>en/es/pt-BR/pt-PT/zh-CN/de/fr/it/fil/id/ja/ko/th/vi</code>), uri ng network, IP address (ayon sa nakikita ng aming mga server at SDK), at tinatayang rehiyon.</li>
+        <li><b>Mga Advertising ID:</b> Google Advertising ID (GAID/AAID) o katumbas na device-level ad ID, at, kapag nag-opt in ka, ang kakayahang iugnay ang isang install sa pamamagitan ng ID na iyon.</li>
+        <li><b>Paggamit &amp; Nilalaman:</b> mga drama na napanood, progress &amp; posisyon ng panonood, kasaysayan ng pag-unlock (<code>unlockIndex</code>), mga episode/durasyong napanood, mga natapos na gawain, mga petsa &amp; streak ng araw-araw na check-in, booster quota, balanse ng diyamante &amp; pending delta, bilang ng home/interstitial/feed ad impression, oras ng paggamit ng rating, oras ng pagpapakita ng splash, at mga interaksyon sa ad.</li>
+        <li><b>Mga Pagbili &amp; Entitlement:</b> mga Play Billing product ID (<code>plottv_weekly, plottv_monthly, plottv_booster_5/10/20, plottv_diamond_5000/10000/30000/50000</code>), purchase token, order signature &amp; JSON, oras ng pagbili, billing price micros/currency &amp; mga pricing phase, pag-expire ng subscription, estado ng pending na pagbili, at mga guard laban sa dobleng gastos.</li>
+        <li><b>Account (kung gumawa ka):</b> user ID, email kung ibinigay, mga field ng profile na ibinahagi mo. Ang kasalukuyang mga build ay tumatakbo nang anonymous (hindi kinakailangan ang email); ang data sa ilalim ng “account” ay ang anonymous na install ID hanggang sa mag-opt in ka sa login sa hinaharap.</li>
+        <li><b>Diagnostics:</b> mga crash trace sa pamamagitan ng Firebase Crashlytics, info ng ad response &amp; halaga ng paid-event sa micros/precision/currency (<code>AdValue, responseInfo, adSourceName</code>) para sa ILRD, at mga payload ng heartbeat event queue.</li>
+        <li><b>Push:</b> Firebase Cloud Messaging token kapag pinayagan mo ang mga notification, at ang data-only push payload (<code>title/body/drama_id/start_ep</code>).</li>
+        <li><b>Attribution &amp; Referrer:</b> deferred deep-link URL, mga click ID, mga campaign ID, Play Install Referrer, at Meta install referrer (sa pamamagitan ng Facebook app ID <code>1431167418901587</code>).</li>
+    </ul>
+
+    <h2>2. Paano Kami Nangongolekta ng Impormasyon</h2>
+    <p>Kinokolekta namin ang impormasyon: (a) nang awtomatiko sa device sa pamamagitan ng aming mga SDK at ng App; (b) kapag kusang-loob mong ibinigay ito (mga mensahe sa suporta, paggawa ng account); (c) mula sa mga third-party partner (analytics, ads, attribution); (d) sa pamamagitan ng HMAC-signed na mga API call patungo sa aming backend (<code>https://hwdj.nqlian.com/</code> sa release, test endpoint sa debug) na may mga header na <code>X-Device-Id, X-Ts, X-Nonce, Rapid-Api v2.HMAC-SHA256</code>; (e) sa pamamagitan ng Google Play Billing callback at ng Google Play Install Referrer API; at (f) sa pamamagitan ng iyong interaksyon sa UMP consent form.</p>
+
+    <h2>3. Mga SDK ng Ikatlong Partido</h2>
+    <p>Isinasama ng App ang mga sumusunod na SDK. Pinoproseso ng bawat isa ang data sa ilalim ng sarili nitong patakaran; hinihikayat ka naming suriin ang mga ito. Maaaring kabilang sa data ang GAID, deviceId, IP, locale, purchase token, at mga ad event, na ibinabahagi lamang sa lawak na kailangan para sa nakatalang layunin.</p>
+    <table>
+        <tr><th>Kategorya</th><th>SDK / Provider</th><th>Layunin</th><th>Policy</th></tr>
+        <tr><td>Pagsusuri</td><td>Firebase Analytics (Google)</td><td>Pagsusuri ng paggamit, pag-log ng event</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Pagsusuri</td><td>Firebase Remote Config (Google)</td><td>Mga feature flag: <code>control_rapid/control_ad/task_config/diamond_config/app_update/subs_pop_config</code></td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Pagsusuri / Attribution</td><td>Adjust (app token <code>2sy17xu2vwu8</code>)</td><td>Pag-uugnay ng install &amp; pagsukat ng kampanya</td><td>adjust.com/terms/privacy</td></tr>
+        <tr><td>Pagsusuri / Attribution</td><td>Tenjin (key gated, placeholder <code>REPLACE_WITH_TENJIN_API_KEY</code> kapag naka-disable)</td><td>Attribution, DMA, kita mula sa subscription kumpara sa transaction (ILRD kumpara sa pagbili)</td><td>tenjin.com/privacy</td></tr>
+        <tr><td>Diagnostics</td><td>Firebase Crashlytics (Google)</td><td>Stability &amp; diagnostics ng pag-crash</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Pagmemensahe</td><td>Firebase Cloud Messaging (Google)</td><td>Paghatid ng push (channel <code>shortdrama_default</code>)</td><td>firebase.google.com/policies</td></tr>
+        <tr><td>Nilalaman</td><td>HuntShorts.AI content SDK (<code>ai.huntshorts:dramasdk</code>)</td><td>Catalog ng drama, mga detalye, mga episode, mga cover image &amp; nilagdaang HLS playback URL; pag-uulat ng favorites/likes/play-progress</td><td>huntshorts.ai/privacy.html</td></tr>
+        <tr><td>Advertising (mediation)</td><td>TopOn 6.6.41</td><td>Ad mediation, bidding &amp; waterfall, paid-event ILRD</td><td>toponad.com/privacy</td></tr>
+        <tr><td>Advertising (mediation)</td><td>Unity LevelPlay 9.2.0</td><td>Ad mediation, bidding &amp; waterfall, paid-event ILRD</td><td>unity.com/legal/privacy</td></tr>
+        <tr><td>Advertising (network)</td><td>Google AdMob</td><td>Mediated na network: bidding &amp; pag-serve</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Advertising (network)</td><td>Pangle</td><td>Mediated na network</td><td>pangle.io privacy</td></tr>
+        <tr><td>Advertising (network)</td><td>Liftoff / Vungle</td><td>Mediated na network (interstitial/rewarded)</td><td>liftoff.io / vungle.com privacy</td></tr>
+        <tr><td>Advertising (network)</td><td>InMobi</td><td>Mediated na network</td><td>inmobi.com/privacy</td></tr>
+        <tr><td>Advertising (network)</td><td>Meta Audience Network</td><td>Mediated na network</td><td>facebook.com/privacy</td></tr>
+        <tr><td>Advertising (network)</td><td>Chartboost, BIGO Ads</td><td>Mediated na network (BIGO sa ngayon ay sa pamamagitan lamang ng TopOn)</td><td>chartboost.com/privacy / bigo.sg/privacy</td></tr>
+        <tr><td>Playback</td><td>Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>)</td><td>HLS playback, pagpapatunay ng playback licence, kalidad &amp; diagnostics ng playback</td><td>tencent.com/privacy</td></tr>
+        <tr><td>Pagbabayad</td><td>Google Play Billing 8.0</td><td>Mga subscription &amp; in-app purchase</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Install</td><td>Google Play Install Referrer</td><td>Pag-uugnay ng install</td><td>policies.google.com/privacy</td></tr>
+        <tr><td>Katulong sa attribution</td><td>Meta Facebook SDK (app ID <code>1431167418901587</code>)</td><td>Pag-decrypt ng Meta Install Referrer para sa Tenjin</td><td>facebook.com/privacy</td></tr>
+    </table>
+    <p>Kung ang Tenjin o ang mga ad SDK ay naka-gate dahil sa placeholder/kawalan ng availability, ang kanilang instance ay <code>null</code> at walang data na ipinapadala.</p>
+    <p><b>HuntShorts.AI content SDK</b> mula sa HuntShorts.AI (<code>ai.huntshorts:dramasdk</code>) ang nagbibigay ng nilalaman ng drama: catalog, mga detalye, mga episode, mga cover image at nilagdaang HLS playback URL. Para sa layuning ito, ipinapadala namin dito ang request body na <code>baseInfo</code> (modelo ng device, brand, manufacturer, device identifier, bersyon ng OS at wika ng system), ang app identifier na <code>com.nq.PlotTV</code> at ang anonymous na installation-level ID (<code>deviceId</code>; hindi ito account at muling nabubuo kapag nag-reinstall), na pinapanatili nito sa server upang hindi mawala ang iyong mga favorite at like. Ang mga favorite, like at status/progress ng playback ay iniuulat dito para sa pamamahagi ng nilalaman (kabilang ang mga rekomendasyon) at mga estadistika ng nilalaman, at ang mga search keyword na iyong itina-type ay ipinapadala dito upang makabalik ng mga resulta. Ang patakaran nito sa pagkapribado: <code>https://huntshorts.ai/privacy.html</code>.</p>
+
+    <h2>4. Paano Namin Ginagamit ang Iyong Impormasyon</h2>
+    <p>Ginagamit namin ang data upang: patakbuhin ang drama catalog &amp; ang Tencent LiteAV player sa loob ng ViewPager2 surface na may 3-player LRU pool; kalkulahin at subaybayan ang mga reward (check-in state machine na 7 araw, mga gawaing panonood ng episode/minuto/ad, diamond ledger na <code>pendingDelta</code> + server snapshot, booster quota kada episode); maghatid at magsukat ng mga ad sa pamamagitan ng eCPM waterfall (<code>control_ad</code>) na may mga TTL ng slot (SPLASH 4h, ITS/REWARD/PLAY_BACK 1h, FEED 30m) at mga frequency cap ng feed; maglapat ng introductory subscription pricing phase at i-verify ang entitlement sa server; magpadala ng best-effort na push na may deep-link patungo sa <code>plottv://drama</code>; tuklasin ang pandaraya (clock anti-rollback, in-flight billing guard) at tiyakin ang pagiging compatible sa 16 KB na page size; pagbutihin ang UX at tuparin ang mga legal na tungkulin; at tumugon sa suporta.</p>
+
+    <h2>5. Pagbabahagi at Pagbubunyag ng Data</h2>
+    <p>Hindi namin ipinagbibili ang iyong personal na impormasyon. Maaari naming ibahagi ang data:</p>
+    <ul>
+        <li>Sa mga provider ng SDK sa §3 para sa kanilang nakatalang layunin (hal., GAID/IP sa TopOn o LevelPlay at sa mga network na kanilang minemediate para sa bidding; deviceId/purchase token sa Google Play; <code>AdValue/responseInfo</code> sa Firebase/Tenjin/Adjust para sa ILRD; device at playback metadata sa Tencent para sa pagpapatunay ng playback licence);</li>
+        <li>Sa aming backend na <code>hwdj.nqlian.com</code> para sa HMAC-verified na mga API call;</li>
+        <li>Sa mga ahensyang nagpapatupad ng batas/mga regulator kapag hinihiling ng batas;</li>
+        <li>Sa isang merger/acquisition/pagbebenta ng asset;</li>
+        <li>Sa iyong pahintulot o ayon sa iyong tagubilin.</li>
+    </ul>
+
+    <h2>6. Pagpapanatili ng Data</h2>
+    <p>Ang data ng paggamit/pag-uugali ay hanggang 24 na buwan. Ang pinagsama-samang anonymized na analytics ay maaaring itago nang walang takda. Ang lokal na <code>UserPrefs</code> (deviceId, wika, balanse ng diyamante/coach, kasaysayan ng gawain/check-in, bilang ng home-interstitial/feed, paggamit ng rating) at mga Room table (<code>history/favorite/ep_cache/event_queue</code>, schema v3) ay nananatili hanggang sa i-clear mo ang data o mag-reinstall; ang isang destructive downgrade ay nag-aalis sa mga ito. Ang Heartbeat WorkManager (15 min) ay nag-uulit ng <code>event_queue</code> hanggang sa ma-upload. Ang data ng account ay pinananatili hanggang sa i-delete mo ang iyong account o humiling ng pag-delete; dine-delete/anonymize namin ito kapag na-verify ang kahilingan, alinsunod sa legal na pagpapanatili.</p>
+
+    <h2>7. Pahintulot, Mga Pagpipilian sa Pagkapribado &amp; DMA</h2>
+    <p>Nagpapakita ang App ng Google UMP consent form sa unang paglunsad (kung kinakailangan). <b>Fail-closed:</b> habang ang status ay <code>UNKNOWN</code> o <code>DENIED</code>, ang mga ad request ay pinipigilan (<code>ConsentGate.canRequestAds()</code>). Ang mga debug build ay lumalampas sa <code>UNKNOWN→NOT_REQUIRED</code> gamit ang naka-log na override.</p>
+    <p>Kapag nagbigay o nagtanggi ka ng pahintulot, inilalapat ito sa:</p>
+    <ul>
+        <li><b>Ang aktibong ad mediator</b> (TopOn o Unity LevelPlay, na pinili ng Remote Config): ipinapasa nito ang estado ng pahintulot sa bawat network adapter na pinapatakbo nito, kaya ang mga indibidwal na network SDK ay hindi direktang tinatawagan namin,</li>
+        <li><b>Tenjin</b> sa pamamagitan ng <code>optIn/optOut</code> at Google DMA na <code>setGoogleDMAParameters / optInGoogleDMA / optOutGoogleDMA</code> (hindi namin tinatawagan ang <code>optInOutUsingCMP</code> ng Tenjin — ooverride nito ang aming fail-closed na optOut kapag walang laman ang TCF).</li>
+    </ul>
+    <p>Kumokonekta ang Tenjin nang may 60s throttle (<code>setConnectInterval(60s)</code>) at muling kumokonekta sa bawat <code>onResume</code>; iniuulat ang kita sa magkahiwalay na channel: mga subscription sa pamamagitan ng <code>subscription(Purchase, price, currency)</code> (huling pricing phase = regular na presyo) at one-time na In-App sa pamamagitan ng <code>transaction</code> — ang <code>iap_purchase</code> na event ay walang dalang kita upang maiwasan ang doble ang pagbilang.</p>
+    <p>Maaari mong bawiin ang pahintulot sa pamamagitan ng muling pagpapakita ng UMP form (sa mga setting ng app kung mayroon) o sa pamamagitan ng mga setting ng system; maaari mo ring i-reset ang GAID, i-enable ang “Opt out of Ads Personalization,” i-disable ang mga push sa <code>Settings → Push</code> o sa mga setting ng notification ng system.</p>
+
+    <h2>8. Pagkapribado ng mga Bata</h2>
+    <p>Ang App ay hindi nakatuon sa mga batang wala pang 13 taong gulang at hindi sadyang nangongolekta ng data mula sa kanila. Tinatakdaan namin ang mga request ng <code>setTagForUnderAgeOfConsent(false)</code> at gumagawa ng mga fail-closed na hakbang upang maiwasang magpakita ng personalized na mga ad bago ang pahintulot. Kung malaman namin na may ibinigay na data ang isang batang wala pang 13 taong gulang, ito ay aming tatanggalin. Ang mga user sa EEA na wala pang 16 taong gulang ay dapat gumamit ng App lamang kapag may pahintulot ng tagapag-alaga.</p>
+
+    <h2>9. Ang Iyong mga Karapatan</h2>
+    <p>Depende sa hurisdiksyon (EEA GDPR, UK GDPR, Brazil LGPD, California CCPA/CPRA, at iba pa), maaaring may karapatan kang: ma-access ang personal na data na hawak namin; ituwid ang hindi tumpak na data; i-delete ang iyong data; limitahan o tutulan ang processing; makatanggap ng data sa portable na format; bawiin ang pahintulot kung ang processing ay batay sa pahintulot; at mag-opt out sa pagbebenta/pagbabahagi (hindi kami nagbebenta; iginagalang ng InMobi <code>setDoNotSell</code> ang iyong opt-out). Upang gamitin ang mga karapatan, makipag-ugnayan sa nqhl259@gmail.com. Tumutugon kami sa loob ng panahong itinatakda ng naaangkop na batas.</p>
+
+    <h2>10. Seguridad ng Data</h2>
+    <p>Naglalapat kami ng makatuwirang teknikal at organisasyonal na mga hakbang: <code>usesCleartextTraffic=false</code> + <code>network_security_config</code>, HMAC-SHA256 request signing (<code>Rapid-Api: v2.&lt;hex&gt;</code>), <code>allowBackup=false</code>, R8 full obfuscation + resource shrinking, 16 KB na page-size alignment, at WebView na naka-lock down (<code>javaScriptEnabled=false, allowFileAccess=false</code>) para sa offline na legal na dokumento. Walang paraan na 100% secure.</p>
+
+    <h2>11. Mga Pandaigdigang Paglilipat ng Data</h2>
+    <p>Maaaring ilipat at iproseso ang iyong data sa mga bansa sa labas ng iyong tinitirhan, kabilang ang Estados Unidos at iba pang rehiyon kung saan nagpapatakbo ang Google, TopOn, Unity, Tencent, Adjust, Tenjin, at ang mga mediated ad network. Kung kinakailangan, ang mga paglilipat ay umaasa sa Standard Contractual Clauses o mga desisyon sa adequacy.</p>
+
+    <h2>12. Mga Pagbabago sa Patakarang Ito</h2>
+    <p>Maaari naming i-update ang Patakarang ito paminsan-minsan. Aabisuhan ka namin tungkol sa mahahalagang pagbabago sa pamamagitan ng pag-post ng na-update na patakaran sa loob ng App (at pag-update ng petsa ng “Huling na-update” sa itaas). Ang patuloy mong paggamit pagkatapos ng petsa ng bisa ay nangangahulugan ng pagtanggap.</p>
+
+    <h2>13. Makipag-ugnayan sa Amin</h2>
+    <p>Kung may mga tanong o alalahanin ka tungkol sa Patakarang ito o sa aming mga gawi sa data, makipag-ugnayan sa nqhl259@gmail.com. Para sa mga usaping may kinalaman sa Mga Tuntunin, gamitin ang nqhl259@gmail.com.</p>
+</body>
+</html>
