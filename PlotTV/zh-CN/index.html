@@ -30,7 +30,7 @@
         <li><b>账户（如创建）：</b>用户 ID、您提供的邮箱、您分享的资料字段。当前版本以匿名方式运行（无需邮箱）；在您选择启用未来的登录功能之前，“账户”项下的数据即匿名安装 ID。</li>
         <li><b>诊断：</b>经 Firebase Crashlytics 收集的崩溃堆栈、用于 ILRD 的广告响应信息与付费事件价值 micros/精度/币种（<code>AdValue, responseInfo, adSourceName</code>），以及心跳事件队列载荷。</li>
         <li><b>推送：</b>您允许通知时的 Firebase Cloud Messaging token，以及数据型推送载荷（<code>title/body/drama_id/start_ep</code>）。</li>
-        <li><b>归因与来源：</b>延迟深链 URL、点击 ID、活动 ID、Play Install Referrer，以及经 Facebook 应用 ID <code>1431167418901587</code> 的 Meta 安装来源。</li>
+        <li><b>归因与来源：</b>延迟深链 URL、点击 ID、活动 ID、Play Install Referrer，以及经 Facebook 应用 ID <code>1668536617586419</code> 的 Meta 安装来源。</li>
     </ul>
 
     <h2>2. 信息收集方式</h2>
@@ -58,7 +58,7 @@
         <tr><td>播放</td><td>Tencent LiteAV Player SDK（<code>com.tencent.liteav:LiteAVSDK_Player</code>）</td><td>HLS 播放、播放许可校验、画质与播放诊断</td><td>tencent.com/privacy</td></tr>
         <tr><td>支付</td><td>Google Play Billing 8.0</td><td>订阅与内购</td><td>policies.google.com/privacy</td></tr>
         <tr><td>安装</td><td>Google Play Install Referrer</td><td>安装归因</td><td>policies.google.com/privacy</td></tr>
-        <tr><td>归因辅助</td><td>Meta Facebook SDK（应用 ID <code>1431167418901587</code>）</td><td>供 Tenjin 解密 Meta 安装来源</td><td>facebook.com/privacy</td></tr>
+        <tr><td>归因辅助</td><td>Meta Facebook SDK（应用 ID <code>1668536617586419</code>）</td><td>供 Tenjin 解密 Meta 安装来源</td><td>facebook.com/privacy</td></tr>
     </table>
     <p>若 Tenjin 或广告 SDK 因占位/不可用而被门控，其实例为 <code>null</code>，不会发送任何数据。</p>
     <p><b>HuntShorts.AI 内容 SDK</b> 由 HuntShorts.AI 提供（<code>ai.huntshorts:dramasdk</code>），为我们提供短剧内容：列表、详情、剧集、封面图与带签名的 HLS 播放地址。为此，我们向其发送请求体 <code>baseInfo</code>（设备型号、品牌、制造商、设备标识、系统版本与系统语言）、应用标识 <code>com.nq.PlotTV</code>，以及匿名的安装级 ID（<code>deviceId</code>，非账号，卸载重装后会重新生成）；该 ID 由其服务端保存，以保留您的收藏与点赞。收藏、点赞与播放状态/进度会上报给它，用于内容分发（含推荐）与内容统计；您输入的搜索关键词也会发送给它，以返回搜索结果。其隐私政策：<code>https://huntshorts.ai/privacy.html</code>。</p>

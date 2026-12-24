@@ -30,7 +30,7 @@
         <li><b>Cuenta (si se crea):</b> ID de usuario, email si se proporciona y campos de perfil que compartas. Las builds actuales funcionan de forma anónima (no se requiere email); los datos bajo “cuenta” son el ID de instalación anónimo hasta que optes por un futuro inicio de sesión.</li>
         <li><b>Diagnóstico:</b> trazas de crash vía Firebase Crashlytics, información de respuesta de anuncios y valor de los eventos pagados en micros/precisión/moneda (<code>AdValue, responseInfo, adSourceName</code>) para ILRD, y payloads de la cola de eventos de heartbeat.</li>
         <li><b>Push:</b> token de Firebase Cloud Messaging cuando permites las notificaciones, y el payload push data-only (<code>title/body/drama_id/start_ep</code>).</li>
-        <li><b>Atribución y referrer:</b> URL de deep link diferido, click IDs, campaign IDs, Play Install Referrer y el Meta install referrer (vía Facebook app ID <code>1431167418901587</code>).</li>
+        <li><b>Atribución y referrer:</b> URL de deep link diferido, click IDs, campaign IDs, Play Install Referrer y el Meta install referrer (vía Facebook app ID <code>1668536617586419</code>).</li>
     </ul>
 
     <h2>2. Cómo recopilamos información</h2>
@@ -58,7 +58,7 @@
         <tr><td>Reproducción</td><td>Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>)</td><td>Reproducción HLS, validación de la licencia de reproducción, calidad y diagnóstico de reproducción</td><td>tencent.com/privacy</td></tr>
         <tr><td>Pagos</td><td>Google Play Billing 8.0</td><td>Suscripciones y compras in-app</td><td>policies.google.com/privacy</td></tr>
         <tr><td>Instalación</td><td>Google Play Install Referrer</td><td>Atribución de instalación</td><td>policies.google.com/privacy</td></tr>
-        <tr><td>Ayuda de atribución</td><td>Meta Facebook SDK (app ID <code>1431167418901587</code>)</td><td>Descifrado de Meta Install Referrer para Tenjin</td><td>facebook.com/privacy</td></tr>
+        <tr><td>Ayuda de atribución</td><td>Meta Facebook SDK (app ID <code>1668536617586419</code>)</td><td>Descifrado de Meta Install Referrer para Tenjin</td><td>facebook.com/privacy</td></tr>
     </table>
     <p>Si Tenjin o los SDKs de anuncios están limitados por un placeholder o por no estar disponibles, su instancia es <code>null</code> y no se envían datos.</p>
     <p><b>SDK de contenido HuntShorts.AI</b> de HuntShorts.AI (<code>ai.huntshorts:dramasdk</code>) presta el servicio de contenido de dramas: catálogo, detalles, episodios, portadas y URLs de reproducción HLS firmadas. Para ello le enviamos el cuerpo de solicitud <code>baseInfo</code> (modelo, marca y fabricante del dispositivo, identificador del dispositivo, versión del sistema e idioma del sistema), el identificador de la app <code>com.nq.PlotTV</code> y el ID anónimo a nivel de instalación (<code>deviceId</code>; no es una cuenta y cambia al reinstalar), que conserva en su servidor para mantener tus favoritos y likes. Los favoritos, los likes y el estado/progreso de reproducción se le comunican para la distribución de contenido (incluidas las recomendaciones) y las estadísticas de contenido, y las palabras clave que escribes se le envían para devolver resultados. Su política de privacidad: <code>https://huntshorts.ai/privacy.html</code>.</p>

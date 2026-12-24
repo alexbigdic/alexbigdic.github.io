@@ -30,7 +30,7 @@
         <li><b>Tài khoản (nếu được tạo):</b> ID người dùng, email nếu bạn cung cấp, các trường hồ sơ mà bạn chia sẻ. Các bản dựng hiện tại chạy ẩn danh (không yêu cầu email); dữ liệu thuộc “tài khoản” chính là ID cài đặt ẩn danh cho đến khi bạn chọn tham gia một cơ chế đăng nhập trong tương lai.</li>
         <li><b>Chẩn đoán:</b> dấu vết sự cố qua Firebase Crashlytics, thông tin phản hồi quảng cáo &amp; giá trị sự kiện trả phí dạng micro/độ chính xác/tiền tệ (<code>AdValue, responseInfo, adSourceName</code>) cho ILRD, và nội dung tải trọng của hàng đợi sự kiện heartbeat.</li>
         <li><b>Thông báo đẩy:</b> mã token Firebase Cloud Messaging khi bạn cho phép nhận thông báo, và tải trọng đẩy chỉ chứa dữ liệu (<code>title/body/drama_id/start_ep</code>).</li>
-        <li><b>Gán nguồn &amp; người giới thiệu:</b> URL liên kết sâu trì hoãn, click ID, campaign ID, Play Install Referrer, và Meta install referrer (thông qua Facebook app ID <code>1431167418901587</code>).</li>
+        <li><b>Gán nguồn &amp; người giới thiệu:</b> URL liên kết sâu trì hoãn, click ID, campaign ID, Play Install Referrer, và Meta install referrer (thông qua Facebook app ID <code>1668536617586419</code>).</li>
     </ul>
 
     <h2>2. Cách chúng tôi thu thập thông tin</h2>
@@ -58,7 +58,7 @@
         <tr><td>Phát lại</td><td>Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>)</td><td>Phát lại HLS, xác thực giấy phép phát lại, chẩn đoán chất lượng &amp; phát lại</td><td>tencent.com/privacy</td></tr>
         <tr><td>Thanh toán</td><td>Google Play Billing 8.0</td><td>Đăng ký &amp; mua hàng trong ứng dụng</td><td>policies.google.com/privacy</td></tr>
         <tr><td>Cài đặt ứng dụng</td><td>Google Play Install Referrer</td><td>Gán nguồn cài đặt</td><td>policies.google.com/privacy</td></tr>
-        <tr><td>Trợ giúp gán nguồn</td><td>Meta Facebook SDK (app ID <code>1431167418901587</code>)</td><td>Giải mã Meta Install Referrer cho Tenjin</td><td>facebook.com/privacy</td></tr>
+        <tr><td>Trợ giúp gán nguồn</td><td>Meta Facebook SDK (app ID <code>1668536617586419</code>)</td><td>Giải mã Meta Install Referrer cho Tenjin</td><td>facebook.com/privacy</td></tr>
     </table>
     <p>Nếu Tenjin hoặc các SDK quảng cáo bị chặn bởi giá trị giữ chỗ hoặc do không khả dụng, thực thể của chúng là <code>null</code> và không dữ liệu nào được gửi đi.</p>
     <p><b>HuntShorts.AI content SDK</b> từ HuntShorts.AI (<code>ai.huntshorts:dramasdk</code>) cung cấp nội dung phim: danh mục, chi tiết, tập phim, ảnh bìa và URL phát lại HLS có chữ ký. Để làm việc đó, chúng tôi gửi tới SDK phần thân yêu cầu <code>baseInfo</code> (kiểu thiết bị, thương hiệu, nhà sản xuất, mã định danh thiết bị, phiên bản hệ điều hành và ngôn ngữ hệ thống), mã định danh ứng dụng <code>com.nq.PlotTV</code> và ID cấp bản cài đặt ẩn danh (<code>deviceId</code>; không phải tài khoản, được tạo lại khi cài đặt lại), những dữ liệu này được SDK lưu phía máy chủ để giữ lại mục yêu thích và lượt thích của bạn. Mục yêu thích, lượt thích và trạng thái/tiến độ phát được báo cáo tới SDK nhằm phân phối nội dung (bao gồm gợi ý) và thống kê nội dung, và các từ khóa tìm kiếm bạn nhập được gửi tới SDK để trả về kết quả. Chính sách quyền riêng tư của SDK: <code>https://huntshorts.ai/privacy.html</code>.</p>

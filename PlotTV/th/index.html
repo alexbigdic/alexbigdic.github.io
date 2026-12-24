@@ -30,7 +30,7 @@
         <li><b>บัญชี (หากมีการสร้าง):</b> รหัสผู้ใช้ อีเมลหากคุณให้ไว้ และฟิลด์โปรไฟล์ที่คุณแชร์ เวอร์ชันปัจจุบันทำงานแบบไม่ระบุตัวตน (ไม่ต้องใช้อีเมล) ข้อมูลภายใต้ “บัญชี” คือรหัสการติดตั้งแบบไม่ระบุตัวตน จนกว่าคุณจะเลือกใช้การเข้าสู่ระบบในอนาคต</li>
         <li><b>การวินิจฉัย:</b> ร่องรอยข้อขัดข้อง (crash trace) ผ่าน Firebase Crashlytics ข้อมูลการตอบกลับโฆษณา &amp; มูลค่าเหตุการณ์ที่จ่ายจริงในหน่วยไมโคร/ความละเอียด/สกุลเงิน (<code>AdValue, responseInfo, adSourceName</code>) สำหรับ ILRD และเพย์โหลดของคิวเหตุการณ์ heartbeat</li>
         <li><b>การแจ้งเตือน:</b> โทเคน Firebase Cloud Messaging เมื่อคุณอนุญาตการแจ้งเตือน และเพย์โหลด push แบบ data-only (<code>title/body/drama_id/start_ep</code>)</li>
-        <li><b>การระบุที่มา &amp; รีเฟอร์เรอร์:</b> URL ดีพลิงก์แบบเลื่อนเวลา (deferred deep link) รหัสคลิก รหัสแคมเปญ Play Install Referrer และรีเฟอร์เรอร์การติดตั้งของ Meta (ผ่าน Facebook app ID <code>1431167418901587</code>)</li>
+        <li><b>การระบุที่มา &amp; รีเฟอร์เรอร์:</b> URL ดีพลิงก์แบบเลื่อนเวลา (deferred deep link) รหัสคลิก รหัสแคมเปญ Play Install Referrer และรีเฟอร์เรอร์การติดตั้งของ Meta (ผ่าน Facebook app ID <code>1668536617586419</code>)</li>
     </ul>
 
     <h2>2. วิธีที่เราเก็บรวบรวมข้อมูล</h2>
@@ -58,7 +58,7 @@
         <tr><td>การเล่นวิดีโอ</td><td>Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>)</td><td>การเล่น HLS การตรวจสอบใบอนุญาตการเล่น คุณภาพ &amp; การวินิจฉัยการเล่น</td><td>tencent.com/privacy</td></tr>
         <tr><td>การชำระเงิน</td><td>Google Play Billing 8.0</td><td>การสมัครสมาชิก &amp; การซื้อในแอป</td><td>policies.google.com/privacy</td></tr>
         <tr><td>การติดตั้ง</td><td>Google Play Install Referrer</td><td>การระบุที่มาของการติดตั้ง</td><td>policies.google.com/privacy</td></tr>
-        <tr><td>ตัวช่วยระบุที่มา</td><td>Meta Facebook SDK (รหัสแอป <code>1431167418901587</code>)</td><td>การถอดรหัส Meta Install Referrer สำหรับ Tenjin</td><td>facebook.com/privacy</td></tr>
+        <tr><td>ตัวช่วยระบุที่มา</td><td>Meta Facebook SDK (รหัสแอป <code>1668536617586419</code>)</td><td>การถอดรหัส Meta Install Referrer สำหรับ Tenjin</td><td>facebook.com/privacy</td></tr>
     </table>
     <p>หาก Tenjin หรือ SDK โฆษณาถูกปิดกั้นด้วยตัวแทนชั่วคราว (placeholder) หรือไม่พร้อมใช้งาน อินสแตนซ์ของ SDK เหล่านั้นจะเป็น <code>null</code> และจะไม่มีการส่งข้อมูลใด ๆ</p>
     <p><b>HuntShorts.AI content SDK</b> จาก HuntShorts.AI (<code>ai.huntshorts:dramasdk</code>) ให้บริการเนื้อหาละคร ได้แก่ แคตตาล็อก รายละเอียด ตอน ภาพปก และ URL การเล่น HLS ที่ลงนามแล้ว เพื่อการนี้ เราจึงส่งเนื้อหาคำขอ <code>baseInfo</code> (รุ่นอุปกรณ์ แบรนด์ ผู้ผลิต ตัวระบุอุปกรณ์ เวอร์ชันระบบปฏิบัติการ และภาษาของระบบ) ตัวระบุแอป <code>com.nq.PlotTV</code> และรหัสระดับการติดตั้งแบบไม่ระบุตัวตน (<code>deviceId</code>; ไม่ใช่บัญชี และจะสร้างใหม่เมื่อติดตั้งใหม่) ซึ่ง SDK เก็บไว้ฝั่งเซิร์ฟเวอร์เพื่อรักษารายการโปรดและรายการถูกใจของคุณ รายการโปรด รายการถูกใจ และสถานะ/ความคืบหน้าการเล่นจะถูกรายงานไปยัง SDK เพื่อการกระจายเนื้อหา (รวมถึงการแนะนำ) และสถิติเนื้อหา และคำค้นหาที่คุณพิมพ์จะถูกส่งไปเพื่อคืนผลลัพธ์ นโยบายความเป็นส่วนตัวของ SDK นี้: <code>https://huntshorts.ai/privacy.html</code></p>

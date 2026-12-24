@@ -30,7 +30,7 @@
         <li><b>Account (kung gumawa ka):</b> user ID, email kung ibinigay, mga field ng profile na ibinahagi mo. Ang kasalukuyang mga build ay tumatakbo nang anonymous (hindi kinakailangan ang email); ang data sa ilalim ng “account” ay ang anonymous na install ID hanggang sa mag-opt in ka sa login sa hinaharap.</li>
         <li><b>Diagnostics:</b> mga crash trace sa pamamagitan ng Firebase Crashlytics, info ng ad response &amp; halaga ng paid-event sa micros/precision/currency (<code>AdValue, responseInfo, adSourceName</code>) para sa ILRD, at mga payload ng heartbeat event queue.</li>
         <li><b>Push:</b> Firebase Cloud Messaging token kapag pinayagan mo ang mga notification, at ang data-only push payload (<code>title/body/drama_id/start_ep</code>).</li>
-        <li><b>Attribution &amp; Referrer:</b> deferred deep-link URL, mga click ID, mga campaign ID, Play Install Referrer, at Meta install referrer (sa pamamagitan ng Facebook app ID <code>1431167418901587</code>).</li>
+        <li><b>Attribution &amp; Referrer:</b> deferred deep-link URL, mga click ID, mga campaign ID, Play Install Referrer, at Meta install referrer (sa pamamagitan ng Facebook app ID <code>1668536617586419</code>).</li>
     </ul>
 
     <h2>2. Paano Kami Nangongolekta ng Impormasyon</h2>
@@ -58,7 +58,7 @@
         <tr><td>Playback</td><td>Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>)</td><td>HLS playback, pagpapatunay ng playback licence, kalidad &amp; diagnostics ng playback</td><td>tencent.com/privacy</td></tr>
         <tr><td>Pagbabayad</td><td>Google Play Billing 8.0</td><td>Mga subscription &amp; in-app purchase</td><td>policies.google.com/privacy</td></tr>
         <tr><td>Install</td><td>Google Play Install Referrer</td><td>Pag-uugnay ng install</td><td>policies.google.com/privacy</td></tr>
-        <tr><td>Katulong sa attribution</td><td>Meta Facebook SDK (app ID <code>1431167418901587</code>)</td><td>Pag-decrypt ng Meta Install Referrer para sa Tenjin</td><td>facebook.com/privacy</td></tr>
+        <tr><td>Katulong sa attribution</td><td>Meta Facebook SDK (app ID <code>1668536617586419</code>)</td><td>Pag-decrypt ng Meta Install Referrer para sa Tenjin</td><td>facebook.com/privacy</td></tr>
     </table>
     <p>Kung ang Tenjin o ang mga ad SDK ay naka-gate dahil sa placeholder/kawalan ng availability, ang kanilang instance ay <code>null</code> at walang data na ipinapadala.</p>
     <p><b>HuntShorts.AI content SDK</b> mula sa HuntShorts.AI (<code>ai.huntshorts:dramasdk</code>) ang nagbibigay ng nilalaman ng drama: catalog, mga detalye, mga episode, mga cover image at nilagdaang HLS playback URL. Para sa layuning ito, ipinapadala namin dito ang request body na <code>baseInfo</code> (modelo ng device, brand, manufacturer, device identifier, bersyon ng OS at wika ng system), ang app identifier na <code>com.nq.PlotTV</code> at ang anonymous na installation-level ID (<code>deviceId</code>; hindi ito account at muling nabubuo kapag nag-reinstall), na pinapanatili nito sa server upang hindi mawala ang iyong mga favorite at like. Ang mga favorite, like at status/progress ng playback ay iniuulat dito para sa pamamahagi ng nilalaman (kabilang ang mga rekomendasyon) at mga estadistika ng nilalaman, at ang mga search keyword na iyong itina-type ay ipinapadala dito upang makabalik ng mga resulta. Ang patakaran nito sa pagkapribado: <code>https://huntshorts.ai/privacy.html</code>.</p>

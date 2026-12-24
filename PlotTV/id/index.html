@@ -30,7 +30,7 @@
         <li><b>Akun (jika dibuat):</b> ID pengguna, email jika diberikan, bidang profil yang Anda bagikan. Versi saat ini berjalan anonim (tanpa perlu email); data di bawah “akun” adalah ID instalasi anonim hingga Anda memilih masuk ke akun di masa mendatang.</li>
         <li><b>Diagnostik:</b> jejak crash melalui Firebase Crashlytics, info respons iklan &amp; nilai peristiwa berbayar dalam mikro/presisi/mata uang (<code>AdValue, responseInfo, adSourceName</code>) untuk ILRD, dan payload antrean peristiwa heartbeat.</li>
         <li><b>Push:</b> token Firebase Cloud Messaging saat Anda mengizinkan notifikasi, dan payload push khusus data (<code>title/body/drama_id/start_ep</code>).</li>
-        <li><b>Atribusi &amp; referrer:</b> URL tautan langsung tertunda, ID klik, ID kampanye, Play Install Referrer, dan Meta install referrer (melalui ID aplikasi Facebook <code>1431167418901587</code>).</li>
+        <li><b>Atribusi &amp; referrer:</b> URL tautan langsung tertunda, ID klik, ID kampanye, Play Install Referrer, dan Meta install referrer (melalui ID aplikasi Facebook <code>1668536617586419</code>).</li>
     </ul>
 
     <h2>2. Cara Kami Mengumpulkan Informasi</h2>
@@ -58,7 +58,7 @@
         <tr><td>Pemutaran</td><td>Tencent LiteAV Player SDK (<code>com.tencent.liteav:LiteAVSDK_Player</code>)</td><td>Pemutaran HLS, validasi lisensi pemutaran, kualitas &amp; diagnostik pemutaran</td><td>tencent.com/privacy</td></tr>
         <tr><td>Pembayaran</td><td>Google Play Billing 8.0</td><td>Langganan &amp; pembelian dalam aplikasi</td><td>policies.google.com/privacy</td></tr>
         <tr><td>Instalasi</td><td>Google Play Install Referrer</td><td>Atribusi pemasangan</td><td>policies.google.com/privacy</td></tr>
-        <tr><td>Pembantu atribusi</td><td>Meta Facebook SDK (ID aplikasi <code>1431167418901587</code>)</td><td>Dekripsi Meta Install Referrer untuk Tenjin</td><td>facebook.com/privacy</td></tr>
+        <tr><td>Pembantu atribusi</td><td>Meta Facebook SDK (ID aplikasi <code>1668536617586419</code>)</td><td>Dekripsi Meta Install Referrer untuk Tenjin</td><td>facebook.com/privacy</td></tr>
     </table>
     <p>Jika Tenjin atau SDK iklan dibatasi karena nilai sementara/ketidaktersediaan, instansinya adalah <code>null</code> dan tidak ada data yang dikirim.</p>
     <p><b>SDK konten HuntShorts.AI</b> dari HuntShorts.AI (<code>ai.huntshorts:dramasdk</code>) menyediakan konten drama: katalog, detail, episode, gambar sampul, dan URL pemutaran HLS bertanda tangan. Untuk itu kami mengirimkan badan permintaan <code>baseInfo</code> (model perangkat, merek, produsen, pengenal perangkat, versi OS, dan bahasa sistem), pengenal aplikasi <code>com.nq.PlotTV</code>, dan ID tingkat instalasi anonim (<code>deviceId</code>; bukan akun, dibuat ulang saat instal ulang), yang disimpannya di sisi server untuk mempertahankan favorit dan suka Anda. Favorit, suka, dan status/progres pemutaran dilaporkan kepadanya untuk distribusi konten (termasuk rekomendasi) dan statistik konten, dan kata kunci pencarian yang Anda ketik dikirim kepadanya untuk mengembalikan hasil. Kebijakan privasinya: <code>https://huntshorts.ai/privacy.html</code>.</p>

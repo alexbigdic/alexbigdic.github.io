@@ -30,7 +30,7 @@
         <li><b>アカウント（作成した場合）：</b>ユーザーID、提供された場合のメールアドレス、あなたが共有するプロフィール項目。現在のビルドは匿名（メール不要）で動作しており、「アカウント」に含まれるデータは、将来のログインにオプトインするまでの匿名インストールIDです。</li>
         <li><b>診断情報：</b>Firebase Crashlyticsによるクラッシュトレース、ILRDのための広告レスポンス情報 &amp; 支払いイベントの金額（マイクロ単位）／精度／通貨（<code>AdValue, responseInfo, adSourceName</code>）、ならびにハートビートのイベントキュー送信データ。</li>
         <li><b>プッシュ通知：</b>通知を許可した場合のFirebase Cloud Messagingトークン、およびデータ専用プッシュのペイロード（<code>title/body/drama_id/start_ep</code>）。</li>
-        <li><b>帰属 &amp; リファラー：</b>遅延ディープリンクのURL、クリックID、キャンペーンID、Play Install Referrer、およびMetaインストールリファラー（FacebookアプリID <code>1431167418901587</code> 経由）。</li>
+        <li><b>帰属 &amp; リファラー：</b>遅延ディープリンクのURL、クリックID、キャンペーンID、Play Install Referrer、およびMetaインストールリファラー（FacebookアプリID <code>1668536617586419</code> 経由）。</li>
     </ul>
 
     <h2>2. 情報の収集方法</h2>
@@ -58,7 +58,7 @@
         <tr><td>再生</td><td>Tencent LiteAV Player SDK（<code>com.tencent.liteav:LiteAVSDK_Player</code>）</td><td>HLS再生、再生ライセンスの検証、品質 &amp; 再生の診断</td><td>tencent.com/privacy</td></tr>
         <tr><td>支払い</td><td>Google Play Billing 8.0</td><td>サブスクリプション &amp; アプリ内購入</td><td>policies.google.com/privacy</td></tr>
         <tr><td>インストール</td><td>Google Play Install Referrer</td><td>インストールの帰属</td><td>policies.google.com/privacy</td></tr>
-        <tr><td>帰属ヘルパー</td><td>Meta Facebook SDK（アプリID <code>1431167418901587</code>）</td><td>TenjinのためのMeta Install Referrerの復号</td><td>facebook.com/privacy</td></tr>
+        <tr><td>帰属ヘルパー</td><td>Meta Facebook SDK（アプリID <code>1668536617586419</code>）</td><td>TenjinのためのMeta Install Referrerの復号</td><td>facebook.com/privacy</td></tr>
     </table>
     <p>Tenjinまたは広告SDKがプレースホルダーや利用不可の状態によってゲートされている場合、そのインスタンスは <code>null</code> となり、データは送信されません。</p>
     <p><b>HuntShorts.AIコンテンツSDK</b>（HuntShorts.AI提供、<code>ai.huntshorts:dramasdk</code>）は、ドラマのコンテンツ（カタログ、詳細、エピソード、カバー画像、署名付きHLS再生URL）を提供します。そのために当社は、リクエスト本文の <code>baseInfo</code>（デバイスの機種、ブランド、製造元、デバイス識別子、OSバージョン、システム言語）、アプリ識別子 <code>com.nq.PlotTV</code>、および匿名のインストール単位ID（<code>deviceId</code>。アカウントではなく、再インストール時に再生成されます）を同SDKに送信し、同SDKはこれらをお気に入りやいいねを保持するためにサーバー側で保管します。お気に入り、いいね、再生状況／進捗は、コンテンツ配信（レコメンドを含みます）およびコンテンツ統計のために同SDKへ報告され、あなたが入力した検索キーワードは検索結果を返すために同SDKへ送信されます。同SDKのプライバシーポリシー：<code>https://huntshorts.ai/privacy.html</code>。</p>
